@@ -135,7 +135,7 @@ const englishPages = {
   },
   "face-clock": {
     title: "Face Clock Evoluir | Israel Souza Ferreira",
-    description: "1:N facial identification, CPU-ready inference, API and PostgreSQL/pgvector integration. The REP-P system is undergoing homologation; deployment is in a test environment.",
+    description: "1:N facial identification and medical-certificate detection and classification with ONNX Runtime and OCR. The REP-P system is undergoing homologation; deployment is in a test environment.",
     content: [
       [".skip-link", "Skip to content"],
       [".nav-menu a[href=\"../../index.html#projetos\"]", "Projects"],
