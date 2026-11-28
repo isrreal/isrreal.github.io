@@ -32,7 +32,7 @@ REP-P system undergoing homologation. Version v1.3.0-rc.3 deployed to a test env
 \hangindent=1em\textbullet\ Modeled certificate review as a finite-state machine: explicit transitions make classification and review paths testable and auditable; if/else rules act as transition guards instead of encoding the workflow in nested branches.\par
 \hangindent=1em\textbullet\ Public benchmark: unknown-person acceptance was 45.4\% at 0.363 and 0.2\% at 0.50. It does not measure false rejections; calibration with the institution’s population remains pending.\par
 \hangindent=1em\textbullet\ Retained exact pgvector search: negligible cost in the measured flow; HNSW saved 0.036 ms per 1,000 vectors but lost 8.5\% recall@1.\par
-\hangindent=1em\textbullet\ MLOps for CPU inference: removed CUDA/PyTorch from runtime, exported to ONNX Runtime, and used multi-stage Docker. Image fell from 8.06 GB to 423 MB (94.8\%); multi-stage alone: 32.9 MiB (7.4\%), runtime fixed.\par
+\hangindent=1em\textbullet\ Containerized the full Face Clock stack to avoid “works on my machine.” CPU ONNX Runtime without CUDA/PyTorch: image from 8.06 GB to 423 MB (-94.8\%); multi-stage alone: 32.9 MiB (-7.4\%).\par
 \hangindent=1em\textbullet\ PyTorch/ONNX parity on 44 images: identical preprocessing, max difference 9.4e-05, and zero changed decisions; result limited to this set.\par
 \vspace{5pt}\textbf{Academic Experience \& Projects}\par
 \textbf{PID Teaching Assistant · Algorithms and Computational Complexity · UFC}\par

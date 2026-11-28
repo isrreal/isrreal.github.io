@@ -28,7 +28,7 @@ R\&D Researcher · Jul 2026–present\par
 Full Stack Developer and ML Engineer · Face Clock Evoluir\par
 REP-P system undergoing homologation. Version v1.3.0-rc.3 deployed to a test environment.\par
 \hangindent=1em\textbullet\ Medical-certificate classification: EfficientNet-B0 embeddings + logistic regression; OCR adds rule-based review. F1 0.778, accuracy 0.875 on 64 documents; small sample limits generalization.\par
-\hangindent=1em\textbullet\ MLOps for CPU inference: ONNX Runtime without CUDA/PyTorch runtime dependencies and multi-stage Docker. Combined image fell from 8.06 GB to 423 MB (94.8\%); isolated multi-stage gain: 32.9 MiB (7.4\%), runtime fixed.\par
+\hangindent=1em\textbullet\ Containerized the full Face Clock stack to avoid “works on my machine.” CPU ONNX Runtime without CUDA/PyTorch: image from 8.06 GB to 423 MB (-94.8\%); multi-stage alone: 32.9 MiB (-7.4\%).\par
 \hangindent=1em\textbullet\ Modeled certificate review as a finite-state machine: explicit transitions make classification and review paths testable and auditable; if/else rules act as transition guards instead of encoding the workflow in nested branches.\par
 \hangindent=1em\textbullet\ Public benchmark: unknown-person acceptance was 45.4\% at 0.363 and 0.2\% at 0.50. It does not measure false rejections; calibration with the institution’s population remains pending.\par
 \vspace{5pt}\textbf{Academic Experience \& Projects}\par
