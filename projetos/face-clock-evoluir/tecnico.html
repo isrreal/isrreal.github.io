@@ -27,7 +27,7 @@
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="../../assets/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="../../styles.css?v=979426aa07c3">
+  <link rel="stylesheet" href="../../styles.css?v=c54f0fb3173d">
   <script defer data-domain="israelsouza.speculummaius.com.br" src="https://plausible.io/js/script.tagged-events.js"></script>
   <script src="../../script.js?v=7a1a0465e0e4" defer></script>
 </head>
@@ -242,22 +242,6 @@
             <p id="atestado-hog">
               HOG + SVM alcançou F1 0,636, abaixo da cabeça neural original (0,651). A solução selecionada combina embeddings de 1.280 dimensões da EfficientNet com Regressão Logística. O OCR atua na revisão por regras.
             </p>
-            <div class="interpretation fsm-explainer" id="atestado-fsm">
-              <h3 data-en="Finite-state machine for certificate review">Máquina de estados finitos na revisão de atestados</h3>
-              <p class="fsm-caption" data-en="Simplified workflow; state names are illustrative.">Fluxo simplificado; nomes dos estados ilustrativos.</p>
-              <div class="fsm-flow" role="group" aria-label="Recebido, em análise, classificado ou revisão pendente, concluído" data-en-aria-label="Received, in analysis, classified or review pending, completed">
-                <div class="fsm-node"><strong data-en="Received">Recebido</strong></div>
-                <span class="fsm-connector" aria-hidden="true">→</span>
-                <div class="fsm-node"><strong data-en="In analysis">Em análise</strong></div>
-                <span class="fsm-connector" aria-hidden="true">→</span>
-                <div class="fsm-outcome-list">
-                  <div class="fsm-node"><strong data-en="Classified">Classificado</strong></div>
-                  <div class="fsm-node"><strong data-en="Review pending">Revisão pendente</strong></div>
-                </div>
-                <span class="fsm-connector" aria-hidden="true">→</span>
-                <div class="fsm-node"><strong data-en="Completed">Concluído</strong></div>
-              </div>
-            </div>
             <p id="atestado-precisao" data-en="Both detected 14/20 certificates, with 6 false negatives each. The hybrid: 9→2 false positives, accuracy 49/64→56/64, ROC/PR AUC 0.814/0.697→0.892/0.823. Metrics do not set the threshold.">14/20 atestados detectados por ambos, com 6 falsos negativos cada. Híbrido: 9→2 falsos positivos, acurácia 49/64→56/64 e AUC ROC/PR 0,814/0,697→0,892/0,823. As métricas não definem o limiar.</p>
             <p id="atestado-ressalvas" data-en="Each error shifts accuracy by 1.56 points; this sample is too small to rank classifiers by minor validation differences.">Cada erro altera a acurácia em 1,56 ponto; essa amostra não permite ranquear classificadores por pequenas diferenças de validação.</p>
           </div>

@@ -19,7 +19,7 @@ Full Stack Developer and ML Engineer · Face Clock Evoluir
 REP-P system undergoing homologation. Version v1.3.0-rc.3 deployed to a test environment.
 - Medical-certificate classification: EfficientNet-B0 embeddings + logistic regression; OCR adds rule-based review. F1 0.778, accuracy 0.875 on 64 documents; small sample limits generalization.
 - Containerized the full Face Clock stack to avoid “works on my machine.” CPU ONNX Runtime without CUDA/PyTorch: image from 8.06 GB to 423 MB (-94.8%); multi-stage alone: 32.9 MiB (-7.4%).
-- Modeled certificate review as a finite-state machine: explicit transitions make classification and review paths testable and auditable; if/else rules act as transition guards instead of encoding the workflow in nested branches.
+- Modeled attendance tracking with a finite-state machine: explicit transitions organize clock-in, breaks and clock-out, improving testing and auditability.
 - Public benchmark: unknown-person acceptance was 45.4% at 0.363 and 0.2% at 0.50. It does not measure false rejections; calibration with the institution’s population remains pending.
 Academic Experience & Projects
 PID Teaching Assistant · Algorithms and Computational Complexity · UFC

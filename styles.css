@@ -3830,14 +3830,3 @@ html[data-page="home"] .project-secondary .tag-list {
     display: none;
   }
 }
-
-/* Simplified certificate review automaton. */
-.fsm-caption { margin: 0.5rem 0 1rem; color: var(--muted); font-size: 0.875rem; }
-.fsm-flow { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1.2fr) auto minmax(0, 1fr); gap: 0.5rem; align-items: center; }
-.fsm-node { padding: 0.75rem; text-align: center; border: 1px solid var(--accent); border-radius: var(--radius-sm); background: var(--surface); overflow-wrap: anywhere; }
-.fsm-outcome-list { display: grid; gap: 0.5rem; }
-.fsm-connector { color: var(--accent); font-size: 1.25rem; text-align: center; }
-@media (max-width: 700px) {
-  .fsm-flow { grid-template-columns: minmax(0, 1fr); }
-  .fsm-connector { transform: rotate(90deg); }
-}
