@@ -3830,3 +3830,22 @@ html[data-page="home"] .project-secondary .tag-list {
     display: none;
   }
 }
+
+.ponto-automaton { margin-block: 1.25rem; padding: 0.75rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); }
+.ponto-automaton svg { display: block; width: 100%; height: auto; }
+.ponto-edges path { stroke: var(--accent); stroke-width: 2.5; }
+.ponto-automaton marker path { fill: var(--accent); }
+.ponto-state rect { fill: var(--surface); stroke: var(--accent); stroke-width: 2; }
+.ponto-state text { fill: var(--text); font: 700 16px system-ui, sans-serif; }
+.ponto-note { color: var(--muted); font-size: 0.9rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .ponto-edges path { stroke-dasharray: 9 5; animation: ponto-flow 1s linear infinite; }
+  @keyframes ponto-flow { to { stroke-dashoffset: -14; } }
+}
+
+.ponto-scroll-hint { display: none; color: var(--muted); font-size: 0.875rem; }
+@media (max-width: 540px) {
+  .ponto-scroll-hint { display: block; }
+  .ponto-automaton { overflow-x: auto; }
+  .ponto-automaton svg { min-width: 480px; }
+}

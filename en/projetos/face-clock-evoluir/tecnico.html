@@ -27,7 +27,7 @@
 <link href="/assets/favicon.svg" rel="icon" type="image/svg+xml"/>
 <link href="/assets/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
 <link href="/assets/apple-touch-icon.png" rel="apple-touch-icon"/>
-<link href="/styles.css?v=c54f0fb3173d" rel="stylesheet"/>
+<link href="/styles.css?v=e2d234392fd1" rel="stylesheet"/>
 <script data-domain="israelsouza.speculummaius.com.br" defer="" src="https://plausible.io/js/script.tagged-events.js"></script>
 <script defer="" src="/script.js?v=7a1a0465e0e4"></script>
 </head>
@@ -156,6 +156,37 @@
 <p>Detector and recognizer shared state: 8 punches caused 24 failures. I serialized access and added a regression test with 8 threads × 3 frames.</p>
 </div>
 <p id="reconhecimento-reproducao"><span data-en="The protocol and results of this evaluation are summarized on this page.">The protocol and results of this evaluation are summarized on this page.</span> <a class="text-link" data-en="Read the public facial-recognition overview →" href="https://github.com/isrreal/face-clock-evoluir-public#facial-recognition" rel="noopener noreferrer" target="_blank">Read the public facial-recognition overview →</a> <span data-en="The public repository does not include production code or tests.">The public repository does not include production code or tests.</span></p>
+</div>
+</article>
+<article class="case-block" id="ponto-estados">
+<div>
+<p class="section-kicker" data-en="Attendance workflow">Attendance workflow</p>
+<h2 data-en="Finite-state machine">Finite-state machine</h2>
+</div>
+<div class="case-prose">
+<p data-en="Each punch determines which actions are allowed next. Explicit transitions make invalid sequences easier to prevent and test than nested if/else branches.">Each punch determines which actions are allowed next. Explicit transitions make invalid sequences easier to prevent and test than nested if/else branches.</p>
+<p class="ponto-scroll-hint" data-en="Swipe to explore the diagram →">Swipe to explore the diagram →</p>
+<div aria-label="Start or clock-out: clock-in. Clock-in: break or clock-out. Break: return or clock-out. Return: break or clock-out." class="ponto-automaton" data-en-aria-label="Start or clock-out: clock-in. Clock-in: break or clock-out. Break: return or clock-out. Return: break or clock-out." role="img">
+<svg aria-hidden="true" focusable="false" viewbox="0 0 600 310">
+<defs><marker id="ponto-arrow" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M 0 0 L 10 5 L 0 10 z"></path></marker></defs>
+<g class="ponto-edges" fill="none" marker-end="url(#ponto-arrow)">
+<path d="M 105 154 H 166"></path>
+<path d="M 250 135 C 290 90 328 75 367 75"></path>
+<path d="M 444 90 V 131"></path>
+<path d="M 470 131 V 90"></path>
+<path d="M 250 170 C 300 220 335 245 367 245"></path>
+<path d="M 510 75 C 580 75 580 245 510 245"></path>
+<path d="M 510 153 C 550 160 550 220 510 235"></path>
+<path d="M 390 266 C 350 306 185 306 185 175"></path>
+</g>
+<g class="ponto-state"><rect height="42" rx="21" width="118" x="16" y="133"></rect><text data-en="Start" text-anchor="middle" x="75" y="160">Start</text></g>
+<g class="ponto-state"><rect height="42" rx="21" width="118" x="166" y="133"></rect><text data-en="Clock-in" text-anchor="middle" x="225" y="160">Clock-in</text></g>
+<g class="ponto-state"><rect height="42" rx="21" width="143" x="367" y="54"></rect><text data-en="Break" text-anchor="middle" x="438" y="81">Break</text></g>
+<g class="ponto-state"><rect height="42" rx="21" width="143" x="367" y="132"></rect><text data-en="Return" text-anchor="middle" x="438" y="159">Return</text></g>
+<g class="ponto-state"><rect height="42" rx="21" width="143" x="367" y="224"></rect><text data-en="Clock-out" text-anchor="middle" x="438" y="251">Clock-out</text></g>
+</svg>
+</div>
+<p class="ponto-note" data-en="Clock-out is also allowed during a break; after clock-out, a new clock-in can begin another cycle.">Clock-out is also allowed during a break; after clock-out, a new clock-in can begin another cycle.</p>
 </div>
 </article>
 <article class="case-block" id="atestados">

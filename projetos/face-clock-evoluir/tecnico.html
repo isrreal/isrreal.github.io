@@ -27,7 +27,7 @@
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="../../assets/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="../../styles.css?v=c54f0fb3173d">
+  <link rel="stylesheet" href="../../styles.css?v=e2d234392fd1">
   <script defer data-domain="israelsouza.speculummaius.com.br" src="https://plausible.io/js/script.tagged-events.js"></script>
   <script src="../../script.js?v=7a1a0465e0e4" defer></script>
 </head>
@@ -170,6 +170,38 @@
               <p>Detector e reconhecedor compartilhavam estado: 8 batidas causaram 24 falhas. Serializei o acesso e adicionei regressão com 8 threads × 3 frames.</p>
             </div>
             <p id="reconhecimento-reproducao"><span data-en="The protocol and results of this evaluation are summarized on this page.">O protocolo e os resultados desta avaliação estão resumidos nesta página.</span> <a class="text-link" href="https://github.com/isrreal/face-clock-evoluir-public#facial-recognition" target="_blank" rel="noopener noreferrer" data-en="Read the public facial-recognition overview →">Ler a visão pública sobre reconhecimento facial →</a> <span data-en="The public repository does not include production code or tests.">O repositório público não inclui o código de produção nem os testes.</span></p>
+          </div>
+        </article>
+
+        <article class="case-block" id="ponto-estados">
+          <div>
+            <p class="section-kicker" data-en="Attendance workflow">Fluxo de ponto</p>
+            <h2 data-en="Finite-state machine">Máquina de estados finitos</h2>
+          </div>
+          <div class="case-prose">
+            <p data-en="Each punch determines which actions are allowed next. Explicit transitions make invalid sequences easier to prevent and test than nested if/else branches.">Cada marcação determina as próximas ações permitidas. Transições explícitas facilitam impedir e testar sequências inválidas, sem depender de uma cadeia de if/else aninhados.</p>
+            <p class="ponto-scroll-hint" data-en="Swipe to explore the diagram →">Deslize para ver o diagrama →</p>
+            <div class="ponto-automaton" role="img" aria-label="Início ou saída: entrada. Entrada: pausa ou saída. Pausa: retorno ou saída. Retorno: pausa ou saída." data-en-aria-label="Start or clock-out: clock-in. Clock-in: break or clock-out. Break: return or clock-out. Return: break or clock-out.">
+              <svg viewBox="0 0 600 310" aria-hidden="true" focusable="false">
+                <defs><marker id="ponto-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" /></marker></defs>
+                <g class="ponto-edges" fill="none" marker-end="url(#ponto-arrow)">
+                  <path d="M 105 154 H 166" />
+                  <path d="M 250 135 C 290 90 328 75 367 75" />
+                  <path d="M 444 90 V 131" />
+                  <path d="M 470 131 V 90" />
+                  <path d="M 250 170 C 300 220 335 245 367 245" />
+                  <path d="M 510 75 C 580 75 580 245 510 245" />
+                  <path d="M 510 153 C 550 160 550 220 510 235" />
+                  <path d="M 390 266 C 350 306 185 306 185 175" />
+                </g>
+                <g class="ponto-state"><rect x="16" y="133" width="118" height="42" rx="21"/><text x="75" y="160" text-anchor="middle" data-en="Start">Início</text></g>
+                <g class="ponto-state"><rect x="166" y="133" width="118" height="42" rx="21"/><text x="225" y="160" text-anchor="middle" data-en="Clock-in">Entrada</text></g>
+                <g class="ponto-state"><rect x="367" y="54" width="143" height="42" rx="21"/><text x="438" y="81" text-anchor="middle" data-en="Break">Pausa</text></g>
+                <g class="ponto-state"><rect x="367" y="132" width="143" height="42" rx="21"/><text x="438" y="159" text-anchor="middle" data-en="Return">Retorno</text></g>
+                <g class="ponto-state"><rect x="367" y="224" width="143" height="42" rx="21"/><text x="438" y="251" text-anchor="middle" data-en="Clock-out">Saída</text></g>
+              </svg>
+            </div>
+            <p class="ponto-note" data-en="Clock-out is also allowed during a break; after clock-out, a new clock-in can begin another cycle.">A saída também é permitida durante a pausa; depois dela, uma nova entrada pode iniciar outro ciclo.</p>
           </div>
         </article>
 
