@@ -27,9 +27,9 @@
 <link href="/assets/favicon.svg" rel="icon" type="image/svg+xml"/>
 <link href="/assets/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
 <link href="/assets/apple-touch-icon.png" rel="apple-touch-icon"/>
-<link href="/styles.css?v=a7db40b4b888" rel="stylesheet"/>
+<link href="/styles.css?v=979426aa07c3" rel="stylesheet"/>
 <script data-domain="israelsouza.speculummaius.com.br" defer="" src="https://plausible.io/js/script.tagged-events.js"></script>
-<script defer="" src="/script.js?v=fd4a8df82778"></script>
+<script defer="" src="/script.js?v=7a1a0465e0e4"></script>
 </head>
 <body>
 <a class="skip-link" href="#conteudo">Skip to content</a>
@@ -205,59 +205,19 @@
 <p id="atestado-hog">HOG + SVM reached F1 0.636, below the original neural head (0.651). The selected solution combines EfficientNet’s 1,280-dimensional embeddings with Logistic Regression. OCR provides rule-based review.</p>
 <div class="interpretation fsm-explainer" id="atestado-fsm">
 <h3 data-en="Finite-state machine for certificate review">Finite-state machine for certificate review</h3>
-<p class="fsm-context" data-en="The classifier predicts whether the document is a medical certificate. The workflow state records where it is in review and which actions are allowed.">The classifier predicts whether the document is a medical certificate. The workflow state records where it is in review and which actions are allowed.</p>
-<div class="fsm-demo" data-fsm-demo="" data-fsm-path="classificado">
-<p class="fsm-caption" data-en="Simplified workflow · state names explain the logic; they are not literal API enums.">Simplified workflow · state names explain the logic; they are not literal API enums.</p>
-<div aria-label="Medical-certificate review states and transitions" class="fsm-flow" data-en-aria-label="Medical-certificate review states and transitions" role="group">
-<div class="fsm-node" data-fsm-state="recebido">
-<span class="fsm-step-no">01</span>
-<strong data-en="Received" data-fsm-name="">Received</strong>
-<small data-en="Document enters review">Document enters review</small>
-</div>
+<p class="fsm-caption" data-en="Simplified workflow; state names are illustrative.">Simplified workflow; state names are illustrative.</p>
+<div aria-label="Received, in analysis, classified or review pending, completed" class="fsm-flow" data-en-aria-label="Received, in analysis, classified or review pending, completed" role="group">
+<div class="fsm-node"><strong data-en="Received">Received</strong></div>
 <span aria-hidden="true" class="fsm-connector">→</span>
-<div class="fsm-node" data-fsm-state="analise">
-<span class="fsm-step-no">02</span>
-<strong data-en="In analysis" data-fsm-name="">In analysis</strong>
-<small data-en="Normalization · model · OCR/rules">Normalization · model · OCR/rules</small>
-</div>
+<div class="fsm-node"><strong data-en="In analysis">In analysis</strong></div>
 <span aria-hidden="true" class="fsm-connector">→</span>
-<div class="fsm-outcomes">
-<p data-en="Analysis outcome">Analysis outcome</p>
 <div class="fsm-outcome-list">
-<div class="fsm-node fsm-outcome" data-fsm-route="classificado" data-fsm-state="classificado">
-<strong data-en="Classified" data-fsm-name="">Classified</strong>
-<small data-en="Certificate identified">Certificate identified</small>
-</div>
-<div class="fsm-node fsm-outcome" data-fsm-route="revisao" data-fsm-state="revisao">
-<strong data-en="Review pending" data-fsm-name="">Review pending</strong>
-<small data-en="Unclear result · human review">Unclear result · human review</small>
-</div>
-</div>
+<div class="fsm-node"><strong data-en="Classified">Classified</strong></div>
+<div class="fsm-node"><strong data-en="Review pending">Review pending</strong></div>
 </div>
 <span aria-hidden="true" class="fsm-connector">→</span>
-<div class="fsm-node fsm-completed" data-fsm-state="concluido">
-<span class="fsm-step-no">04</span>
-<strong data-en="Completed" data-fsm-name="">Completed</strong>
-<small data-en="After a final decision">After a final decision</small>
+<div class="fsm-node"><strong data-en="Completed">Completed</strong></div>
 </div>
-</div>
-<div class="fsm-controls" data-fsm-controls="" hidden="">
-<fieldset class="fsm-path-picker">
-<legend data-en="Choose a path to simulate">Choose a path to simulate</legend>
-<div class="fsm-path-buttons">
-<button aria-pressed="true" data-en="Classified" data-fsm-path-select="classificado" type="button">Classified</button>
-<button aria-pressed="false" data-en="Review pending" data-fsm-path-select="revisao" type="button">Review pending</button>
-</div>
-</fieldset>
-<div class="fsm-playback">
-<button class="button button-primary" data-en="Play workflow" data-fsm-pause-en="Pause" data-fsm-pause-pt="Pausar" data-fsm-play="" data-fsm-play-en="Play workflow" data-fsm-play-pt="Reproduzir fluxo" type="button">Play workflow</button>
-<button class="button button-secondary" data-en="Advance step" data-fsm-step="" type="button">Advance step</button>
-<p aria-atomic="true" aria-live="polite" class="fsm-live" data-en="Choose a path, then play it or advance one step at a time." data-fsm-live="" role="status">Choose a path, then play it or advance one step at a time.</p>
-</div>
-<p class="fsm-motion-note" data-en="Reduced motion is enabled. Use Advance step to follow the workflow manually." data-fsm-motion-note="" hidden="">Reduced motion is enabled. Use Advance step to follow the workflow manually.</p>
-</div>
-</div>
-<p class="fsm-rationale"><strong data-en="Why use an FSM instead of nested if/else?">Why use an FSM instead of nested if/else?</strong> <span data-en="A condition handles one isolated rule; explicit states and allowed transitions organize the document lifecycle, prevent invalid jumps, and make each path easier to test and audit. If/else remains useful as a guard for each transition, without encoding the whole workflow in nested branches.">A condition handles one isolated rule; explicit states and allowed transitions organize the document lifecycle, prevent invalid jumps, and make each path easier to test and audit. If/else remains useful as a guard for each transition, without encoding the whole workflow in nested branches.</span></p>
 </div>
 <p data-en="Both detected 14/20 certificates, with 6 false negatives each. The hybrid: 9→2 false positives, accuracy 49/64→56/64, ROC/PR AUC 0.814/0.697→0.892/0.823. Metrics do not set the threshold." id="atestado-precisao">Both detected 14/20 certificates, with 6 false negatives each. The hybrid: 9→2 false positives, accuracy 49/64→56/64, ROC/PR AUC 0.814/0.697→0.892/0.823. Metrics do not set the threshold.</p>
 <p data-en="Each error shifts accuracy by 1.56 points; this sample is too small to rank classifiers by minor validation differences." id="atestado-ressalvas">Each error shifts accuracy by 1.56 points; this sample is too small to rank classifiers by minor validation differences.</p>
