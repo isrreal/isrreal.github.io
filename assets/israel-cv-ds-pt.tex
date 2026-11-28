@@ -29,7 +29,7 @@ Desenvolvedor Full Stack e Engenheiro de ML · Face Clock Evoluir\par
 Sistema REP-P em homologação. Versão v1.3.0-rc.3 implantada em ambiente de testes.\par
 \hangindent=1em\textbullet\ Triagem de atestados médicos: embeddings EfficientNet-B0 + regressão logística; OCR complementa com revisão por regras. F1 0,778, acurácia 0,875 em 64 documentos; amostra pequena limita generalização.\par
 \hangindent=1em\textbullet\ MLOps CPU: ONNX Runtime sem CUDA/PyTorch no runtime e Docker multi-stage. Imagem combinada de 8,06 GB para 423 MB (94,8\%); ganho isolado do multi-stage: 32,9 MiB (7,4\%), runtime fixo.\par
-\hangindent=1em\textbullet\ Modelei a revisão de atestados com máquina de estados finitos para permitir transições válidas, evitar estados inconsistentes e manter a decisão auditável.\par
+\hangindent=1em\textbullet\ Modelei a revisão de atestados com máquina de estados finitos: transições explícitas tornam os caminhos de classificação e revisão testáveis e auditáveis; regras if/else ficam como condições das transições, sem codificar o ciclo em ramificações aninhadas.\par
 \hangindent=1em\textbullet\ Benchmark público: aceitação de desconhecidos de 45,4\% em 0,363 para 0,2\% em 0,50. Não mede falsas rejeições; calibração com a população institucional segue pendente.\par
 \vspace{5pt}\textbf{Experiência Acadêmica, Pesquisa e Projetos}\par
 \textbf{Monitor PID · Algoritmos e Complexidade Computacional · UFC}\par

@@ -19,7 +19,7 @@ Desenvolvedor Full Stack e Engenheiro de ML · Face Clock Evoluir
 Sistema REP-P em homologação. Versão v1.3.0-rc.3 implantada em ambiente de testes.
 - Atuei na avaliação de reconhecimento facial 1:N e na integração do fluxo com APIs FastAPI e PostgreSQL/pgvector para servidor CPU-only.
 - Triagem de atestados médicos: embeddings EfficientNet-B0 + regressão logística; OCR complementa com revisão por regras. F1 0,778, acurácia 0,875 em 64 documentos; amostra pequena limita generalização.
-- Modelei a revisão de atestados com máquina de estados finitos para permitir transições válidas, evitar estados inconsistentes e manter a decisão auditável.
+- Modelei a revisão de atestados com máquina de estados finitos: transições explícitas tornam os caminhos de classificação e revisão testáveis e auditáveis; regras if/else ficam como condições das transições, sem codificar o ciclo em ramificações aninhadas.
 - Benchmark público: aceitação de desconhecidos de 45,4% em 0,363 para 0,2% em 0,50. Não mede falsas rejeições; calibração com a população institucional segue pendente.
 - Busca exata pgvector mantida: custo irrelevante no fluxo medido; HNSW economizou 0,036 ms/1.000 vetores, mas perdeu 8,5% de recall@1.
 - MLOps CPU: removi CUDA/PyTorch do runtime, exportei para ONNX Runtime e usei Docker multi-stage. Imagem de 8,06 GB para 423 MB (94,8%); multi-stage isolado: 32,9 MiB (7,4%), runtime fixo.

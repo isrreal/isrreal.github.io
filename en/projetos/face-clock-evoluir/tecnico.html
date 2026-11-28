@@ -203,6 +203,12 @@
 </div>
 </div>
 <p id="atestado-hog">HOG + SVM reached F1 0.636, below the original neural head (0.651). The selected solution combines EfficientNet’s 1,280-dimensional embeddings with Logistic Regression. OCR provides rule-based review.</p>
+<div class="interpretation" id="atestado-fsm">
+<h3>Finite-state machine for certificate review</h3>
+<p><strong>Class and state are different things:</strong> the classifier estimates whether a document is a medical certificate; the state records where that document is in review and which action is allowed.</p>
+<p><strong>Simplified flow:</strong> received → analysis (image normalization, EfficientNet + Logistic Regression, and OCR/rule checks) → classified or review pending → completed. The review path keeps an inconclusive case from being treated as a confirmed outcome. These labels explain the workflow; they are not claimed as literal API enum names.</p>
+<p><strong>Why use an FSM instead of a simple <code>if/else</code> chain?</strong> A conditional is enough for one isolated rule. Here, explicit states and allowed transitions centralize the document lifecycle, make invalid jumps harder to represent, and make classification, review, and completion paths easier to test and audit. <code>If/else</code> remains useful as a guard for each transition; it no longer has to encode the entire workflow through nested branches.</p>
+</div>
 <p data-en="Both detected 14/20 certificates, with 6 false negatives each. The hybrid: 9→2 false positives, accuracy 49/64→56/64, ROC/PR AUC 0.814/0.697→0.892/0.823. Metrics do not set the threshold." id="atestado-precisao">Both detected 14/20 certificates, with 6 false negatives each. The hybrid: 9→2 false positives, accuracy 49/64→56/64, ROC/PR AUC 0.814/0.697→0.892/0.823. Metrics do not set the threshold.</p>
 <p data-en="Each error shifts accuracy by 1.56 points; this sample is too small to rank classifiers by minor validation differences." id="atestado-ressalvas">Each error shifts accuracy by 1.56 points; this sample is too small to rank classifiers by minor validation differences.</p>
 </div>
