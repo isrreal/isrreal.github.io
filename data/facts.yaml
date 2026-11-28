@@ -10,6 +10,6 @@
   "hybrid_f1": "0.778",
   "hybrid_accuracy": "0.875",
   "version": "v1.3.0-rc.3",
-  "status_pt": "candidata a piloto institucional acompanhado",
-  "status_en": "supervised institutional pilot candidate"
+  "status_pt": "sistema REP-P em homologação",
+  "status_en": "REP-P system undergoing homologation"
 }

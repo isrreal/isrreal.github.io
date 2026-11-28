@@ -5,12 +5,12 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<meta content="Face Clock Evoluir: controlled recognition and classification experiments, security, delivery audits, and explicit limitations for a supervised pilot candidate." name="description"/>
+<meta content="Face Clock Evoluir: 1:N recognition, CPU inference, backend reliability, security, delivery evidence, and measured limits. The REP-P system is undergoing homologation." name="description"/>
 <meta content="Israel Souza Ferreira" name="author"/>
 <meta content="#071417" name="theme-color"/>
 <meta content="article" property="og:type"/>
 <meta content="Face Clock Evoluir — technical breakdown | Israel Souza Ferreira" property="og:title"/>
-<meta content="Face Clock Evoluir: controlled recognition and classification experiments, security, delivery audits, and explicit limitations for a supervised pilot candidate." property="og:description"/>
+<meta content="Face Clock Evoluir: 1:N recognition, CPU inference, backend reliability, security, delivery evidence, and measured limits. The REP-P system is undergoing homologation." property="og:description"/>
 <meta content="https://israelsouza.speculummaius.com.br/en/projetos/face-clock-evoluir/tecnico.html" property="og:url"/>
 <meta content="en_US" property="og:locale"/>
 <meta content="https://israelsouza.speculummaius.com.br/assets/og-portfolio.jpg" property="og:image"/>
@@ -80,7 +80,7 @@
 <ul aria-label="Topics on this page" class="case-meta">
 <li data-en="1:N facial recognition">1:N facial recognition</li>
 <li>Controlled experiments</li>
-<li data-en="pgvector; FAISS evaluated as an alternative">pgvector; FAISS evaluated as an alternative</li>
+<li data-en="Transactional pgvector; exact search retained">Transactional pgvector; exact search retained</li>
 <li>PyTorch + scikit-learn</li>
 <li data-en="Security and delivery preparation">Security and delivery preparation</li>
 <li data-en="Explicit limitations">Explicit limitations</li>
@@ -89,9 +89,10 @@
 </section>
 <section class="section section-alt" id="resumo-tecnico"><div class="container narrow">
 <p class="section-kicker">TL;DR</p><h2 data-en="A CPU-only ML system, with testable decisions.">A CPU-only ML system, with testable decisions.</h2>
-<p data-en="FastAPI + PostgreSQL/pgvector; YuNet + SFace for 1:N identification; a separate ONNX Runtime + OCR document service. Deployed to a test environment. v1.3.0-rc.3 is a supervised institutional pilot candidate.">FastAPI + PostgreSQL/pgvector; YuNet + SFace for 1:N identification; a separate ONNX Runtime + OCR document service. Deployed to a test environment. v1.3.0-rc.3 is a supervised institutional pilot candidate.</p>
+<p data-en="The REP-P system is undergoing homologation. Version v1.3.0-rc.3 is deployed in a test environment; deployment status and homologation status are separate.">The REP-P system is undergoing homologation. Version v1.3.0-rc.3 is deployed in a test environment; deployment status and homologation status are separate.</p>
 <p data-en="Current recognition benchmark: p95 74 ms with one identification, 1.87 s with 20. Document classification: F1 0.778 on a 297/64/64 split. These measure different tasks; historical diagnostics use other splits.">Current recognition benchmark: p95 74 ms with one identification, 1.87 s with 20. Document classification: F1 0.778 on a 297/64/64 split. These measure different tasks; historical diagnostics use other splits.</p>
-<p class="interpretation" data-en="Limits: institutional calibration and operational approval pending; small document test; one environment for load benchmarks; sample FAR=0 is not evidence of zero risk.">Limits: institutional calibration and operational approval pending; small document test; one environment for load benchmarks; sample FAR=0 is not evidence of zero risk.</p>
+<p class="interpretation" data-en="Limits: threshold calibration with the institution’s population remains necessary; the public-dataset benchmark does not measure enrolled-user rejection cost; ONNX parity was checked on 44 images only; the document test is small; load results come from one environment; sample FAR=0 is not evidence of zero risk.">Limits: threshold calibration with the institution’s population remains necessary; the public-dataset benchmark does not measure enrolled-user rejection cost; ONNX parity was checked on 44 images only; the document test is small; load results come from one environment; sample FAR=0 is not evidence of zero risk.</p>
+<p data-en="Ongoing local development adds a host-only installer that generates independent secrets, guided setup, role-aware checklists and larger shared typography; these changes are not part of the documented rc.3 release.">Ongoing local development adds a host-only installer that generates independent secrets, guided setup, role-aware checklists and larger shared typography; these changes are not part of the documented rc.3 release.</p>
 <figure class="architecture" id="arquitetura-tecnica">
 <figcaption data-en="Documented architecture · CPU-only target">Documented architecture · CPU-only target</figcaption>
 <ol class="architecture-flow">
@@ -111,7 +112,7 @@
 <a data-en="F · Performance and deployment · historical measurements" href="#entrega">F · Performance and deployment · historical measurements</a>
 </nav></div></section>
 <section class="section" id="leitura"><div class="container narrow"><p class="section-kicker" data-en="Evidence map">Evidence map</p><h2 data-en="Current results and historical investigations.">Current results and historical investigations.</h2><p data-en="Recognition and document benchmarks are current; diagnostics and packaging records are historical. Metrics from different splits are not comparable.">Recognition and document benchmarks are current; diagnostics and packaging records are historical. Metrics from different splits are not comparable.</p>
-<p class="interpretation" data-en="This delivery uses YuNet + SFace (128 dimensions); public documentation also describes historical InsightFace. v1.3.0-rc.3 is an institutional supervised-pilot candidate.">This delivery uses YuNet + SFace (128 dimensions); public documentation also describes historical InsightFace. v1.3.0-rc.3 is an institutional supervised-pilot candidate.</p></div></section>
+<p class="interpretation" data-en="This delivery uses YuNet + SFace (128 dimensions); the public documentation also describes the historical InsightFace architecture. The current REP-P system is undergoing homologation and is deployed in a test environment.">This delivery uses YuNet + SFace (128 dimensions); the public documentation also describes the historical InsightFace architecture. The current REP-P system is undergoing homologation and is deployed in a test environment.</p></div></section>
 <section class="section">
 <div class="container case-content">
 <article class="case-block" id="reconhecimento">
@@ -130,14 +131,14 @@
 <tr id="tabela-reconhecimento-cabecalho"><th scope="col">Question</th><th scope="col">Before</th><th scope="col">Measurement</th><th scope="col">Decision</th></tr>
 </thead>
 <tbody>
-<tr data-en='&lt;th scope="row"&gt;Which threshold to accept?&lt;/th&gt;&lt;td&gt;0.363, published for 1:1&lt;/td&gt;&lt;td&gt;45.4% of unknown people accepted; at 0.50, 0.2%&lt;/td&gt;&lt;td&gt;Lower acceptance of unknown people is better. Selected 0.50; enrolled-user rejection cost and gallery effects need remeasurement at the client.&lt;/td&gt;' id="reconhecimento-limiar"><th scope="row">Which threshold to accept?</th><td>0.363, published for 1:1</td><td>45.4% of unknown people accepted; at 0.50, 0.2%</td><td>Lower acceptance of unknown people is better. Selected 0.50; enrolled-user rejection cost and gallery effects need remeasurement at the client.</td></tr>
+<tr data-en='&lt;th scope="row"&gt;Which threshold to accept?&lt;/th&gt;&lt;td&gt;0.363 reference threshold, published for 1:1&lt;/td&gt;&lt;td&gt;Public-dataset benchmark: 45.4% of unknown people accepted at 0.363; 0.2% at 0.50&lt;/td&gt;&lt;td&gt;The higher threshold reduced unknown-person acceptance in this benchmark. Selected 0.50 for the measured setup; it does not measure false rejection among enrolled people. Calibrate with the institution’s population and gallery.&lt;/td&gt;' id="reconhecimento-limiar"><th scope="row">Which threshold to accept?</th><td>0.363 reference threshold, published for 1:1</td><td>Public-dataset benchmark: 45.4% of unknown people accepted at 0.363; 0.2% at 0.50</td><td>The higher threshold reduced unknown-person acceptance in this benchmark. Selected 0.50 for the measured setup; it does not measure false rejection among enrolled people. Calibrate with the institution’s population and gallery.</td></tr>
 <tr data-en='&lt;th scope="row"&gt;How many frames?&lt;/th&gt;&lt;td&gt;5 frames, 160 ms apart&lt;/td&gt;&lt;td&gt;Identical accuracy from 1 to 8; two extras cost ~3 s of CPU in the ablation experiment&lt;/td&gt;&lt;td&gt;3 frames preserve median aggregation and liveness signals with less work. Ablation cost is not the current service p95 latency.&lt;/td&gt;' id="reconhecimento-frames"><th scope="row">How many frames?</th><td>5 frames, 160 ms apart</td><td>Identical accuracy from 1 to 8; two extras cost ~3 s of CPU in the ablation experiment</td><td>3 frames preserve median aggregation and liveness signals with less work. Ablation cost is not the current service p95 latency.</td></tr>
-<tr data-en='&lt;th scope="row"&gt;Adopt FAISS?&lt;/th&gt;&lt;td&gt;Expected scaling benefit&lt;/td&gt;&lt;td&gt;Exact search: 0.076 ms/1,000 vectors; HNSW: 0.04 ms, recall@1 0.915&lt;/td&gt;&lt;td&gt;HNSW is ~0.036 ms faster, but misses 8.5% of exact nearest neighbors in the trial. Too little gain to accept the recall loss; kept transactional pgvector.&lt;/td&gt;' id="reconhecimento-faiss"><th scope="row">Adopt FAISS?</th><td>Expected scaling benefit</td><td>Exact search: 0.076 ms/1,000 vectors; HNSW: 0.04 ms, recall@1 0.915</td><td>HNSW is ~0.036 ms faster, but misses 8.5% of exact nearest neighbors in the trial. Too little gain to accept the recall loss; kept transactional pgvector.</td></tr>
+<tr data-en='&lt;th scope="row"&gt;Was approximate search useful in the measured flow?&lt;/th&gt;&lt;td&gt;Exact pgvector search&lt;/td&gt;&lt;td&gt;At 1,000 vectors: exact search 0.076 ms; HNSW 0.04 ms, recall@1 0.915&lt;/td&gt;&lt;td&gt;Exact vector search had negligible cost in the tested attendance flow. HNSW saved about 0.036 ms in this benchmark while losing 8.5% recall@1; retained exact transactional pgvector search. This test does not establish larger-gallery capacity.&lt;/td&gt;' id="reconhecimento-busca-vetorial"><th scope="row">Was approximate search useful in the measured flow?</th><td>Exact pgvector search</td><td>At 1,000 vectors: exact search 0.076 ms; HNSW 0.04 ms, recall@1 0.915</td><td>Exact vector search had negligible cost in the tested attendance flow. HNSW saved about 0.036 ms in this benchmark while losing 8.5% recall@1; retained exact transactional pgvector search. This test does not establish larger-gallery capacity.</td></tr>
 <tr class="case-table-highlight" data-en='&lt;th scope="row"&gt;Replace the model?&lt;/th&gt;&lt;td&gt;Historical InsightFace: 512 dimensions&lt;/td&gt;&lt;td&gt;YuNet + SFace: 128 dimensions; observed FAR=0 at the comparable point and 32× less CPU&lt;/td&gt;&lt;td&gt;Less CPU is better for the target server. Sample FAR=0 does not prove zero risk; different models and thresholds require recalibration.&lt;/td&gt;' id="reconhecimento-modelo"><th scope="row">Replace the model?</th><td>Historical InsightFace: 512 dimensions</td><td>YuNet + SFace: 128 dimensions; observed FAR=0 at the comparable point and 32× less CPU</td><td>Less CPU is better for the target server. Sample FAR=0 does not prove zero risk; different models and thresholds require recalibration.</td></tr>
 </tbody>
 </table>
 </div>
-<figcaption id="tabela-reconhecimento-nota">Threshold and frame count were measured on public data and synthetic sessions; client calibration remains necessary.</figcaption><p class="interpretation" data-en="p95 rises from 74 ms with one identification to 1.87 s with 20. The ~1.2-million-vector estimate is extrapolated, not tested.">p95 rises from 74 ms with one identification to 1.87 s with 20. The ~1.2-million-vector estimate is extrapolated, not tested.</p>
+<figcaption id="tabela-reconhecimento-nota">Threshold and frame count were measured on a public dataset and synthetic sessions. Lower unknown-person acceptance does not measure false rejection among enrolled people; calibration with the institution’s real population and gallery remains necessary.</figcaption>
 </figure>
 <div aria-label="Current facial-recognition latency" class="case-results">
 <div class="case-result">
@@ -148,17 +149,13 @@
 <strong data-en="1.87&amp;nbsp;s">1.87 s</strong>
 <span>p95 with 20 concurrent identifications in the CPU-only benchmark</span>
 </div>
-<div class="case-result">
-<strong>~1.2 million</strong>
-<span>vectors before exact search is projected to reach 50 ms</span>
-</div>
 </div>
 <div class="case-formula" id="reconhecimento-concorrencia">
 <p class="section-kicker">Unplanned finding</p>
 <p><strong>Two simultaneous clock-ins caused 6 out of 6 extraction failures.</strong></p>
 <p>Detector and recognizer shared state: 8 punches caused 24 failures. I serialized access and added a regression test with 8 threads × 3 frames.</p>
 </div>
-<p id="reconhecimento-reproducao">Notebooks 15–18 and <code>ml/face_bench.py</code> reproduce extraction, normalization, and thresholds.</p>
+<p id="reconhecimento-reproducao">The protocol and results of this evaluation are summarized on this page. <a class="text-link" data-en="Read the public facial-recognition overview →" href="https://github.com/isrreal/face-clock-evoluir-public#facial-recognition" rel="noopener noreferrer" target="_blank">Read the public facial-recognition overview →</a> The public repository does not include production code or tests.</p>
 </div>
 </article>
 <article class="case-block" id="atestados">
@@ -367,6 +364,7 @@
 </div>
 <p data-en="The public documentation summarizes the security controls. Implementation details require validation against the private code; legal compliance assessment remains outside this project.">The public documentation summarizes the security controls. Implementation details require validation against the private code; legal compliance assessment remains outside this project.</p>
 <p><a class="text-link" data-en="Read the public documentation →" href="https://github.com/isrreal/face-clock-evoluir-public#security-controls" rel="noopener noreferrer" target="_blank">Read the public documentation →</a></p>
+<p><a class="text-link" data-en="Read the public validation scope →" href="https://github.com/isrreal/face-clock-evoluir-public#quality-and-validation" rel="noopener noreferrer" target="_blank">Read the public validation scope →</a></p>
 </div>
 </article>
 <article class="case-block" id="procedencia">
@@ -435,7 +433,7 @@
 </div>
 <figcaption id="tabela-multi-stage-nota">Both images loaded the ONNX model and returned <code>200</code> from <code>/health</code>. The benchmark is reproducible through the project Dockerfiles and scripts.</figcaption>
 </figure>
-<p data-en="32.9 MiB less (7.4%) is a modest packaging improvement with a fixed runtime. The historical ~94.6% inference-image reduction includes removing CUDA/PyTorch; it cannot be attributed solely to multi-stage builds." id="multi-stage-conclusao">32.9 MiB less (7.4%) is a modest packaging improvement with a fixed runtime. The historical ~94.6% inference-image reduction includes removing CUDA/PyTorch; it cannot be attributed solely to multi-stage builds.</p>
+<p data-en="The 32.9 MiB reduction (7.4%) isolates the multi-stage packaging gain with the runtime fixed. The measured inference-image change from 8.06 GB to 423 MB (94.8%) also reflects removing CUDA/PyTorch runtime dependencies and exporting to ONNX Runtime; it is not attributable to multi-stage alone." id="multi-stage-conclusao">The 32.9 MiB reduction (7.4%) isolates the multi-stage packaging gain with the runtime fixed. The measured inference-image change from 8.06 GB to 423 MB (94.8%) also reflects removing CUDA/PyTorch runtime dependencies and exporting to ONNX Runtime; it is not attributable to multi-stage alone.</p>
 </details>
 </article>
 <article class="case-block" id="progressao">
@@ -452,7 +450,7 @@
 <thead id="tabela-progressao-cabecalho"><tr><th scope="col">Release</th><th scope="col">Backend</th><th scope="col">Inference</th><th scope="col">Total</th><th scope="col">What changed</th></tr></thead>
 <tbody>
 <tr id="tabela-progressao-100"><th scope="row">1.0.0</th><td>2.52 GB</td><td>8.06 GB</td><td>10.59 GB</td><td>starting point</td></tr>
-<tr id="tabela-progressao-102"><th scope="row">1.0.2</th><td>not rebuilt</td><td>0.43 GB</td><td>—</td><td>inference moves from CUDA + PyTorch to ONNX Runtime</td></tr>
+<tr id="tabela-progressao-102"><th scope="row">1.0.2</th><td>not rebuilt</td><td>423 MB</td><td>—</td><td>inference moves from CUDA + PyTorch to ONNX Runtime</td></tr>
 <tr id="tabela-progressao-108"><th scope="row">1.0.8</th><td>2.17 GB</td><td>0.42 GB</td><td>2.60 GB</td><td>no single cause recorded in the manifest</td></tr>
 <tr class="case-table-highlight" id="tabela-progressao-1010"><th scope="row">1.0.10</th><td>0.69 GB</td><td>0.42 GB</td><td>1.11 GB</td><td>the facial-model swap, driven by licensing, takes the heavy dependency with it</td></tr>
 <tr id="tabela-progressao-121"><th scope="row">1.2.1</th><td>0.69 GB</td><td>0.42 GB</td><td>1.11 GB</td><td>unchanged for four releases</td></tr>
@@ -475,7 +473,7 @@
 <span>is what the client downloads today, with the images compressed into the package</span>
 </div>
 </div>
-<p data-en="10.59 → 1.11 GB means about 89.5% less total disk (9.48 GB from rounded values). Inference alone fell about 94.6%; these have different denominators. The largest drop came from the runtime; the next from the facial model. Compressed images (414 MB), installed size, and RAM are distinct measurements." id="progressao-conclusao">10.59 → 1.11 GB means about 89.5% less total disk (9.48 GB from rounded values). Inference alone fell about 94.6%; these have different denominators. The largest drop came from the runtime; the next from the facial model. Compressed images (414 MB), installed size, and RAM are distinct measurements.</p>
+<p data-en="The recorded release series totals 10.59 → 1.11 GB of disk, a 9.48 GB difference using rounded values. The separately measured inference image changed from 8.06 GB to 423 MB (94.8%). These figures have different denominators; compressed download size, installed image size, and RAM are distinct measurements." id="progressao-conclusao">The recorded release series totals 10.59 → 1.11 GB of disk, a 9.48 GB difference using rounded values. The separately measured inference image changed from 8.06 GB to 423 MB (94.8%). These figures have different denominators; compressed download size, installed image size, and RAM are distinct measurements.</p>
 </details>
 </article>
 <aside class="case-highlight" id="execucao">
@@ -483,29 +481,40 @@
 <p class="lead">CPU inference remains synchronous; asynchronous concurrency handles I/O waits.</p>
 <p class="case-highlight-note">Load testing revealed connections held during bcrypt, exhausting the pool. With hashes costing about 100 ms, each connection limited throughput to ten logins per second. The diagnosis indicated releasing connections before hashing.</p>
 </aside>
+<aside class="case-highlight" id="reenvio-ponto">
+<p class="section-kicker" data-en="Transactional consistency">Transactional consistency</p>
+<p class="lead" data-en="A lost response must not create another attendance record.">A lost response must not create another attendance record.</p>
+<p class="case-highlight-note" data-en="Each attempt carries a UUID. A PostgreSQL reservation commits the record, balance calculation, and response together; retries return the original result. A test with four independent processes produced a single record. Captures stay in page memory while confirmation is pending; legacy clients without a UUID retain only process-local protection.">Each attempt carries a UUID. A PostgreSQL reservation commits the record, balance calculation, and response together; retries return the original result. A test with four independent processes produced a single record. Captures stay in page memory while confirmation is pending; legacy clients without a UUID retain only process-local protection.</p>
+</aside>
+<aside class="case-highlight" id="acervo-fiscal">
+<p class="section-kicker" data-en="Auditability and preservation">Auditability and preservation</p>
+<p class="lead" data-en="Corrections preserve the original attendance record.">Corrections preserve the original attendance record.</p>
+<p class="case-highlight-note" data-en="An append-only PostgreSQL ledger assigns transactional sequence numbers per establishment. Historical snapshots separate original records from justified corrections and approved daily closing. Signed fiscal exports and receipts are tested with ephemeral certificates and independent OpenSSL verification. Responsibility document validation requires a personal certificate holder and rejects corporate certificates containing a representative's personal identifier. Legal registration, an actual ICP-Brasil certificate and operational validation remain external prerequisites; this implementation does not claim regulatory compliance.">An append-only PostgreSQL ledger assigns transactional sequence numbers per establishment. Historical snapshots separate original records from justified corrections and approved daily closing. Signed fiscal exports and receipts are tested with ephemeral certificates and independent OpenSSL verification. Responsibility document validation requires a personal certificate holder and rejects corporate certificates containing a representative's personal identifier. Legal registration, an actual ICP-Brasil certificate and operational validation remain external prerequisites; this implementation does not claim regulatory compliance.</p>
+</aside>
 <article class="case-block" id="entrega">
 <div>
 <p class="section-kicker">Hardware constraint</p>
 <h2>The target server had no GPU.</h2>
 </div>
 <details class="case-prose evidence-detail"><summary><span data-en="Inspect disk, RAM, and ONNX parity">Inspect disk, RAM, and ONNX parity</span></summary>
-<p class="lead">The target server had Intel HD 4600, 8 GB RAM, and no dedicated GPU. The initial image included about 6 GB of CUDA and cuDNN unused on that hardware.</p>
-<p>I measured <strong>disk</strong> and <strong>memory</strong> separately. CUDA drove disk cost; in RAM, the facial package loaded five models to use two, replicated per server process.</p>
+<p class="lead">The target server is CPU-only. The initial inference image included CUDA/PyTorch dependencies the environment did not use.</p>
+<p>To fit inference to that hardware, I removed GPU dependencies from the runtime, exported the classifier to ONNX Runtime, and optimized packaging.</p>
 <div aria-label="Capacity planning results" class="case-results" data-en-aria-label="Capacity planning results">
 <div class="case-result">
-<strong>−2 GB</strong>
-<span>of RAM returned to the system, about one quarter of the machine</span>
+<strong>94.8%</strong>
+<span>inference-image reduction, from 8.06 GB to 423 MB</span>
 </div>
 <div class="case-result">
-<strong>−95%</strong>
-<span>in inference-image size, from 8.1 GB to 433 MB</span>
+<strong>44</strong>
+<span>images; same preprocessing and maximum probability difference of 9.4e-05</span>
 </div>
 <div class="case-result">
 <strong>0</strong>
-<span>classifier decisions changed when switching runtime</span>
+<span>decisions changed at the tested threshold</span>
 </div>
 </div>
-<p>I migrated the classifier to ONNX Runtime. The export script compares runtimes on the held-out test and fails if any decision changes. Preprocessing was bit-identical, with no changed decisions.</p>
+<p>This comparison demonstrates PyTorch → ONNX parity on those 44 images; it does not prove overall model quality.</p>
+<p><a class="text-link" data-en="Read the public deployment notes →" href="https://github.com/isrreal/face-clock-evoluir-public/blob/main/docs/deployment.md" rel="noopener noreferrer" target="_blank">Read the public deployment notes →</a></p>
 </details>
 </article>
 <aside class="case-highlight" id="isolamento">

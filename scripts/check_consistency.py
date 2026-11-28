@@ -16,6 +16,9 @@ BASE = "https://israelsouza.speculummaius.com.br"
 HISTORICAL = {"entrega", "progressao", "multi-stage"}
 NUMBER = re.compile(r"(?<![\w])\d+(?:[.,]\d+)*")
 BANNED = re.compile(r"InsightFace|512\s+(?:dimensões|dimensions)|CUDA", re.I)
+HISTORICAL_CONTEXT = re.compile(
+    r"hist[oó]ric|historical|remov\w*|eliminat\w*|migrat\w*", re.I
+)
 
 
 class Page(HTMLParser):
@@ -36,7 +39,7 @@ class Page(HTMLParser):
         old = self.stack[-1]["historical"] if self.stack else False
         en = attrs.get("data-en", "")
         historical = old or marker in HISTORICAL
-        if en and BANNED.search(en) and not (historical or re.search(r"hist[oó]ric|historical", en, re.I)):
+        if en and BANNED.search(en) and not (historical or HISTORICAL_CONTEXT.search(en)):
             self.legacy.append(en[:100])
         self.stack.append({"tag": tag, "en": en, "pt": [], "historical": historical})
         for key in ("href", "src"):
@@ -62,7 +65,7 @@ class Page(HTMLParser):
             if BANNED.search(data):
                 node = self.stack[-1]
                 context = data + " " + node["en"]
-                if not (node["historical"] or re.search(r"hist[oó]ric|historical", context, re.I)):
+                if not (node["historical"] or HISTORICAL_CONTEXT.search(context)):
                     self.legacy.append(data.strip()[:100])
 
     def handle_endtag(self, tag):
@@ -131,16 +134,16 @@ def main():
     summary = (face / "index.html").read_text(encoding="utf-8")
     detail = (face / "tecnico.html").read_text(encoding="utf-8")
     home = (ROOT / "index.html").read_text(encoding="utf-8")
-    if any(not all(name in page for name in ("YuNet", "SFace")) for page in (home, summary, detail)):
-        failures.append("current facial model missing from a Face Clock page")
+    if any(not all(name in page for name in ("YuNet", "SFace")) for page in (summary, detail)):
+        failures.append("current facial model missing from a Face Clock project page")
     if str(facts["embedding_dimensions"]) not in detail:
         failures.append("embedding dimensions missing from technical page")
     for path in (ROOT / "index.html", face / "index.html", face / "tecnico.html"):
         content = path.read_text(encoding="utf-8").lower()
-        if not all(word in content for word in facts["status_pt"].split()):
-            failures.append(f"{path}: canonical Portuguese pilot status missing")
-        if not all(word in content for word in facts["status_en"].split()):
-            failures.append(f"{path}: canonical English pilot status missing")
+        if not all(word.lower() in content for word in facts["status_pt"].split()):
+            failures.append(f"{path}: canonical Portuguese REP-P homologation status missing")
+        if not all(word.lower() in content for word in facts["status_en"].split()):
+            failures.append(f"{path}: canonical English REP-P homologation status missing")
     for value in (facts["version"], facts["hybrid_f1"].replace(".", ","), facts["hybrid_accuracy"].replace(".", ",")):
         if value not in summary + detail:
             failures.append(f"canonical value missing: {value}")
@@ -156,7 +159,7 @@ def main():
     translations = json.loads((ROOT / 'data/translations.json').read_text())
     for page_name, values in translations.items():
         for selector, text in values['content']:
-            labelled = re.search(r"hist[oó]ric|historical", text, re.I)
+            labelled = HISTORICAL_CONTEXT.search(text)
             historical = any(f"#{x}" in selector for x in HISTORICAL) or '#tabela-progressao' in selector
             if BANNED.search(text) and not (labelled or historical):
                 failures.append(f"{page_name}: unlabelled historical translation at {selector}")

@@ -140,7 +140,7 @@
   },
   "face-clock": {
     "title": "Face Clock Evoluir | Israel Souza Ferreira",
-    "description": "1:N facial identification, FastAPI, PostgreSQL/pgvector, and CPU-only engineering. Deployed to a test environment; institutional calibration and operational approval pending.",
+    "description": "1:N facial identification, CPU-ready inference, API and PostgreSQL/pgvector integration. The REP-P system is undergoing homologation; deployment is in a test environment.",
     "content": [
       [
         ".skip-link",
@@ -183,7 +183,7 @@
   },
   "face-clock-tecnico": {
     "title": "Face Clock Evoluir — technical breakdown | Israel Souza Ferreira",
-    "description": "Face Clock Evoluir: controlled recognition and classification experiments, security, delivery audits, and explicit limitations for a supervised pilot candidate.",
+    "description": "Face Clock Evoluir: 1:N recognition, CPU inference, backend reliability, security, delivery evidence, and measured limits. The REP-P system is undergoing homologation.",
     "content": [
       [
         ".skip-link",
@@ -490,16 +490,8 @@
         "of RAM returned to the system, about one quarter of the machine"
       ],
       [
-        "#entrega .case-results .case-result:nth-child(2) span",
-        "in inference-image size, from 8.1&nbsp;GB to 433&nbsp;MB"
-      ],
-      [
-        "#entrega .case-results .case-result:nth-child(3) span",
-        "classifier decisions changed when switching runtime"
-      ],
-      [
         "#entrega .case-prose > p:nth-of-type(3)",
-        "I migrated the classifier to ONNX Runtime. The export script compares runtimes on the held-out test and fails if any decision changes. Preprocessing was bit-identical, with no changed decisions."
+        "This comparison demonstrates PyTorch → ONNX parity on those 44 images; it does not prove overall model quality."
       ],
       [
         "#multi-stage .section-kicker",
@@ -559,7 +551,7 @@
       ],
       [
         "#tabela-progressao-102",
-        "<th scope=\"row\">1.0.2</th><td>not rebuilt</td><td>0.43&nbsp;GB</td><td>—</td><td>inference moves from CUDA + PyTorch to ONNX Runtime</td>"
+        "<th scope=\"row\">1.0.2</th><td>not rebuilt</td><td>423 MB</td><td>—</td><td>inference moves from CUDA + PyTorch to ONNX Runtime</td>"
       ],
       [
         "#tabela-progressao-108",
@@ -643,7 +635,7 @@
       ],
       [
         "#reconhecimento-lead",
-        "I evaluated threshold, frame count, vector index, and model replacement in the kiosk pipeline."
+        "I evaluated the 1:N threshold, frame count, vector-search cost, and model replacement in the attendance flow."
       ],
       [
         "#reconhecimento-scroll",
@@ -659,7 +651,7 @@
       ],
       [
         "#tabela-reconhecimento-nota",
-        "Threshold and frame count were measured on public data and synthetic sessions; client calibration remains necessary."
+        "Threshold and frame count were measured on a public dataset and synthetic sessions. Lower unknown-person acceptance does not measure false rejection among enrolled people; calibration with the institution’s real population and gallery remains necessary."
       ],
       [
         "#reconhecimento .case-result:nth-child(1) span",
@@ -668,14 +660,6 @@
       [
         "#reconhecimento .case-result:nth-child(2) span",
         "p95 with 20 concurrent identifications in the CPU-only benchmark"
-      ],
-      [
-        "#reconhecimento .case-result:nth-child(3) strong",
-        "~1.2 million"
-      ],
-      [
-        "#reconhecimento .case-result:nth-child(3) span",
-        "vectors before exact search is projected to reach 50&nbsp;ms"
       ],
       [
         "#reconhecimento-concorrencia .section-kicker",
@@ -691,7 +675,7 @@
       ],
       [
         "#reconhecimento-reproducao",
-        "Notebooks 15–18 and <code>ml/face_bench.py</code> reproduce extraction, normalization, and thresholds."
+        "The protocol and results of this evaluation are summarized on this page. The public repository does not include production code or tests."
       ],
       [
         "footer .text-link",

@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Experimentos do Face Clock Evoluir: limiar facial, frames, FAISS, concorrência, baselines de classificação, segurança e benchmarks de entrega.">
+  <meta name="description" content="Protocolos do Face Clock Evoluir: reconhecimento 1:N, limiar, inferência ONNX em CPU, confiabilidade do backend, segurança e limites medidos.">
   <meta name="author" content="Israel Souza Ferreira">
   <meta name="theme-color" content="#071417">
 
   <meta property="og:type" content="article">
   <meta property="og:title" content="Face Clock Evoluir — estrutura técnica | Israel Souza Ferreira">
-  <meta property="og:description" content="Protocolos, benchmarks, baselines e limitações por trás das decisões do Face Clock Evoluir.">
+  <meta property="og:description" content="Protocolos do Face Clock Evoluir: reconhecimento 1:N, limiar, inferência ONNX em CPU, confiabilidade do backend, segurança e limites medidos.">
   <meta property="og:url" content="https://israelsouza.speculummaius.com.br/projetos/face-clock-evoluir/tecnico.html">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:image" content="https://israelsouza.speculummaius.com.br/assets/og-portfolio.jpg">
@@ -86,7 +86,7 @@
         <ul class="case-meta" aria-label="Assuntos desta página">
           <li data-en="1:N facial recognition">Reconhecimento 1:N</li>
           <li>Experimentos controlados</li>
-          <li  data-en="pgvector; FAISS evaluated as an alternative">pgvector; FAISS avaliado como alternativa</li>
+          <li data-en="Transactional pgvector; exact search retained">pgvector transacional; busca exata mantida</li>
           <li>PyTorch + scikit-learn</li>
           <li data-en="Security and delivery preparation">Segurança e preparação de entrega</li>
           <li data-en="Explicit limitations">Limitações explícitas</li>
@@ -96,9 +96,10 @@
 
 <section class="section section-alt" id="resumo-tecnico"><div class="container narrow">
 <p class="section-kicker">TL;DR</p><h2 data-en="A CPU-only ML system, with testable decisions.">Sistema de ML em CPU, com decisões verificáveis.</h2>
-<p data-en="FastAPI + PostgreSQL/pgvector; YuNet + SFace for 1:N identification; a separate ONNX Runtime + OCR document service. Deployed to a test environment. v1.3.0-rc.3 is a supervised institutional pilot candidate.">FastAPI + PostgreSQL/pgvector; YuNet + SFace para identificação 1:N; serviço separado de documentos com ONNX Runtime + OCR. Implantado em ambiente de testes. v1.3.0-rc.3 é candidata a piloto institucional acompanhado.</p>
-<p data-en="Current recognition benchmark: p95 74 ms with one identification, 1.87 s with 20. Document classification: F1 0.778 on a 297/64/64 split. These measure different tasks; historical diagnostics use other splits.">Benchmark atual de reconhecimento: p95 de 74 ms com uma identificação e 1,87 s com 20. Classificação documental: F1 0,778 no split 297/64/64. São tarefas distintas; diagnósticos históricos usam outros splits.</p>
-<p class="interpretation" data-en="Limits: institutional calibration and operational approval pending; small document test; one environment for load benchmarks; sample FAR=0 is not evidence of zero risk.">Limites: calibração institucional e aprovação operacional pendentes; teste documental pequeno; carga medida em um ambiente; FAR=0 na amostra não comprova risco zero.</p>
+<p data-en="The REP-P system is undergoing homologation. Version v1.3.0-rc.3 is deployed in a test environment; deployment status and homologation status are separate.">O sistema REP-P está em homologação. A versão v1.3.0-rc.3 está implantada em ambiente de testes; situação de implantação e situação da homologação são distintas.</p>
+<p data-en="Controlled CPU benchmark: recognition p95 was 74 ms with one identification and 1.87 s with 20. The document-classification benchmark reached F1 0.778 on a 297/64/64 split. These results measure different tasks and environments.">Benchmark controlado em CPU: p95 de reconhecimento de 74 ms com uma identificação e 1,87 s com 20. O benchmark de classificação documental atingiu F1 0,778 no split 297/64/64. São tarefas e ambientes de medição diferentes.</p>
+<p class="interpretation" data-en="Limits: threshold calibration with the institution’s population remains necessary; the public-dataset benchmark does not measure enrolled-user rejection cost; ONNX parity was checked on 44 images only; the document test is small; load results come from one environment; sample FAR=0 is not evidence of zero risk.">Limites: o limiar ainda precisa de calibração com a população da instituição; o benchmark com base pública não mede o custo de rejeição de pessoas cadastradas; a paridade ONNX foi avaliada em apenas 44 imagens; o teste documental é pequeno; os resultados de carga vêm de um ambiente; FAR=0 na amostra não comprova risco zero.</p>
+<p data-en="Ongoing local development adds a host-only installer that generates independent secrets, guided setup, role-aware checklists and larger shared typography; these changes are not part of the documented rc.3 release.">Na evolução local, um instalador restrito ao host gera segredos independentes; o setup orienta responsáveis e usa tipografia compartilhada ampliada. Essas mudanças não integram a versão rc.3 documentada.</p>
 <figure class="architecture" id="arquitetura-tecnica">
 <figcaption data-en="Documented architecture · CPU-only target">Arquitetura documentada · servidor CPU-only</figcaption>
 <ol class="architecture-flow">
@@ -118,7 +119,7 @@
 <a href="#entrega" data-en="F · Performance and deployment · historical measurements">F · Performance e deployment · medições históricas</a>
 </nav></div></section>
 <section class="section " id="leitura"><div class="container narrow"><p class="section-kicker" data-en="Evidence map">Mapa das evidências</p><h2  data-en="Current results and historical investigations.">Resultados atuais e investigações históricas.</h2><p  data-en="Recognition and document benchmarks are current; diagnostics and packaging records are historical. Metrics from different splits are not comparable.">Reconhecimento e atestados trazem benchmarks atuais; diagnósticos e empacotamento são históricos. Métricas de splits diferentes não são comparáveis.</p>
-<p class="interpretation" data-en="This delivery uses YuNet + SFace (128 dimensions); public documentation also describes historical InsightFace. v1.3.0-rc.3 is an institutional supervised-pilot candidate.">Esta entrega usa YuNet + SFace (128 dimensões); a documentação pública também descreve o InsightFace histórico. A v1.3.0-rc.3 é candidata a piloto institucional acompanhado.</p></div></section>
+<p class="interpretation" data-en="This delivery uses YuNet + SFace (128 dimensions); the public documentation also describes the historical InsightFace architecture. The current REP-P system is undergoing homologation and is deployed in a test environment.">Esta entrega usa YuNet + SFace (128 dimensões); a documentação pública também descreve a arquitetura histórica com InsightFace. O sistema REP-P atual está em homologação e implantado em ambiente de testes.</p></div></section>
     <section class="section">
       <div class="container case-content">
         <article class="case-block" id="reconhecimento">
@@ -127,8 +128,8 @@
             <h2>Quatro decisões herdadas, quatro medições.</h2>
           </div>
           <div class="case-prose">
-            <p class="lead" id="reconhecimento-lead">
-              Avaliei limiar, frames, índice vetorial e troca de modelo no pipeline do totem.
+              <p class="lead" id="reconhecimento-lead">
+              Avaliei limiar 1:N, quantidade de frames, custo da busca vetorial e troca de modelo no fluxo de marcação.
             </p>
             <p class="table-scroll-hint" id="reconhecimento-scroll">Deslize a tabela para comparar as quatro colunas →</p>
             <figure class="case-table-wrapper">
@@ -144,16 +145,16 @@
                     </tr>
                   </thead>
                   <tbody>
-                    <tr id="reconhecimento-limiar" data-en="&lt;th scope=&quot;row&quot;&gt;Which threshold to accept?&lt;/th&gt;&lt;td&gt;0.363, published for 1:1&lt;/td&gt;&lt;td&gt;45.4% of unknown people accepted; at 0.50, 0.2%&lt;/td&gt;&lt;td&gt;Lower acceptance of unknown people is better. Selected 0.50; enrolled-user rejection cost and gallery effects need remeasurement at the client.&lt;/td&gt;"><th scope="row">Qual limiar aceitar?</th><td>0,363, publicado para 1:1</td><td>45,4% de desconhecidos aceitos; em 0,50, 0,2%</td><td>Menor aceitação de desconhecidos é melhor. Selecionei 0,50; o custo em rejeições de cadastrados e o efeito da galeria precisam de remedição no cliente.</td></tr>
+                    <tr id="reconhecimento-limiar" data-en="&lt;th scope=&quot;row&quot;&gt;Which threshold to accept?&lt;/th&gt;&lt;td&gt;0.363 reference threshold, published for 1:1&lt;/td&gt;&lt;td&gt;Public-dataset benchmark: 45.4% of unknown people accepted at 0.363; 0.2% at 0.50&lt;/td&gt;&lt;td&gt;The higher threshold reduced unknown-person acceptance in this benchmark. Selected 0.50 for the measured setup; it does not measure false rejection among enrolled people. Calibrate with the institution’s population and gallery.&lt;/td&gt;"><th scope="row">Qual limiar aceitar?</th><td>0,363, referência publicada para 1:1</td><td>Benchmark com base pública: 45,4% de desconhecidos aceitos em 0,363; 0,2% em 0,50</td><td>O limiar maior reduziu a aceitação de desconhecidos neste benchmark. Selecionei 0,50 para o arranjo medido; isso não mede falsas rejeições entre pessoas cadastradas. Calibrar com a população e a galeria da instituição.</td></tr>
                     <tr id="reconhecimento-frames" data-en="&lt;th scope=&quot;row&quot;&gt;How many frames?&lt;/th&gt;&lt;td&gt;5 frames, 160 ms apart&lt;/td&gt;&lt;td&gt;Identical accuracy from 1 to 8; two extras cost ~3 s of CPU in the ablation experiment&lt;/td&gt;&lt;td&gt;3 frames preserve median aggregation and liveness signals with less work. Ablation cost is not the current service p95 latency.&lt;/td&gt;"><th scope="row">Quantos frames?</th><td>5 frames, 160 ms entre eles</td><td>Acurácia idêntica de 1 a 8; dois extras custavam ~3 s de CPU no experimento de ablação</td><td>3 frames preservam a agregação por mediana e sinais de vivacidade, com menos trabalho. O custo da ablação não é a latência p95 do serviço atual.</td></tr>
-                    <tr id="reconhecimento-faiss" data-en="&lt;th scope=&quot;row&quot;&gt;Adopt FAISS?&lt;/th&gt;&lt;td&gt;Expected scaling benefit&lt;/td&gt;&lt;td&gt;Exact search: 0.076 ms/1,000 vectors; HNSW: 0.04 ms, recall@1 0.915&lt;/td&gt;&lt;td&gt;HNSW is ~0.036 ms faster, but misses 8.5% of exact nearest neighbors in the trial. Too little gain to accept the recall loss; kept transactional pgvector.&lt;/td&gt;"><th scope="row">Adotar FAISS?</th><td>Hipótese de ganho de escala</td><td>Busca exata: 0,076 ms/1.000 vetores; HNSW: 0,04 ms, recall@1 0,915</td><td>HNSW é ~0,036 ms mais rápido, mas perde 8,5% dos vizinhos exatos no ensaio. Ganho pequeno para aceitar perda de recall; mantive pgvector transacional.</td></tr>
+                    <tr id="reconhecimento-busca-vetorial" data-en="&lt;th scope=&quot;row&quot;&gt;Was approximate search useful in the measured flow?&lt;/th&gt;&lt;td&gt;Exact pgvector search&lt;/td&gt;&lt;td&gt;At 1,000 vectors: exact search 0.076 ms; HNSW 0.04 ms, recall@1 0.915&lt;/td&gt;&lt;td&gt;Exact vector search had negligible cost in the tested attendance flow. HNSW saved about 0.036 ms in this benchmark while losing 8.5% recall@1; retained exact transactional pgvector search. This test does not establish larger-gallery capacity.&lt;/td&gt;"><th scope="row">A busca aproximada trouxe ganho relevante ao fluxo medido?</th><td>Busca exata com pgvector</td><td>Com 1.000 vetores: busca exata 0,076 ms; HNSW 0,04 ms, recall@1 0,915</td><td>O custo da busca vetorial exata foi irrelevante na composição da batida nos testes realizados. HNSW economizou cerca de 0,036 ms neste benchmark, com perda de 8,5% no recall@1; mantive a busca exata transacional com pgvector. O ensaio não comprova capacidade para galerias maiores.</td></tr>
                     <tr id="reconhecimento-modelo" class="case-table-highlight" data-en="&lt;th scope=&quot;row&quot;&gt;Replace the model?&lt;/th&gt;&lt;td&gt;Historical InsightFace: 512 dimensions&lt;/td&gt;&lt;td&gt;YuNet + SFace: 128 dimensions; observed FAR=0 at the comparable point and 32× less CPU&lt;/td&gt;&lt;td&gt;Less CPU is better for the target server. Sample FAR=0 does not prove zero risk; different models and thresholds require recalibration.&lt;/td&gt;"><th scope="row">Trocar o modelo?</th><td>InsightFace histórico: 512 dimensões</td><td>YuNet + SFace: 128 dimensões; FAR=0 observado no ponto comparável e 32× menos CPU</td><td>Menos CPU é melhor para o servidor-alvo. FAR=0 na amostra não prova risco zero; modelos e limiares diferentes exigem recalibração.</td></tr>
                   </tbody>
                 </table>
               </div>
-              <figcaption id="tabela-reconhecimento-nota">Limiar e frames foram medidos em dados públicos e sessões sintéticas; a calibração no cliente continua necessária.</figcaption><p class="interpretation" data-en="p95 rises from 74 ms with one identification to 1.87 s with 20. The ~1.2-million-vector estimate is extrapolated, not tested.">p95 sobe de 74 ms com uma identificação para 1,87 s com 20. A projeção de ~1,2 milhão de vetores é extrapolada, não testada.</p>
+              <figcaption id="tabela-reconhecimento-nota" data-en="Threshold and frame count were measured on a public dataset and synthetic sessions. Lower unknown-person acceptance does not measure false rejection among enrolled people; calibration with the institution’s real population and gallery remains necessary.">Limiar e frames foram medidos com uma base pública e sessões sintéticas. A redução na aceitação de desconhecidos não mede o custo em falsas rejeições de pessoas cadastradas; a calibração com a população real e a galeria da instituição continua necessária.</figcaption>
             </figure>
-            <div class="case-results" aria-label="Latência atual do reconhecimento facial">
+            <div class="case-results" aria-label="Latência atual do reconhecimento facial" data-en-aria-label="Current facial-recognition latency">
               <div class="case-result">
                 <strong>74&nbsp;ms</strong>
                 <span>p95 com uma identificação simultânea, rajada atual de 3 frames</span>
@@ -162,17 +163,13 @@
                 <strong data-en="1.87&amp;nbsp;s">1,87&nbsp;s</strong>
                 <span>p95 com 20 identificações simultâneas, no benchmark CPU-only</span>
               </div>
-              <div class="case-result">
-                <strong>~1,2 milhão</strong>
-                <span>de vetores para a busca exata projetada atingir 50&nbsp;ms</span>
-              </div>
             </div>
             <div class="case-formula" id="reconhecimento-concorrencia">
               <p class="section-kicker">Achado não planejado</p>
               <p><strong>Duas batidas simultâneas faziam 6 de 6 extrações falharem.</strong></p>
               <p>Detector e reconhecedor compartilhavam estado: 8 batidas causaram 24 falhas. Serializei o acesso e adicionei regressão com 8 threads × 3 frames.</p>
             </div>
-            <p id="reconhecimento-reproducao">Notebooks 15–18 e <code>ml/face_bench.py</code> reproduzem extração, normalização e limiares.</p>
+            <p id="reconhecimento-reproducao"><span data-en="The protocol and results of this evaluation are summarized on this page.">O protocolo e os resultados desta avaliação estão resumidos nesta página.</span> <a class="text-link" href="https://github.com/isrreal/face-clock-evoluir-public#facial-recognition" target="_blank" rel="noopener noreferrer" data-en="Read the public facial-recognition overview →">Ler a visão pública sobre reconhecimento facial →</a> <span data-en="The public repository does not include production code or tests.">O repositório público não inclui o código de produção nem os testes.</span></p>
           </div>
         </article>
 
@@ -444,7 +441,8 @@
               </p>
             </div>
             <p data-en="The public documentation summarizes the security controls. Implementation details require validation against the private code; legal compliance assessment remains outside this project.">A documentação pública resume os controles de segurança. Detalhes de implementação exigem validação no código privado; a avaliação jurídica de conformidade continua externa ao projeto.</p>
-            <p><a class="text-link" href="https://github.com/isrreal/face-clock-evoluir-public#security-controls" target="_blank" rel="noopener noreferrer" data-en="Read the public documentation →">Consultar a documentação pública →</a></p>
+            <p><a class="text-link" href="https://github.com/isrreal/face-clock-evoluir-public#security-controls" target="_blank" rel="noopener noreferrer" data-en="Read the public security documentation →">Consultar a documentação pública de segurança →</a></p>
+            <p><a class="text-link" href="https://github.com/isrreal/face-clock-evoluir-public#quality-and-validation" target="_blank" rel="noopener noreferrer" data-en="Read the public validation scope →">Consultar o escopo público de validação →</a></p>
           </div>
         </article>
 
@@ -535,7 +533,7 @@
                 <code>/health</code>. O benchmark é reproduzível pelos Dockerfiles e scripts do projeto.
               </figcaption>
             </figure>
-            <p id="multi-stage-conclusao" data-en="32.9 MiB less (7.4%) is a modest packaging improvement with a fixed runtime. The historical ~94.6% inference-image reduction includes removing CUDA/PyTorch; it cannot be attributed solely to multi-stage builds.">32,9 MiB a menos (7,4%) é uma melhoria modesta de empacotamento sob runtime fixo. Os cerca de 94,6% de redução histórica da imagem de inferência incluem a remoção de CUDA/PyTorch; não podem ser atribuídos só ao multi-stage.</p>
+            <p id="multi-stage-conclusao" data-en="The 32.9 MiB reduction (7.4%) isolates the multi-stage packaging gain with the runtime fixed. The measured inference-image change from 8.06 GB to 423 MB (94.8%) also reflects removing CUDA/PyTorch runtime dependencies and exporting to ONNX Runtime; it is not attributable to multi-stage alone.">A redução de 32,9 MiB (7,4%) isola o ganho de empacotamento multi-stage com o runtime fixo. A redução medida da imagem de inferência, de 8,06 GB para 423 MB (94,8%), também reflete a remoção das dependências CUDA/PyTorch do runtime e a exportação para ONNX Runtime; não é atribuível apenas ao multi-stage.</p>
           </details>
         </article>
 
@@ -557,7 +555,7 @@
                   </thead>
                   <tbody>
                     <tr id="tabela-progressao-100"><th scope="row">1.0.0</th><td>2,52 GB</td><td>8,06 GB</td><td>10,59 GB</td><td>ponto de partida</td></tr>
-                    <tr id="tabela-progressao-102"><th scope="row">1.0.2</th><td>não reconstruído</td><td>0,43 GB</td><td>—</td><td>inferência sai de CUDA + PyTorch para ONNX Runtime</td></tr>
+                    <tr id="tabela-progressao-102"><th scope="row">1.0.2</th><td>não reconstruído</td><td>423 MB</td><td>—</td><td>inferência sai de CUDA + PyTorch para ONNX Runtime</td></tr>
                     <tr id="tabela-progressao-108"><th scope="row">1.0.8</th><td>2,17 GB</td><td>0,42 GB</td><td>2,60 GB</td><td>sem causa única registrada no manifesto</td></tr>
                     <tr class="case-table-highlight" id="tabela-progressao-1010"><th scope="row">1.0.10</th><td>0,69 GB</td><td>0,42 GB</td><td>1,11 GB</td><td>troca do modelo facial, por licenciamento, leva junto a dependência pesada</td></tr>
                     <tr id="tabela-progressao-121"><th scope="row">1.2.1</th><td>0,69 GB</td><td>0,42 GB</td><td>1,11 GB</td><td>estável há quatro releases</td></tr>
@@ -584,7 +582,7 @@
                 <span>é o que o cliente baixa hoje, com as imagens comprimidas no pacote</span>
               </div>
             </div>
-            <p id="progressao-conclusao" data-en="10.59 → 1.11 GB means about 89.5% less total disk (9.48 GB from rounded values). Inference alone fell about 94.6%; these have different denominators. The largest drop came from the runtime; the next from the facial model. Compressed images (414 MB), installed size, and RAM are distinct measurements.">10,59 → 1,11 GB representa cerca de 89,5% menos disco no total (9,48 GB pelos valores arredondados). A inferência isolada caiu cerca de 94,6%; são denominadores diferentes. A maior queda veio do runtime; a seguinte, do modelo facial. Imagens comprimidas (414 MB), tamanho instalado e RAM são medições distintas.</p>
+            <p id="progressao-conclusao" data-en="The recorded release series totals 10.59 → 1.11 GB of disk, a 9.48 GB difference using rounded values. The separately measured inference image changed from 8.06 GB to 423 MB (94.8%). These figures have different denominators; compressed download size, installed image size, and RAM are distinct measurements.">A série registrada de releases soma 10,59 → 1,11 GB em disco, diferença de 9,48 GB pelos valores arredondados. A medição separada da imagem de inferência caiu de 8,06 GB para 423 MB (94,8%). Os denominadores são diferentes; tamanho comprimido para download, imagem instalada e RAM são medições distintas.</p>
           </details>
         </article>
 
@@ -598,35 +596,48 @@
           </p>
         </aside>
 
+        <aside class="case-highlight" id="reenvio-ponto">
+          <p class="section-kicker" data-en="Transactional consistency">Consistência transacional</p>
+          <p class="lead" data-en="A lost response must not create another attendance record.">Uma resposta perdida não pode criar outra marcação de ponto.</p>
+          <p class="case-highlight-note" data-en="Each attempt carries a UUID. A PostgreSQL reservation commits the record, balance calculation, and response together; retries return the original result. A test with four independent processes produced a single record. Captures stay in page memory while confirmation is pending; legacy clients without a UUID retain only process-local protection.">Cada tentativa leva um UUID. Uma reserva no PostgreSQL confirma registro, cálculo do saldo e resposta juntos; reenvios recuperam o resultado original. Um teste com quatro processos independentes produziu uma única marcação. Capturas ficam na memória da página enquanto a confirmação está pendente; clientes antigos sem UUID conservam apenas a proteção local ao processo.</p>
+        </aside>
+
+        <aside class="case-highlight" id="acervo-fiscal">
+          <p class="section-kicker" data-en="Auditability and preservation">Auditabilidade e preservação</p>
+          <p class="lead" data-en="Corrections preserve the original attendance record.">Correções preservam a marcação original de ponto.</p>
+          <p class="case-highlight-note" data-en="An append-only PostgreSQL ledger assigns transactional sequence numbers per establishment. Historical snapshots separate original records from justified corrections and approved daily closing. Signed fiscal exports and receipts are tested with ephemeral certificates and independent OpenSSL verification. Responsibility document validation requires a personal certificate holder and rejects corporate certificates containing a representative's personal identifier. Legal registration, an actual ICP-Brasil certificate and operational validation remain external prerequisites; this implementation does not claim regulatory compliance.">Um diário imutável no PostgreSQL atribui números sequenciais transacionais por estabelecimento. Snapshots históricos separam marcações originais, correções justificadas e fechamento diário aprovado. Exportações fiscais e comprovantes assinados são testados com certificados efêmeros e verificação independente pelo OpenSSL. A validação do Atestado exige titular pessoa física e recusa certificados de pessoa jurídica com CPF do representante. Registro legal, certificado ICP-Brasil real e validação operacional continuam como requisitos externos; a implementação não declara conformidade regulatória.</p>
+        </aside>
+
         <article class="case-block" id="entrega">
           <div>
             <p class="section-kicker">Restrição de hardware</p>
             <h2>O servidor-alvo não tinha GPU.</h2>
           </div>
           <details class="case-prose evidence-detail"><summary><span  data-en="Inspect disk, RAM, and ONNX parity">Examinar disco, RAM e paridade ONNX</span></summary>
-            <p class="lead">
-              O servidor de destino tinha Intel HD 4600, 8&nbsp;GB de RAM e nenhuma GPU dedicada. A imagem inicial incluía cerca de 6&nbsp;GB de CUDA e cuDNN sem uso nesse hardware.
+              <p class="lead" data-en="The target server is CPU-only. The initial inference image included CUDA/PyTorch dependencies the environment did not use.">
+              O servidor-alvo é CPU-only. A imagem inicial carregava dependências CUDA/PyTorch que esse ambiente não utilizava.
             </p>
-            <p>
-              Medi <strong>disco</strong> e <strong>memória</strong> separadamente. CUDA concentrava o custo em disco; na RAM, o pacote facial carregava cinco modelos para usar dois, replicados por processo do servidor.
+            <p data-en="To fit inference to that hardware, I removed GPU dependencies from the runtime, exported the classifier to ONNX Runtime, and optimized packaging.">
+              Para adequar a inferência ao hardware, removi as dependências de GPU do runtime, exportei o classificador para ONNX Runtime e otimizei o empacotamento.
             </p>
             <div class="case-results" aria-label="Resultado do dimensionamento" data-en-aria-label="Capacity planning results">
               <div class="case-result">
-                <strong>&minus;2&nbsp;GB</strong>
-                <span>de RAM devolvidos ao sistema, cerca de um quarto da máquina</span>
+                <strong>94,8%</strong>
+                <span data-en="inference-image reduction, from 8.06 GB to 423 MB">de redução na imagem de inferência, de 8,06&nbsp;GB para 423&nbsp;MB</span>
               </div>
               <div class="case-result">
-                <strong>&minus;95%</strong>
-                <span>no tamanho da imagem de inferência, de 8,1&nbsp;GB para 433&nbsp;MB</span>
+                <strong>44</strong>
+                <span data-en="images; same preprocessing and maximum probability difference of 9.4e-05">imagens; mesmo pré-processamento e diferença máxima de probabilidade de 9.4e-05</span>
               </div>
               <div class="case-result">
                 <strong>0</strong>
-                <span>decisões do classificador alteradas ao trocar de runtime</span>
+                <span data-en="decisions changed at the tested threshold">decisões alteradas no limiar testado</span>
               </div>
             </div>
-            <p>
-              Migrei o classificador para ONNX Runtime. O script de exportação compara os runtimes no teste reservado e falha se alguma decisão mudar. O pré-processamento foi idêntico bit a bit, sem alterações de decisão.
+            <p data-en="This comparison demonstrates PyTorch → ONNX parity on those 44 images; it does not prove overall model quality.">
+              A comparação demonstra paridade PyTorch → ONNX nesse conjunto de 44 imagens; não comprova a qualidade geral do modelo.
             </p>
+            <p><a class="text-link" href="https://github.com/isrreal/face-clock-evoluir-public/blob/main/docs/deployment.md" target="_blank" rel="noopener noreferrer" data-en="Read the public deployment notes →">Consultar as notas públicas de implantação →</a></p>
           </details>
         </article>
 

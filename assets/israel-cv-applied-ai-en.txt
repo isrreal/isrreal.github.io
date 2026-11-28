@@ -1,11 +1,11 @@
 Israel Souza Ferreira
 Applied AI / Research Engineer
 Fortaleza, Brazil · Remote
-israel.souza.dev@gmail.com | +55 85 98433-2790
-https://www.linkedin.com/in/isrreal/ | https://github.com/isrreal
-https://israelsouza.speculummaius.com.br/en/
+Email: israel.souza.dev@gmail.com | Phone: +55 85 98433-2790
+LinkedIn: https://www.linkedin.com/in/isrreal/ | GitHub: https://github.com/isrreal
+Portfolio: https://israelsouza.speculummaius.com.br/en/
 Professional Summary
-Computer Science graduate contributing to multimodal ML R&D: representation learning, vector retrieval, multi-task deep learning, and LLM components with DSPy. Experience implementing research ideas and comparing approaches through metrics and baselines.
+Computer Science graduate contributing to multimodal Machine Learning R&D, representation learning, vector retrieval, multi-task deep learning, and LLM components with DSPy. Implements research ideas and compares approaches with metrics and baselines.
 Professional Experience
 Tieta.ai · Machine Learning R&D · Remote
 R&D Researcher · Jul 2026–present
@@ -16,17 +16,21 @@ ML Researcher · CNPq RHAE Fellow (part-time) · Apr 2025–Jun 2026
 - Collaborated on hypothesis testing, baseline implementation, and approach comparisons using regression and classification metrics, drawing on scientific literature to guide experiments and modeling decisions.
 Independent consulting · Educational institution · Mar 2026–present
 Full Stack Developer and ML Engineer · Face Clock Evoluir
-v1.3.0-rc.3: supervised institutional pilot candidate deployed to a test environment.
-- Built 1:N facial identification, FastAPI APIs, and PostgreSQL/pgvector persistence for a CPU-only server; fixed concurrent extraction failures.
-- Recalibrated the facial threshold: unknown-person acceptance fell from 45.4% to 0.2% in a controlled test. Calibration on the institution’s population remains pending.
-- Used benchmarks to retain exact search and reduce frames; migrated document-classifier inference to ONNX Runtime with decision-parity checks on the held-out test.
+REP-P system undergoing homologation. Version v1.3.0-rc.3 deployed to a test environment.
+- Worked on 1:N facial-recognition evaluation and integrated the inference flow with FastAPI APIs and PostgreSQL/pgvector for a CPU-only server.
+- Medical-certificate classification: EfficientNet-B0 embeddings + logistic regression; OCR adds rule-based review. F1 0.778, accuracy 0.875 on 64 documents; small sample limits generalization.
+- Modeled certificate review with a finite-state machine to allow valid transitions, prevent inconsistent states, and keep decisions auditable.
+- Public benchmark: unknown-person acceptance was 45.4% at 0.363 and 0.2% at 0.50. It does not measure false rejections; calibration with the institution’s population remains pending.
+- Retained exact pgvector search: negligible cost in the measured flow; HNSW saved 0.036 ms per 1,000 vectors but lost 8.5% recall@1.
+- MLOps for CPU inference: removed CUDA/PyTorch from runtime, exported to ONNX Runtime, and used multi-stage Docker. Image fell from 8.06 GB to 423 MB (94.8%); multi-stage alone: 32.9 MiB (7.4%), runtime fixed.
+- PyTorch/ONNX parity on 44 images: identical preprocessing, max difference 9.4e-05, and zero changed decisions; result limited to this set.
 Research and Projects
 Triple Roman Domination in Graphs · Undergraduate thesis · 2024–2025
 - Identified a counterexample to a published ILP formulation; implemented a corrected model, GA, and ACO (C++, Python/Pyomo). Evaluated 362 graphs; one run per instance limits conclusions.
 Technical Skills
-Python, PyTorch, scikit-learn; multimodal and multi-task deep learning, representation learning, embeddings, vector search, LLMs, DSPy.
-FastAPI, PostgreSQL/pgvector, Docker, ONNX Runtime, Git, pytest; SQL, Pandas, NumPy.
-Cross-validation, calibration, ablation, classification metrics; C++, GA, ACO, Python/Pyomo.
+Machine Learning: Python, PyTorch, scikit-learn; multimodal and multi-task deep learning, representation learning, embeddings, vector search, LLMs, DSPy.
+MLOps, Software and Data: FastAPI, PostgreSQL/pgvector, Docker, ONNX Runtime, Git, pytest; SQL, Pandas, NumPy.
+Evaluation and Optimization: Cross-validation, calibration, ablation, classification metrics; C++, GA, ACO, Python/Pyomo.
 Education
 B.Sc. in Computer Science · Federal University of Ceará (UFC), Quixadá, Brazil
 2021–19 Aug 2026 · Thesis defended in Feb 2025.

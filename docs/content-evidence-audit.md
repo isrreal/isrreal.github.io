@@ -1,6 +1,6 @@
 # Auditoria factual das alterações
 
-Data: 25/10/2026. Não publica resultados novos de experimentos. As fontes são o
+Atualizada em 28/11/2026. Não publica resultados novos de experimentos. As fontes são o
 repositório existente, a declaração do autor no pedido e o documento técnico da
 Tieta indicado pelo autor. A consulta web ao domínio autorizado não retornou a
 página neste ambiente; nenhum outro site pessoal foi utilizado como fonte.
@@ -17,14 +17,15 @@ página neste ambiente; nenhum outro site pessoal foi utilizado como fonte.
 | Dois cargos na Tieta, bolsa CNPq RHAE e período parcial da etapa anterior | CVs anteriores e home do checkout inicial | Datas preservadas; quatro bullets atribuídos à bolsa de 04/2025–06/2026, com cabeçalho separado para o cargo atual |
 | Face Clock para instituição de ensino, 1:N, FastAPI, PostgreSQL/pgvector, CPU-only | Estudo de caso e página técnica existentes, `#problema`, `#reconhecimento`, `#entrega` | Hero, arquitetura HTML acessível e CVs |
 | YuNet + SFace via OpenCV DNN; triagem separada ONNX Runtime + OCR | Estudo de caso `#como-funciona`; técnico `#isolamento`, `#entrega` | Diagrama separa reconhecimento e triagem documental |
-| Ambiente de testes e candidata a piloto v1.3.0-rc.3 | Home, páginas Face Clock, CV anterior e `data/facts.yaml` | Sem alegar produção ou piloto já aprovado |
-| Calibração institucional e aprovação operacional pendentes | Face Clock `#status` anterior | Repetido no hero, TL;DR e currículos |
-| Desconhecidos aceitos de 45,4% a 0,2%, limiar 0,50 | Técnico `#reconhecimento-limiar` anterior | Teste controlado; não é taxa institucional nem garantia de segurança |
-| Busca exata 0,076 ms/1.000 vetores; HNSW 0,04 ms, recall@1 0,915 | Técnico `#reconhecimento-faiss` anterior | Escala do ensaio explícita; não é projeção validada |
+| Sistema REP-P em homologação; v1.3.0-rc.3 implantada em ambiente de testes | Brief atual e páginas Face Clock | Homologação e ambiente de implantação são estados distintos; sem alegar conclusão, aprovação ou certificação |
+| Calibração com a população real da instituição ainda necessária | Face Clock `#status` e `#reconhecimento-limiar` | Benchmark público não mede rejeições de pessoas cadastradas |
+| Desconhecidos aceitos de 45,4% a 0,2%, nos limiares 0,363 e 0,50 | Técnico `#reconhecimento-limiar` | Benchmark com base pública; não é taxa institucional nem prova de qualidade geral |
+| Busca exata 0,076 ms/1.000 vetores; HNSW 0,04 ms, recall@1 0,915 | Técnico `#reconhecimento-busca-vetorial` | Busca exata teve custo irrelevante no fluxo de batida medido; sem projeção ou capacidade de escala afirmada |
 | Duas batidas causavam 6/6 falhas; serialização; regressão com oito threads | Técnico `#reconhecimento-concorrencia` anterior | Sem alegação de throughput operacional |
+| Concorrência, idempotência, estados do fluxo, transações, auditoria e testes direcionados | Brief atual e evidências do caso | O código e os testes privados não estão neste checkout nem na documentação pública; contagem total de testes não confirmada |
 | p95 de 74 ms e 1,87 s com uma/vinte identificações | Técnico `#reconhecimento` anterior | CPU-only controlado; não comparado ao custo histórico da ablação |
 | Classificação: F1 0,778, acurácia 0,875, split 297/64/64 | `data/facts.yaml`; técnico `#atestados` anterior | Teste de 64 documentos; diagnóstico histórico e auditoria de artefatos são outros experimentos |
-| ONNX sem mudança de decisões; histórico de 8,1 GB a 433 MB | Técnico `#entrega` anterior | Ganhos de runtime, multi-stage, RAM, disco e download não somados nem confundidos |
+| Paridade PyTorch → ONNX em 44 imagens: mesmo pré-processamento, diferença máxima de probabilidade 9,4e-05 e nenhuma decisão alterada; imagem 8,06 GB → 423 MB (94,8%) | Brief atual e técnico `#entrega` | Paridade observada nesse conjunto; redução combina remoção de dependências CUDA/PyTorch, exportação ONNX Runtime e otimização do pacote; multi-stage medido separadamente |
 | Checksums e vínculo checkpoint/ONNX | Técnico `#procedencia` anterior | Integridade de artefato; não atribuir a acurácia dessa auditoria ao benchmark híbrido |
 | OCR 909 ms versus rede 14 ms; isolamento de serviço | Técnico `#isolamento` anterior | Custo naquele ambiente; sem promessa de capacidade em produção |
 | Contraexemplo PLI; formulação corrigida/reduzida; GA/ACO e 362 grafos | TCC `tecnico.html#pli`, `#ga`, `#aco`, `#experimentos` e estudo de caso anteriores | Uma execução por instância; solver limitado no tempo nem sempre comprova ótimo |
@@ -76,3 +77,13 @@ Nenhum estudo de caso, imagem, CSS, estrutura visual, cargo ou data foi alterado
 Apenas home/competências da Tieta, resumos/bullets/skills dos cinco CVs, versões
 inglesas e os geradores/checks correspondentes foram atualizados. Não houve
 commit, push, deploy ou envio de mensagem à empresa nesta revisão.
+
+## Limite de acesso às evidências do Face Clock — 28/11/2026
+
+Os arquivos privados citados no briefing — documentação do benchmark de imagem,
+medição facial, código de serviço e teste de concorrência — não existem neste
+checkout. O repositório público complementar contém documentação, mas não
+publica código de produção nem testes. As métricas recentes de paridade ONNX e
+de tamanho da imagem foram atualizadas conforme os valores confirmados no
+briefing; não foram recalculadas independentemente neste ambiente. A contagem
+total de testes permanece sem confirmação.
