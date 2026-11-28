@@ -1118,7 +1118,7 @@ html[data-page="home"] .project-wide {
 }
 
 .case-table-wrapper {
-  margin-top: 2rem;
+  margin: 2rem 0 0;
 }
 
 .case-table-scroll {
@@ -1994,6 +1994,10 @@ html[data-page="home"] .project-wide {
     z-index: 101;
     display: grid;
     gap: 0;
+    max-height: calc(100vh - 5rem);
+    max-height: calc(100dvh - 5rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
     padding: 0.75rem;
     border: 1px solid var(--border);
     border-radius: var(--radius-md);
@@ -2206,6 +2210,10 @@ html[data-page="home"] .project-wide {
   min-width: 0;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
+}
+
+.trd-map-scroll-hint {
+  display: none;
 }
 
 .trd-map {
@@ -2482,6 +2490,21 @@ html[data-page="home"] .project-wide {
 
   .trd-actions .button {
     width: 100%;
+  }
+}
+
+@media (max-width: 560px) {
+  .trd-map-scroll-hint {
+    display: block;
+    margin: -0.5rem 0 0;
+    color: var(--accent);
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+
+  .trd-map-frame {
+    scrollbar-color: var(--accent) transparent;
+    scrollbar-width: thin;
   }
 }
 
@@ -2990,6 +3013,10 @@ html[data-page="home"] .hero h1 {
     gap: 0.75rem;
   }
 
+  html[data-page="home"] .projects-grid {
+    grid-template-columns: 1fr;
+  }
+
   .project-card,
   .project-featured,
   .project-wide {
@@ -3149,6 +3176,10 @@ html[data-page="home"] .hero h1 {
     gap: 0.75rem;
   }
 
+  .case-prose a {
+    overflow-wrap: anywhere;
+  }
+
   .case-section-heading {
     margin-bottom: 1.25rem;
   }
@@ -3249,6 +3280,191 @@ html[data-page="home"] .hero h1 {
 
   .case-table-scroll {
     margin-inline: -0.25rem;
+  }
+}
+
+@media (max-width: 700px) {
+  html[data-responsive-tables="true"]:not([data-page="face-clock-tecnico"]) .case-table-scroll {
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  html[data-responsive-tables="true"]:not([data-page="face-clock-tecnico"]) .case-table {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    text-align: left;
+  }
+
+  html[data-responsive-tables="true"]:not([data-page="face-clock-tecnico"]) .case-table caption {
+    display: block;
+    padding: 0 0 0.75rem;
+    font-size: 0.75rem;
+  }
+
+  html[data-responsive-tables="true"]:not([data-page="face-clock-tecnico"]) .case-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  html[data-responsive-tables="true"]:not([data-page="face-clock-tecnico"]) .case-table tbody {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  html[data-responsive-tables="true"]:not([data-page="face-clock-tecnico"]) .case-table tbody tr {
+    display: block;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+  }
+
+  html[data-responsive-tables="true"]:not([data-page="face-clock-tecnico"]) .case-table tbody th[scope="row"] {
+    display: block;
+    position: static;
+    z-index: auto;
+    padding: 0.8rem 0.9rem;
+    border: 0;
+    border-bottom: 1px solid var(--border);
+    box-shadow: none;
+    color: var(--text);
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  html[data-responsive-tables="true"]:not([data-page="face-clock-tecnico"]) .case-table tbody td {
+    display: grid;
+    grid-template-columns: minmax(7rem, 34%) minmax(0, 1fr);
+    align-items: start;
+    gap: 0.65rem;
+    min-width: 0;
+    padding: 0.75rem 0.9rem;
+    border: 0;
+    border-top: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  html[data-page="face-clock-tecnico"] .case-table th,
+  html[data-page="face-clock-tecnico"] .case-table td {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  html[data-responsive-tables="true"]:not([data-page="face-clock-tecnico"]) .case-table tbody td::before {
+    content: attr(data-label);
+    color: var(--muted);
+    font-size: 0.72rem;
+    font-weight: 750;
+    letter-spacing: 0.04em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+  }
+
+  html[data-responsive-tables="true"]:not([data-page="face-clock-tecnico"]) .case-table tbody tr + tr th,
+  html[data-responsive-tables="true"]:not([data-page="face-clock-tecnico"]) .case-table tbody tr + tr td {
+    border-top: 0;
+  }
+}
+
+@media (max-width: 360px) {
+  html[data-responsive-tables="true"]:not([data-page="face-clock-tecnico"]) .case-table tbody td {
+    grid-template-columns: minmax(5.75rem, 35%) minmax(0, 1fr);
+    gap: 0.5rem;
+    padding-inline: 0.7rem;
+  }
+}
+
+@media (min-width: 701px) and (max-width: 1024px) {
+  html[data-page="home"] .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  html[data-page="home"] .projects-grid > .project-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1024px) {
+  .nav {
+    gap: 0.65rem;
+  }
+
+  .nav-toggle {
+    display: block;
+    position: relative;
+    z-index: 102;
+    order: 3;
+  }
+
+  .nav-menu {
+    position: fixed;
+    inset: 4.5rem 1rem auto;
+    z-index: 101;
+    display: grid;
+    gap: 0;
+    max-height: calc(100vh - 5rem);
+    max-height: calc(100dvh - 5rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-0.75rem);
+    transition: opacity var(--motion-transition), visibility var(--motion-transition), transform var(--motion-transition);
+  }
+
+  .nav-menu.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .nav-menu > a {
+    min-height: 2.75rem;
+    display: flex;
+    align-items: center;
+    padding: 0.85rem;
+  }
+
+  .nav-menu > a[aria-current="true"] {
+    text-underline-offset: 0.3rem;
+  }
+
+  .nav-actions {
+    order: 2;
+    gap: 0.4rem;
+    margin-left: auto;
+  }
+
+  .nav-toggle[aria-expanded="true"] span:nth-child(2) {
+    transform: translateY(6px) rotate(45deg);
+  }
+
+  .nav-toggle[aria-expanded="true"] span:nth-child(3) {
+    opacity: 0;
+  }
+
+  .nav-toggle[aria-expanded="true"] span:nth-child(4) {
+    transform: translateY(-6px) rotate(-45deg);
   }
 }
 

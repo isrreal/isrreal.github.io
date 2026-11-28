@@ -621,6 +621,26 @@ function applyLanguage(language) {
 // The URL defines the language so indexed pages and no-JS content agree.
 applyLanguage(root.dataset.staticLanguage === 'en' ? 'en' : 'pt');
 
+// Add visible column labels before narrow-screen tables are restyled as cards.
+const responsiveTables = [...document.querySelectorAll('.case-table')];
+const responsiveTableLabelsReady = responsiveTables.every((table) => {
+  const headers = [...table.querySelectorAll('thead th')].map((cell) => cell.textContent.trim());
+  if (!headers.length) return false;
+
+  table.querySelectorAll('tbody tr').forEach((row) => {
+    [...row.cells].forEach((cell) => {
+      const label = headers[cell.cellIndex] || headers[0];
+      if (cell.tagName === 'TD' && label) cell.dataset.label = label;
+    });
+  });
+
+  return true;
+});
+
+if (responsiveTableLabelsReady && responsiveTables.length) {
+  root.dataset.responsiveTables = 'true';
+}
+
 function setTheme(theme) {
   root.dataset.theme = theme;
   try {
