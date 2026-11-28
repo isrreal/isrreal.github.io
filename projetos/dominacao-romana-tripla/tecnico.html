@@ -27,7 +27,7 @@
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="../../assets/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="../../styles.css?v=0ec6e9a37761">
+  <link rel="stylesheet" href="../../styles.css?v=eb9c060be2d7">
   <script defer data-domain="israelsouza.speculummaius.com.br" src="https://plausible.io/js/script.tagged-events.js"></script>
   <script src="../../script.js?v=5d66d09b930a" defer></script>
 </head>
@@ -103,10 +103,9 @@
             <p id="trdt-def-equivalencia">A forma da visão geral é a mesma desigualdade: cada vizinho ativo contribui com <em>h(u) − 1</em> e o próprio vértice com <em>h(v)</em>.</p>
             <p id="trdt-def-teorema"><strong>Redução:</strong> há solução ótima sem rótulo 1; por isso o trabalho usa apenas {0, 2, 3, 4}.</p>
             <p id="trdt-def-limites">
-              Os limitantes usados como referência no trabalho:
-              γ<sub>3R</sub>(G) ≥ ⌈4n / (Δ+1)⌉ para grafos conexos com Δ ≥ 3 e n ≥ 2
-              (Valenzuela-Tripodoro <em>et al.</em>, 2024), e γ<sub>3R</sub>(G) ≤ 3n/2 para
-              grafos conexos com δ ≥ 2 (Hajjari <em>et al.</em>, 2023).
+              Limitantes de referência: γ<sub>3R</sub>(G) ≥ ⌈4n / (Δ+1)⌉ para grafos conexos
+              com Δ ≥ 3 e n ≥ 2 (Valenzuela-Tripodoro <em>et al.</em>, 2024); γ<sub>3R</sub>(G) ≤
+              3n/2 para grafos conexos com δ ≥ 2 (Hajjari <em>et al.</em>, 2023).
             </p>
           </div>
         </article>
@@ -122,21 +121,18 @@
           </div>
           <details class="case-prose evidence-detail"><summary><span  data-en="Inspect the correction and counterexample">Examinar a correção e o contraexemplo</span></summary>
             <p class="lead" id="trdt-pli-lead">
-              A única formulação de Programação Linear Inteira existente para o problema
-              (Vengaldas <em>et al.</em>, 2023) usa seis variáveis binárias por vértice e
-              quatro famílias de restrições. A restrição responsável pelos vértices de rótulo
-              zero é linearmente frouxa: existem rotulações que a satisfazem sem serem funções
-              de dominação romana tripla.
+              O modelo publicado (Vengaldas <em>et al.</em>, 2023) usa 6 variáveis binárias por
+              vértice e 4 famílias de restrições. A regra para rótulos zero é frouxa e aceita
+              funções inválidas.
             </p>
             <div class="case-formula">
               <p class="section-kicker" id="trdt-pli-restricao-kicker">A restrição problemática</p>
               <code>p<sub>v</sub> + q<sub>v</sub> + r<sub>v</sub> + s<sub>v</sub> + Σ<sub>u∈N(v)</sub> s<sub>u</sub> + ⅓ Σ<sub>u∈N(v)</sub> q<sub>u</sub> + ½ (t<sub>v</sub> + x<sub>v</sub>) ≥ 1</code>
               <p id="trdt-pli-restricao-nota">
-                Aqui <em>q</em>, <em>r</em> e <em>s</em> indicam rótulo 2, 3 e 4; <em>t</em> e
-                <em>x</em> indicam a existência de algum vizinho com rótulo 2 e com rótulo 3.
-                A soma de frações permite que dois vizinhos de rótulo 2 “paguem” a restrição
-                junto com o indicador <em>t</em>, embora dois vizinhos de rótulo 2 não sejam
-                suficientes pela definição.
+                <em>q</em>, <em>r</em> e <em>s</em> representam os rótulos 2, 3 e 4; <em>t</em>
+                e <em>x</em> indicam vizinhos com rótulos 2 e 3. A soma de frações permite que
+                dois vizinhos de rótulo 2 e o indicador <em>t</em> satisfaçam a restrição,
+                embora a defesa seja insuficiente.
               </p>
             </div>
 
@@ -159,16 +155,14 @@
                 </g>
               </svg>
               <figcaption id="trdt-c10-legenda">
-                Contraexemplo no ciclo C<sub>10</sub>. Cada vértice de rótulo 0 tem dois vizinhos
-                de rótulo 2, o que rende ⅔ + ½ = 7/6 ≥ 1 na restrição acima. Pela definição,
-                porém, ele recebe apenas 1 + 1 = 2 legiões de defesa, abaixo das 3 exigidas.
+                Em C<sub>10</sub>, cada vértice 0 tem dois vizinhos 2: a restrição soma
+                ⅔ + ½ = 7/6 ≥ 1, mas eles fornecem só 2 das 3 legiões exigidas.
               </figcaption>
             </figure>
 
             <p id="trdt-pli-consequencia">
-              Os autores refinam esse modelo em mais duas versões e mostram que são equivalentes
-              entre si. Como a restrição defeituosa é justamente a que modela os vértices de
-              rótulo zero e permanece nas três versões, as três herdam a falha.
+              As duas versões refinadas são equivalentes, mas mantêm a restrição para rótulos
+              zero; as três formulações herdam a falha.
             </p>
 
             <div class="case-formula">
@@ -177,11 +171,9 @@
               <code id="trdt-pli-nova-restricao">(2q<sub>v</sub> + 3r<sub>v</sub> + 4s<sub>v</sub>) + Σ<sub>u∈N(v)</sub> (q<sub>u</sub> + 2r<sub>u</sub> + 3s<sub>u</sub>) ≥ 3</code>
               <code id="trdt-pli-nova-unicidade">q<sub>v</sub> + r<sub>v</sub> + s<sub>v</sub> ≤ 1,   q<sub>v</sub>, r<sub>v</sub>, s<sub>v</sub> ∈ {0,1}</code>
               <p id="trdt-pli-nova-nota">
-                A restrição é a própria definição escrita em variáveis binárias, depois de
-                cancelar o termo |AN(v)|: um vizinho de rótulo 2 contribui com 1, um de rótulo
-                3 contribui com 2 e um de rótulo 4 contribui com 3 — exatamente “envia tudo
-                menos uma legião”. Descartar o rótulo 1 pelo teorema acima reduz o modelo de
-                6|V| variáveis e 4|V| restrições para 3|V| variáveis e 2|V| restrições.
+                Cancelar |AN(v)| revela a definição: vizinhos 2, 3 e 4 contribuem com 1, 2 e
+                3 legiões. Sem o rótulo 1, o modelo cai de 6|V| variáveis e 4|V| restrições
+                para 3|V| e 2|V|.
               </p>
             </div>
           </details>

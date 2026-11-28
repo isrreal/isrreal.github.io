@@ -27,7 +27,7 @@
 <link href="/assets/favicon.svg" rel="icon" type="image/svg+xml"/>
 <link href="/assets/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
 <link href="/assets/apple-touch-icon.png" rel="apple-touch-icon"/>
-<link href="/styles.css?v=0ec6e9a37761" rel="stylesheet"/>
+<link href="/styles.css?v=eb9c060be2d7" rel="stylesheet"/>
 <script data-domain="israelsouza.speculummaius.com.br" defer="" src="https://plausible.io/js/script.tagged-events.js"></script>
 <script defer="" src="/script.js?v=5d66d09b930a"></script>
 </head>
@@ -89,10 +89,10 @@
 </section>
 <section class="section section-alt" id="resumo-tecnico"><div class="container narrow">
 <p class="section-kicker">TL;DR</p><h2 data-en="A CPU-only ML system, with testable decisions.">A CPU-only ML system, with testable decisions.</h2>
-<p data-en="The REP-P system is undergoing homologation. Version v1.3.0-rc.3 is deployed in a test environment; deployment status and homologation status are separate.">The REP-P system is undergoing homologation. Version v1.3.0-rc.3 is deployed in a test environment; deployment status and homologation status are separate.</p>
-<p data-en="Current recognition benchmark: p95 74 ms with one identification, 1.87 s with 20. Document classification: F1 0.778 on a 297/64/64 split. These measure different tasks; historical diagnostics use other splits.">Current recognition benchmark: p95 74 ms with one identification, 1.87 s with 20. Document classification: F1 0.778 on a 297/64/64 split. These measure different tasks; historical diagnostics use other splits.</p>
-<p class="interpretation" data-en="Limits: threshold calibration with the institution’s population remains necessary; the public-dataset benchmark does not measure enrolled-user rejection cost; ONNX parity was checked on 44 images only; the document test is small; load results come from one environment; sample FAR=0 is not evidence of zero risk.">Limits: threshold calibration with the institution’s population remains necessary; the public-dataset benchmark does not measure enrolled-user rejection cost; ONNX parity was checked on 44 images only; the document test is small; load results come from one environment; sample FAR=0 is not evidence of zero risk.</p>
-<p data-en="Ongoing local development adds a host-only installer that generates independent secrets, guided setup, role-aware checklists and larger shared typography; these changes are not part of the documented rc.3 release.">Ongoing local development adds a host-only installer that generates independent secrets, guided setup, role-aware checklists and larger shared typography; these changes are not part of the documented rc.3 release.</p>
+<p data-en="The REP-P system is undergoing homologation. Version v1.3.0-rc.3 is deployed for testing; deployment does not mean homologation is complete.">The REP-P system is undergoing homologation. Version v1.3.0-rc.3 is deployed for testing; deployment does not mean homologation is complete.</p>
+<p data-en="CPU p95: 74 ms with one recognition and 1.87 s with 20. Document F1: 0.778 on the 297/64/64 split. These are separate tasks and benchmarks.">CPU p95: 74 ms with one recognition and 1.87 s with 20. Document F1: 0.778 on the 297/64/64 split. These are separate tasks and benchmarks.</p>
+<p class="interpretation" data-en="Calibration, false rejection, document metrics, ONNX parity, and load results remain limited to the measured data and environments. Sample FAR=0 does not mean zero risk.">Calibration, false rejection, document metrics, ONNX parity, and load results remain limited to the measured data and environments. Sample FAR=0 does not mean zero risk.</p>
+<p data-en="Local development adds a host-only installer and guided setup; these changes are not in the documented rc.3 release.">Local development adds a host-only installer and guided setup; these changes are not in the documented rc.3 release.</p>
 <figure class="architecture" id="arquitetura-tecnica">
 <figcaption data-en="Documented architecture · CPU-only target">Documented architecture · CPU-only target</figcaption>
 <ol class="architecture-flow">
@@ -111,8 +111,8 @@
 <a data-en="E · Model lineage and release integrity · separate audit" href="#procedencia">E · Model lineage and release integrity · separate audit</a>
 <a data-en="F · Performance and deployment · historical measurements" href="#entrega">F · Performance and deployment · historical measurements</a>
 </nav></div></section>
-<section class="section" id="leitura"><div class="container narrow"><p class="section-kicker" data-en="Evidence map">Evidence map</p><h2 data-en="Current results and historical investigations.">Current results and historical investigations.</h2><p data-en="Recognition and document benchmarks are current; diagnostics and packaging records are historical. Metrics from different splits are not comparable.">Recognition and document benchmarks are current; diagnostics and packaging records are historical. Metrics from different splits are not comparable.</p>
-<p class="interpretation" data-en="This delivery uses YuNet + SFace (128 dimensions); the public documentation also describes the historical InsightFace architecture. The current REP-P system is undergoing homologation and is deployed in a test environment.">This delivery uses YuNet + SFace (128 dimensions); the public documentation also describes the historical InsightFace architecture. The current REP-P system is undergoing homologation and is deployed in a test environment.</p></div></section>
+<section class="section" id="leitura"><div class="container narrow"><p class="section-kicker" data-en="Evidence map">Evidence map</p><h2 data-en="Current results and historical investigations.">Current results and historical investigations.</h2><p data-en="Current: recognition and document benchmarks. Historical: diagnostics and packaging; results from different splits are not comparable.">Current: recognition and document benchmarks. Historical: diagnostics and packaging; results from different splits are not comparable.</p>
+<p class="interpretation" data-en="The current delivery uses YuNet + SFace (128 dimensions); public documentation also describes historical InsightFace. REP-P homologation is ongoing; v1.3.0-rc.3 is deployed for testing.">The current delivery uses YuNet + SFace (128 dimensions); public documentation also describes historical InsightFace. REP-P homologation is ongoing; v1.3.0-rc.3 is deployed for testing.</p></div></section>
 <section class="section">
 <div class="container case-content">
 <article class="case-block" id="reconhecimento">
@@ -186,7 +186,7 @@
 <figcaption id="tabela-baselines-nota">64 test documents, evaluated once. Precision, recall, and F1 refer to the certificate class; the threshold is the default 0.5.</figcaption>
 </figure>
 <details class="evidence-detail"><summary data-en="Wilson 95% intervals and paired-test limit">Wilson 95% intervals and paired-test limit</summary>
-<p class="interpretation" data-en="From the notebooks' aggregate counts, in table order (accuracy / precision / recall): floor 0.566–0.788 / undefined / 0–0.161; HOG linear 0.632–0.840 / 0.388–0.755 / 0.481–0.855; HOG RBF 0.683–0.877 / 0.480–0.891 / 0.342–0.742; original head 0.649–0.853 / 0.408–0.778 / 0.481–0.855; hybrid 0.772–0.935 / 0.640–0.965 / 0.481–0.855. Per-document predictions are unavailable in the versioned artifacts, so paired McNemar is not reported.">From the notebooks' aggregate counts, in table order (accuracy / precision / recall): floor 0.566–0.788 / undefined / 0–0.161; HOG linear 0.632–0.840 / 0.388–0.755 / 0.481–0.855; HOG RBF 0.683–0.877 / 0.480–0.891 / 0.342–0.742; original head 0.649–0.853 / 0.408–0.778 / 0.481–0.855; hybrid 0.772–0.935 / 0.640–0.965 / 0.481–0.855. Per-document predictions are unavailable in the versioned artifacts, so paired McNemar is not reported.</p>
+<p class="interpretation" data-en="Wilson 95% CIs (accuracy / precision / recall), in table order: floor 0.566–0.788 / undefined / 0–0.161; linear HOG 0.632–0.840 / 0.388–0.755 / 0.481–0.855; RBF HOG 0.683–0.877 / 0.480–0.891 / 0.342–0.742; original head 0.649–0.853 / 0.408–0.778 / 0.481–0.855; hybrid 0.772–0.935 / 0.640–0.965 / 0.481–0.855. Versioned artifacts lack per-document predictions, so no paired McNemar test.">Wilson 95% CIs (accuracy / precision / recall), in table order: floor 0.566–0.788 / undefined / 0–0.161; linear HOG 0.632–0.840 / 0.388–0.755 / 0.481–0.855; RBF HOG 0.683–0.877 / 0.480–0.891 / 0.342–0.742; original head 0.649–0.853 / 0.408–0.778 / 0.481–0.855; hybrid 0.772–0.935 / 0.640–0.965 / 0.481–0.855. Versioned artifacts lack per-document predictions, so no paired McNemar test.</p>
 </details>
 <div aria-label="Results of the medical-document classification experiment" class="case-results">
 <div class="case-result">
@@ -203,8 +203,8 @@
 </div>
 </div>
 <p id="atestado-hog">HOG + SVM reached F1 0.636, below the original neural head (0.651). The selected solution combines EfficientNet’s 1,280-dimensional embeddings with Logistic Regression. OCR provides rule-based review.</p>
-<p data-en="Both heads detect 14 of 20 medical documents: 6 false negatives each. False positives fall from 9 to 2; accuracy is 49/64 versus 56/64. ROC AUC from 0.814 to 0.892 and PR AUC from 0.697 to 0.823 indicate better observed ranking; they do not choose the operational threshold by themselves." id="atestado-precisao">Both heads detect 14 of 20 medical documents: 6 false negatives each. False positives fall from 9 to 2; accuracy is 49/64 versus 56/64. ROC AUC from 0.814 to 0.892 and PR AUC from 0.697 to 0.823 indicate better observed ranking; they do not choose the operational threshold by themselves.</p>
-<p data-en="With 64 test documents, one error changes accuracy by 1.56 points; small validation differences do not justify ranking embedding classifiers." id="atestado-ressalvas">With 64 test documents, one error changes accuracy by 1.56 points; small validation differences do not justify ranking embedding classifiers.</p>
+<p data-en="Both detected 14/20 certificates, with 6 false negatives each. The hybrid: 9→2 false positives, accuracy 49/64→56/64, ROC/PR AUC 0.814/0.697→0.892/0.823. Metrics do not set the threshold." id="atestado-precisao">Both detected 14/20 certificates, with 6 false negatives each. The hybrid: 9→2 false positives, accuracy 49/64→56/64, ROC/PR AUC 0.814/0.697→0.892/0.823. Metrics do not set the threshold.</p>
+<p data-en="Each error shifts accuracy by 1.56 points; this sample is too small to rank classifiers by minor validation differences." id="atestado-ressalvas">Each error shifts accuracy by 1.56 points; this sample is too small to rank classifiers by minor validation differences.</p>
 </div>
 </article>
 <article class="case-block" id="metodo">
@@ -346,7 +346,7 @@
 <span>images in the test set that triggered the initial alarm — too much variance to support a conclusion on its own</span>
 </div>
 </div>
-<p data-en="Two unfrozen blocks: 84.2% ± 1.7, versus 67.0% ± 3.9 for the head alone and 74.9% ± 6.7 for one block. Higher mean and lower fold dispersion favor configuration C in this protocol; they do not prove configuration A lacks capacity. This study uses 406 training images and a historical 40-image test: it is not the 297/64/64 final benchmark split." id="congelamento-conclusao">Two unfrozen blocks: 84.2% ± 1.7, versus 67.0% ± 3.9 for the head alone and 74.9% ± 6.7 for one block. Higher mean and lower fold dispersion favor configuration C in this protocol; they do not prove configuration A lacks capacity. This study uses 406 training images and a historical 40-image test: it is not the 297/64/64 final benchmark split.</p>
+<p data-en="Two unfrozen blocks: 84.2% ± 1.7; one block: 74.9% ± 6.7; head only: 67.0% ± 3.9. C led in this protocol. The 406-image training set and historical 40-image test are separate from the final 297/64/64 split." id="congelamento-conclusao">Two unfrozen blocks: 84.2% ± 1.7; one block: 74.9% ± 6.7; head only: 67.0% ± 3.9. C led in this protocol. The 406-image training set and historical 40-image test are separate from the final 297/64/64 split.</p>
 </details>
 </article>
 <article class="case-block" id="engenharia">
@@ -402,7 +402,7 @@
 <li><strong>Lineage:</strong> export records the checkpoint-to-ONNX link, verified at release.</li>
 <li><strong>Reproducibility:</strong> I declared dependencies and obtained two byte-identical exports.</li>
 </ul>
-<p data-en="The audit found 12 fewer correct predictions in the incorrect artifact (49/64 versus 61/64, an 18.75-point difference). This justifies checking the actually packaged model. These checkpoints and this audit are not the EfficientNet + Logistic Regression benchmark (56/64); 95.31% must not be advertised as that experiment’s selected-classifier performance." id="procedencia-conclusao">The audit found 12 fewer correct predictions in the incorrect artifact (49/64 versus 61/64, an 18.75-point difference). This justifies checking the actually packaged model. These checkpoints and this audit are not the EfficientNet + Logistic Regression benchmark (56/64); 95.31% must not be advertised as that experiment’s selected-classifier performance.</p>
+<p data-en="On the same set, the incorrect artifact scored 49/64 versus 61/64 (−18.75 points). This audit is separate from the EfficientNet + Logistic Regression benchmark (56/64); 95.31% is not that classifier's result." id="procedencia-conclusao">On the same set, the incorrect artifact scored 49/64 versus 61/64 (−18.75 points). This audit is separate from the EfficientNet + Logistic Regression benchmark (56/64); 95.31% is not that classifier's result.</p>
 </details>
 </article>
 <article class="case-block" id="camada-errada">
@@ -433,7 +433,7 @@
 </div>
 <figcaption id="tabela-multi-stage-nota">Both images loaded the ONNX model and returned <code>200</code> from <code>/health</code>. The benchmark is reproducible through the project Dockerfiles and scripts.</figcaption>
 </figure>
-<p data-en="The 32.9 MiB reduction (7.4%) isolates the multi-stage packaging gain with the runtime fixed. The measured inference-image change from 8.06 GB to 423 MB (94.8%) also reflects removing CUDA/PyTorch runtime dependencies and exporting to ONNX Runtime; it is not attributable to multi-stage alone." id="multi-stage-conclusao">The 32.9 MiB reduction (7.4%) isolates the multi-stage packaging gain with the runtime fixed. The measured inference-image change from 8.06 GB to 423 MB (94.8%) also reflects removing CUDA/PyTorch runtime dependencies and exporting to ONNX Runtime; it is not attributable to multi-stage alone.</p>
+<p data-en="With the runtime fixed, multi-stage saved 32.9 MiB (7.4%). The 8.06 GB to 423 MB image reduction also reflects ONNX Runtime and removal of CUDA/PyTorch; it is not a multi-stage-only gain." id="multi-stage-conclusao">With the runtime fixed, multi-stage saved 32.9 MiB (7.4%). The 8.06 GB to 423 MB image reduction also reflects ONNX Runtime and removal of CUDA/PyTorch; it is not a multi-stage-only gain.</p>
 </details>
 </article>
 <article class="case-block" id="progressao">
@@ -473,23 +473,23 @@
 <span>is what the client downloads today, with the images compressed into the package</span>
 </div>
 </div>
-<p data-en="The recorded release series totals 10.59 → 1.11 GB of disk, a 9.48 GB difference using rounded values. The separately measured inference image changed from 8.06 GB to 423 MB (94.8%). These figures have different denominators; compressed download size, installed image size, and RAM are distinct measurements." id="progressao-conclusao">The recorded release series totals 10.59 → 1.11 GB of disk, a 9.48 GB difference using rounded values. The separately measured inference image changed from 8.06 GB to 423 MB (94.8%). These figures have different denominators; compressed download size, installed image size, and RAM are distinct measurements.</p>
+<p data-en="Recorded releases fell from 10.59 to 1.11 GB on disk (−9.48 GB). Separately, the inference image fell from 8.06 GB to 423 MB. Download, installed image, and RAM are different measures." id="progressao-conclusao">Recorded releases fell from 10.59 to 1.11 GB on disk (−9.48 GB). Separately, the inference image fell from 8.06 GB to 423 MB. Download, installed image, and RAM are different measures.</p>
 </details>
 </article>
 <aside class="case-highlight" id="execucao">
 <p class="section-kicker">Architecture decision</p>
 <p class="lead">CPU inference remains synchronous; asynchronous concurrency handles I/O waits.</p>
-<p class="case-highlight-note">Load testing revealed connections held during bcrypt, exhausting the pool. With hashes costing about 100 ms, each connection limited throughput to ten logins per second. The diagnosis indicated releasing connections before hashing.</p>
+<p class="case-highlight-note">Bcrypt held database connections and exhausted the pool: at ~100 ms per hash, one connection caps throughput at ~10 logins/s. Release it before hashing.</p>
 </aside>
 <aside class="case-highlight" id="reenvio-ponto">
 <p class="section-kicker" data-en="Transactional consistency">Transactional consistency</p>
 <p class="lead" data-en="A lost response must not create another attendance record.">A lost response must not create another attendance record.</p>
-<p class="case-highlight-note" data-en="Each attempt carries a UUID. A PostgreSQL reservation commits the record, balance calculation, and response together; retries return the original result. A test with four independent processes produced a single record. Captures stay in page memory while confirmation is pending; legacy clients without a UUID retain only process-local protection.">Each attempt carries a UUID. A PostgreSQL reservation commits the record, balance calculation, and response together; retries return the original result. A test with four independent processes produced a single record. Captures stay in page memory while confirmation is pending; legacy clients without a UUID retain only process-local protection.</p>
+<p class="case-highlight-note" data-en="UUID per attempt: one PostgreSQL transaction commits the record, balance, and response; retries return the original. Four processes produced one record. Pending captures stay on page; clients without UUID use process-local protection.">UUID per attempt: one PostgreSQL transaction commits the record, balance, and response; retries return the original. Four processes produced one record. Pending captures stay on page; clients without UUID use process-local protection.</p>
 </aside>
 <aside class="case-highlight" id="acervo-fiscal">
 <p class="section-kicker" data-en="Auditability and preservation">Auditability and preservation</p>
 <p class="lead" data-en="Corrections preserve the original attendance record.">Corrections preserve the original attendance record.</p>
-<p class="case-highlight-note" data-en="An append-only PostgreSQL ledger assigns transactional sequence numbers per establishment. Historical snapshots separate original records from justified corrections and approved daily closing. Signed fiscal exports and receipts are tested with ephemeral certificates and independent OpenSSL verification. Responsibility document validation requires a personal certificate holder and rejects corporate certificates containing a representative's personal identifier. Legal registration, an actual ICP-Brasil certificate and operational validation remain external prerequisites; this implementation does not claim regulatory compliance.">An append-only PostgreSQL ledger assigns transactional sequence numbers per establishment. Historical snapshots separate original records from justified corrections and approved daily closing. Signed fiscal exports and receipts are tested with ephemeral certificates and independent OpenSSL verification. Responsibility document validation requires a personal certificate holder and rejects corporate certificates containing a representative's personal identifier. Legal registration, an actual ICP-Brasil certificate and operational validation remain external prerequisites; this implementation does not claim regulatory compliance.</p>
+<p class="case-highlight-note" data-en="An append-only PostgreSQL ledger preserves sequence and snapshots of attendance, corrections, and daily closing. Signed exports are verified with OpenSSL and test certificates. Responsibility documents require an individual certificate and reject corporate certificates with a representative's CPF. Legal registration, a real ICP-Brasil certificate, and operational validation remain external; no compliance is claimed.">An append-only PostgreSQL ledger preserves sequence and snapshots of attendance, corrections, and daily closing. Signed exports are verified with OpenSSL and test certificates. Responsibility documents require an individual certificate and reject corporate certificates with a representative's CPF. Legal registration, a real ICP-Brasil certificate, and operational validation remain external; no compliance is claimed.</p>
 </aside>
 <article class="case-block" id="entrega">
 <div>
@@ -520,7 +520,7 @@
 <aside class="case-highlight" id="isolamento">
 <p class="section-kicker">Inference isolation</p>
 <p class="lead">I retained triage in a separate service after measuring its processing cost.</p>
-<p class="case-highlight-note">The network took 14 ms and OCR took 909 ms (98% of processing time). Merging triage into the two-process backend would occupy half its capacity for about one second. A separate service preserves capacity for facial attendance.</p>
+<p class="case-highlight-note">The network took 14 ms; OCR took 909 ms (98% of the path). The separate service avoids occupying half the two-process backend for about a second.</p>
 </aside>
 </div>
 </section>

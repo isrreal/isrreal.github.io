@@ -27,7 +27,7 @@
 <link href="/assets/favicon.svg" rel="icon" type="image/svg+xml"/>
 <link href="/assets/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
 <link href="/assets/apple-touch-icon.png" rel="apple-touch-icon"/>
-<link href="/styles.css?v=0ec6e9a37761" rel="stylesheet"/>
+<link href="/styles.css?v=eb9c060be2d7" rel="stylesheet"/>
 <script data-domain="israelsouza.speculummaius.com.br" defer="" src="https://plausible.io/js/script.tagged-events.js"></script>
 <script defer="" src="/script.js?v=5d66d09b930a"></script>
 </head>
@@ -95,7 +95,7 @@
 </div>
 </div>
 <p data-en="At 5 million rows, sets hold about 5.44 million IDs. The descriptive fit is ~107 MiB per million IDs; RSS also includes runtime and buffers.">At 5 million rows, sets hold about 5.44 million IDs. The descriptive fit is ~107 MiB per million IDs; RSS also includes runtime and buffers.</p>
-<p class="interpretation" data-en="&lt;strong&gt;Supported conclusion:&lt;/strong&gt; memory is not bounded by chunk size. &lt;strong&gt;Hypothesis:&lt;/strong&gt; global sets contribute to retention. &lt;strong&gt;Next test:&lt;/strong&gt; staging-based deduplication, repeating checkpoints and comparing the post-cleanup curve."><strong>Supported conclusion:</strong> memory is not bounded by chunk size. <strong>Hypothesis:</strong> global sets contribute to retention. <strong>Next test:</strong> staging-based deduplication, repeating checkpoints and comparing the post-cleanup curve.</p><a class="text-link" data-en="Notebook: method, checkpoints, and limits →" href="https://github.com/isrreal/AuxilioEmergencialQueries/blob/main/notebooks/02_ingestion_memory_growth.ipynb" rel="noopener noreferrer" target="_blank">Notebook: method, checkpoints, and limits →</a>
+<p class="interpretation" data-en="&lt;strong&gt;Finding:&lt;/strong&gt; chunking does not bound memory. &lt;strong&gt;Hypothesis:&lt;/strong&gt; global sets retain data. &lt;strong&gt;Next:&lt;/strong&gt; test staging deduplication across post-cleanup checkpoints."><strong>Finding:</strong> chunking does not bound memory. <strong>Hypothesis:</strong> global sets retain data. <strong>Next:</strong> test staging deduplication across post-cleanup checkpoints.</p><a class="text-link" data-en="Notebook: method, checkpoints, and limits →" href="https://github.com/isrreal/AuxilioEmergencialQueries/blob/main/notebooks/02_ingestion_memory_growth.ipynb" rel="noopener noreferrer" target="_blank">Notebook: method, checkpoints, and limits →</a>
 </div>
 </section>
 <section class="section" id="limites">

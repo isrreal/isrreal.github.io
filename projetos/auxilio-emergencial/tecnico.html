@@ -27,7 +27,7 @@
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="../../assets/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="../../styles.css?v=0ec6e9a37761">
+  <link rel="stylesheet" href="../../styles.css?v=eb9c060be2d7">
   <script defer data-domain="israelsouza.speculummaius.com.br" src="https://plausible.io/js/script.tagged-events.js"></script>
   <script src="../../script.js?v=5d66d09b930a" defer></script>
 </head>
@@ -99,7 +99,7 @@
     </div>
     </div>
     <p  data-en="At 5 million rows, sets hold about 5.44 million IDs. The descriptive fit is ~107 MiB per million IDs; RSS also includes runtime and buffers.">Em 5 milhões de linhas, os conjuntos retêm cerca de 5,44 milhões de IDs. O ajuste é ~107 MiB por milhão; RSS também inclui runtime e buffers.</p>
-    <p class="interpretation" data-en="&lt;strong&gt;Supported conclusion:&lt;/strong&gt; memory is not bounded by chunk size. &lt;strong&gt;Hypothesis:&lt;/strong&gt; global sets contribute to retention. &lt;strong&gt;Next test:&lt;/strong&gt; staging-based deduplication, repeating checkpoints and comparing the post-cleanup curve."><strong>Conclusão sustentada:</strong> a memória não fica limitada ao tamanho do bloco. <strong>Hipótese:</strong> os conjuntos globais contribuem para a retenção. <strong>Teste seguinte:</strong> deduplicação por staging, repetindo checkpoints e comparando a curva após limpeza.</p><a href="https://github.com/isrreal/AuxilioEmergencialQueries/blob/main/notebooks/02_ingestion_memory_growth.ipynb" class="text-link" target="_blank" rel="noopener noreferrer" data-en="Notebook: method, checkpoints, and limits →">Notebook: método, checkpoints e limites →</a>
+    <p class="interpretation" data-en="&lt;strong&gt;Finding:&lt;/strong&gt; chunking does not bound memory. &lt;strong&gt;Hypothesis:&lt;/strong&gt; global sets retain data. &lt;strong&gt;Next:&lt;/strong&gt; test staging deduplication across post-cleanup checkpoints."><strong>Constatação:</strong> blocos não limitam a memória. <strong>Hipótese:</strong> conjuntos globais retêm dados. <strong>Próximo teste:</strong> deduplicar por staging e comparar checkpoints após a limpeza.</p><a href="https://github.com/isrreal/AuxilioEmergencialQueries/blob/main/notebooks/02_ingestion_memory_growth.ipynb" class="text-link" target="_blank" rel="noopener noreferrer" data-en="Notebook: method, checkpoints, and limits →">Notebook: método, checkpoints e limites →</a>
     </div>
     </section>
     <section class="section " id="limites">

@@ -12,17 +12,34 @@
   --success: #137247;
   --warning: #9a6700;
   --paused: #6b7280;
-  --shadow: 0 14px 40px rgba(25, 31, 45, 0.08);
-  --radius-sm: 0.75rem;
-  --radius-md: 1.25rem;
-  --radius-lg: 1.75rem;
+  --shadow: 0 12px 32px rgba(25, 31, 45, 0.07);
+  --shadow-hover: 0 12px 28px rgba(25, 31, 45, 0.12);
+  --radius-xs: 0.375rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
   --container: 1120px;
   --reading-width: 780px;
-  --section-space: clamp(3rem, 8vw, 7rem);
-  --section-space-compact: clamp(2.5rem, 6vw, 5rem);
-  --layout-gap: clamp(1.5rem, 5vw, 4rem);
-  --card-padding: clamp(1.25rem, 3vw, 2rem);
-  --card-gap: 1.25rem;
+  --section-space: clamp(3rem, 6vw, 5rem);
+  --section-space-compact: clamp(2rem, 4vw, 3rem);
+  --layout-gap: clamp(1.5rem, 3vw, 2.5rem);
+  --card-padding: clamp(1rem, 2vw, 1.5rem);
+  --card-padding-lg: clamp(1.5rem, 3vw, 2rem);
+  --card-gap: 1rem;
+  --control-height: 2.75rem;
+  --motion-duration: 180ms;
+  --motion-easing: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --motion-transition: var(--motion-duration) var(--motion-easing);
+  --hover-lift: -2px;
+  --project-card-min-height: 22rem;
 }
 
 
@@ -41,6 +58,7 @@ html[data-theme="dark"] {
   --warning: #f0c66b;
   --paused: #aab3c5;
   --shadow: 0 16px 44px rgba(0, 0, 0, 0.28);
+  --shadow-hover: 0 12px 28px rgba(0, 0, 0, 0.32);
 }
 
 * {
@@ -60,7 +78,7 @@ body {
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   line-height: 1.6;
   text-rendering: optimizeLegibility;
-  transition: background-color 180ms ease, color 180ms ease;
+  transition: background-color var(--motion-transition), color var(--motion-transition);
 }
 
 button,
@@ -114,7 +132,7 @@ html[data-page="home"] .section {
   background: var(--text);
   color: var(--background);
   transform: translateY(-150%);
-  transition: transform 160ms ease;
+  transition: transform var(--motion-transition);
 }
 
 .skip-link:focus {
@@ -140,12 +158,12 @@ html[data-page="home"] .section {
   border-bottom: 1px solid transparent;
   background: color-mix(in srgb, var(--background) 84%, transparent);
   backdrop-filter: blur(18px);
-  transition: border-color 160ms ease, box-shadow 160ms ease;
+  transition: border-color var(--motion-transition), box-shadow var(--motion-transition);
 }
 
 .site-header.scrolled {
   border-color: var(--border);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+  box-shadow: var(--shadow-hover);
 }
 
 .nav {
@@ -184,7 +202,7 @@ html[data-page="home"] .section {
   color: var(--muted);
   font-size: 0.94rem;
   font-weight: 650;
-  transition: color 150ms ease, transform 180ms ease;
+  transition: color var(--motion-transition), transform var(--motion-transition);
 }
 
 .nav-menu > a:hover,
@@ -207,27 +225,27 @@ html[data-page="home"] .section {
   background: var(--surface);
   color: var(--text);
   cursor: pointer;
-  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+  transition: transform var(--motion-transition), border-color var(--motion-transition), box-shadow var(--motion-transition), background-color var(--motion-transition);
 }
 
 .theme-toggle {
-  width: 2.5rem;
-  height: 2.5rem;
+  width: var(--control-height);
+  height: var(--control-height);
   border-radius: 999px;
   display: grid;
   place-items: center;
 }
 
 .social-link {
-  width: 2.5rem;
-  height: 2.5rem;
+  width: var(--control-height);
+  height: var(--control-height);
   border: 1px solid var(--border);
   border-radius: 999px;
   background: var(--surface);
   color: var(--text);
   display: grid;
   place-items: center;
-  transition: transform 180ms ease, border-color 180ms ease, color 180ms ease;
+  transition: transform var(--motion-transition), border-color var(--motion-transition), color var(--motion-transition);
 }
 
 .social-link svg {
@@ -238,7 +256,7 @@ html[data-page="home"] .section {
 
 .language-toggle {
   min-width: 6.1rem;
-  height: 2.5rem;
+  height: var(--control-height);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -264,14 +282,14 @@ html[data-page="home"] .section {
   color: var(--accent);
   font-size: 0.95rem;
   line-height: 1;
-  transition: transform 180ms ease;
+  transition: transform var(--motion-transition);
 }
 
 .nav-toggle {
   display: none;
-  width: 2.75rem;
-  height: 2.75rem;
-  border-radius: 0.75rem;
+  width: var(--control-height);
+  height: var(--control-height);
+  border-radius: var(--radius-md);
   padding: 0.65rem;
 }
 
@@ -280,7 +298,7 @@ html[data-page="home"] .section {
   height: 2px;
   background: currentColor;
   margin: 4px 0;
-  transition: transform 160ms ease, opacity 160ms ease;
+  transition: transform var(--motion-transition), opacity var(--motion-transition);
 }
 
 .hero {
@@ -457,27 +475,27 @@ html[data-page="home"] .hero h1 {
 .project-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.9rem;
+  gap: var(--space-3);
 }
 
 .hero-actions {
-  margin-block: 2rem;
+  margin-block: var(--space-6);
 }
 
 .button {
-  min-height: 3rem;
+  min-height: var(--control-height);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.75rem 1.15rem;
+  padding: var(--space-3) var(--space-4);
   border: 1px solid transparent;
-  border-radius: 0.9rem;
+  border-radius: var(--radius-md);
   font-weight: 750;
-  transition: transform 180ms ease, background-color 150ms ease, border-color 150ms ease, box-shadow 180ms ease;
+  transition: transform var(--motion-transition), background-color var(--motion-transition), border-color var(--motion-transition), box-shadow var(--motion-transition);
 }
 
 .button:hover {
-  transform: translateY(-2px);
+  transform: translateY(var(--hover-lift));
 }
 
 .button-primary {
@@ -525,8 +543,7 @@ html[data-page="home"] .hero h1 {
   border-radius: var(--radius-lg);
   background: #10171a;
   box-shadow: var(--shadow);
-  transform: rotate(1.2deg);
-  transition: transform 280ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 220ms ease, box-shadow 280ms ease;
+  transition: transform var(--motion-transition), border-color var(--motion-transition), box-shadow var(--motion-transition);
 }
 
 .terminal-bar {
@@ -661,7 +678,7 @@ html[data-page="home"] .hero h1 {
 .reading-path li {
   display: flex;
   flex-direction: column;
-  min-height: 190px;
+  min-height: 12rem;
   padding: var(--card-padding);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
@@ -709,30 +726,31 @@ html[data-page="home"] .hero h1 {
   display: inline-flex;
   color: var(--accent);
   font-weight: 750;
-  transition: color 180ms ease, transform 180ms ease;
+  transition: color var(--motion-transition), transform var(--motion-transition);
 }
 
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: minmax(var(--project-card-min-height), auto);
   gap: var(--card-gap);
 }
 
 .project-card {
-  min-height: 350px;
+  min-height: var(--project-card-min-height);
   display: flex;
   flex-direction: column;
   padding: var(--card-padding);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   background: var(--surface);
-  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+  transition: transform var(--motion-transition), border-color var(--motion-transition), box-shadow var(--motion-transition);
 }
 
 .project-card:hover {
-  transform: translateY(-3px);
+  transform: translateY(var(--hover-lift));
   border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow-hover);
 }
 
 .card-clickable {
@@ -742,7 +760,7 @@ html[data-page="home"] .hero h1 {
 }
 
 .card-clickable h3 {
-  transition: color 180ms ease;
+  transition: color var(--motion-transition);
 }
 
 .card-clickable:hover h3 {
@@ -764,7 +782,7 @@ html[data-page="home"] .hero h1 {
 
 .card-link-arrow {
   display: inline-block;
-  transition: transform 180ms ease;
+  transition: transform var(--motion-transition);
 }
 
 .card-clickable:has(.card-primary-link:focus-visible) {
@@ -774,7 +792,7 @@ html[data-page="home"] .hero h1 {
 
 .project-featured {
   grid-row: span 2;
-  min-height: 805px;
+  min-height: calc(2 * var(--project-card-min-height) + var(--card-gap));
   justify-content: flex-end;
   background:
     linear-gradient(to bottom, transparent, color-mix(in srgb, var(--surface) 92%, transparent)),
@@ -784,11 +802,16 @@ html[data-page="home"] .hero h1 {
 
 .project-wide {
   grid-column: 1 / -1;
-  min-height: 320px;
+  min-height: var(--project-card-min-height);
+}
+
+html[data-page="home"] .projects-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 html[data-page="home"] .project-wide {
-  min-height: 0;
+  grid-column: auto;
+  min-height: var(--project-card-min-height);
 }
 
 .project-flagship {
@@ -863,7 +886,7 @@ html[data-page="home"] .project-wide {
   border-radius: 999px;
   color: var(--muted);
   font-size: 0.78rem;
-  transition: transform 180ms ease, border-color 180ms ease, color 180ms ease, background-color 180ms ease;
+  transition: transform var(--motion-transition), border-color var(--motion-transition), color var(--motion-transition), background-color var(--motion-transition);
 }
 
 .project-links {
@@ -876,7 +899,7 @@ html[data-page="home"] .project-wide {
 
 .case-breadcrumb {
   display: inline-flex;
-  margin-bottom: 2rem;
+  margin-bottom: var(--space-6);
   color: var(--muted);
   font-weight: 700;
 }
@@ -889,7 +912,7 @@ html[data-page="home"] .project-wide {
 .case-brand {
   display: flex;
   align-items: center;
-  gap: 1.25rem;
+  gap: var(--space-4);
 }
 
 .case-brand .case-title {
@@ -900,13 +923,13 @@ html[data-page="home"] .project-wide {
   flex-shrink: 0;
   width: 4.25rem;
   height: 4.25rem;
-  border-radius: 1.1rem;
+  border-radius: var(--radius-lg);
   box-shadow: var(--shadow);
 }
 
 .case-brand-sm {
-  gap: 0.75rem;
-  margin-bottom: 1.4rem;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
 }
 
 .case-brand-sm .eyebrow {
@@ -916,7 +939,7 @@ html[data-page="home"] .project-wide {
 .case-logo-sm {
   width: 2.75rem;
   height: 2.75rem;
-  border-radius: 0.75rem;
+  border-radius: var(--radius-md);
   box-shadow: none;
 }
 
@@ -940,7 +963,7 @@ html[data-page="home"] .project-wide {
   color: var(--muted);
   font-size: 0.84rem;
   font-weight: 700;
-  transition: transform 180ms ease, border-color 180ms ease, color 180ms ease, background-color 180ms ease;
+  transition: transform var(--motion-transition), border-color var(--motion-transition), color var(--motion-transition), background-color var(--motion-transition);
 }
 
 .case-content {
@@ -1044,7 +1067,7 @@ html[data-page="home"] .project-wide {
   padding: var(--card-padding);
   border-left: 3px solid var(--accent);
   background: var(--surface);
-  transition: transform 220ms ease, box-shadow 220ms ease, background-color 220ms ease;
+  transition: transform var(--motion-transition), box-shadow var(--motion-transition), background-color var(--motion-transition);
 }
 
 .case-formula p {
@@ -1072,7 +1095,7 @@ html[data-page="home"] .project-wide {
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow);
-  transition: transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 220ms ease, box-shadow 300ms ease;
+  transition: transform var(--motion-transition), border-color var(--motion-transition), box-shadow var(--motion-transition);
 }
 
 .case-figure figcaption {
@@ -1124,7 +1147,7 @@ html[data-page="home"] .project-wide {
 
 .case-table th,
 .case-table td {
-  padding: 0.7rem 1.1rem;
+  padding: var(--space-3) var(--space-4);
   white-space: nowrap;
 }
 
@@ -1188,7 +1211,7 @@ html[data-page="home"] .project-wide {
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   background: var(--surface);
-  transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 180ms ease, box-shadow 220ms ease, background-color 180ms ease;
+  transition: transform var(--motion-transition), border-color var(--motion-transition), box-shadow var(--motion-transition), background-color var(--motion-transition);
 }
 
 .security-list code {
@@ -1200,7 +1223,7 @@ html[data-page="home"] .project-wide {
   border: 1px solid color-mix(in srgb, var(--accent) 55%, var(--border));
   border-radius: var(--radius-md);
   background: color-mix(in srgb, var(--accent-soft) 55%, var(--surface));
-  transition: transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 220ms ease, box-shadow 240ms ease;
+  transition: transform var(--motion-transition), border-color var(--motion-transition), box-shadow var(--motion-transition);
 }
 
 .case-highlight p:last-child {
@@ -1227,7 +1250,7 @@ html[data-page="home"] .project-wide {
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   background: var(--surface);
-  transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 180ms ease, box-shadow 220ms ease;
+  transition: transform var(--motion-transition), border-color var(--motion-transition), box-shadow var(--motion-transition);
 }
 
 .case-result strong {
@@ -1236,7 +1259,7 @@ html[data-page="home"] .project-wide {
   color: var(--accent);
   font-size: 1.6rem;
   line-height: 1.15;
-  transition: transform 220ms ease, color 180ms ease;
+  transition: transform var(--motion-transition), color var(--motion-transition);
 }
 
 .case-result span {
@@ -1256,12 +1279,12 @@ html[data-page="home"] .project-wide {
 
 .flow-step {
   position: relative;
-  min-height: 240px;
+  min-height: 15rem;
   padding: var(--card-padding);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   background: var(--surface);
-  transition: transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 180ms ease, box-shadow 240ms ease, background-color 180ms ease;
+  transition: transform var(--motion-transition), border-color var(--motion-transition), box-shadow var(--motion-transition), background-color var(--motion-transition);
 }
 
 .flow-step:not(:last-child)::after {
@@ -1280,7 +1303,7 @@ html[data-page="home"] .project-wide {
   color: var(--accent);
   font-weight: 900;
   transform: translateY(-50%);
-  transition: transform 220ms ease, border-color 180ms ease, background-color 180ms ease;
+  transition: transform var(--motion-transition), border-color var(--motion-transition), background-color var(--motion-transition);
 }
 
 .flow-index,
@@ -1291,14 +1314,14 @@ html[data-page="home"] .project-wide {
   font: 800 0.76rem/1.2 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  transition: transform 220ms ease, color 180ms ease;
+  transition: transform var(--motion-transition), color var(--motion-transition);
 }
 
 .flow-step strong {
   display: block;
   margin-bottom: 0.7rem;
   font-size: 1.08rem;
-  transition: color 180ms ease, transform 220ms ease;
+  transition: color var(--motion-transition), transform var(--motion-transition);
 }
 
 .flow-step p,
@@ -1320,13 +1343,13 @@ html[data-page="home"] .project-wide {
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   background: var(--surface);
-  transition: transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 180ms ease, box-shadow 240ms ease, background-color 180ms ease;
+  transition: transform var(--motion-transition), border-color var(--motion-transition), box-shadow var(--motion-transition), background-color var(--motion-transition);
 }
 
 .architecture-card h3 {
   margin-bottom: 0.7rem;
   font-size: 1.2rem;
-  transition: color 180ms ease, transform 220ms ease;
+  transition: color var(--motion-transition), transform var(--motion-transition);
 }
 
 .state-machine {
@@ -1342,7 +1365,7 @@ html[data-page="home"] .project-wide {
   background:
     radial-gradient(circle at 75% 20%, color-mix(in srgb, var(--accent) 13%, transparent), transparent 40%),
     var(--surface);
-  transition: border-color 220ms ease, box-shadow 240ms ease;
+  transition: border-color var(--motion-transition), box-shadow var(--motion-transition);
 }
 
 .fsm-automaton {
@@ -1380,14 +1403,14 @@ html[data-page="home"] .project-wide {
   cursor: default;
   transform-box: fill-box;
   transform-origin: center;
-  transition: transform 180ms ease;
+  transition: transform var(--motion-transition);
 }
 
 .fsm-state circle {
   fill: var(--background);
   stroke: var(--border);
   stroke-width: 2.5;
-  transition: fill 180ms ease, stroke 180ms ease, filter 180ms ease;
+  transition: fill var(--motion-transition), stroke var(--motion-transition), filter var(--motion-transition);
 }
 
 .fsm-state text {
@@ -1484,7 +1507,7 @@ html[data-page="home"] .project-wide {
   font-weight: 800;
   text-align: center;
   white-space: nowrap;
-  transition: transform 180ms ease, border-color 180ms ease, color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+  transition: transform var(--motion-transition), border-color var(--motion-transition), color var(--motion-transition), background-color var(--motion-transition), box-shadow var(--motion-transition);
 }
 
 .state-success {
@@ -1501,14 +1524,14 @@ html[data-page="home"] .project-wide {
 .state-branch {
   color: var(--accent);
   font-weight: 900;
-  transition: transform 180ms ease, color 180ms ease;
+  transition: transform var(--motion-transition), color var(--motion-transition);
 }
 
 .state-return {
   color: var(--muted);
   font-size: 0.76rem;
   font-weight: 700;
-  transition: transform 180ms ease, color 180ms ease;
+  transition: transform var(--motion-transition), color var(--motion-transition);
 }
 
 .case-cta {
@@ -1516,12 +1539,12 @@ html[data-page="home"] .project-wide {
   align-items: center;
   justify-content: space-between;
   gap: var(--layout-gap);
-  padding: clamp(2rem, 5vw, 4rem);
+  padding: var(--card-padding-lg);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   background: var(--surface);
   box-shadow: var(--shadow);
-  transition: transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 220ms ease, box-shadow 240ms ease;
+  transition: transform var(--motion-transition), border-color var(--motion-transition), box-shadow var(--motion-transition);
 }
 
 .case-cta h2 {
@@ -1549,7 +1572,7 @@ html[data-page="home"] .project-wide {
   border-radius: var(--radius-md);
   background: var(--surface);
   box-shadow: var(--shadow);
-  transition: transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 180ms ease, box-shadow 240ms ease;
+  transition: transform var(--motion-transition), border-color var(--motion-transition), box-shadow var(--motion-transition);
 }
 
 .experience-heading {
@@ -1573,7 +1596,7 @@ html[data-page="home"] .project-wide {
   flex-shrink: 0;
   width: 2.75rem;
   height: 2.75rem;
-  border-radius: 0.7rem;
+  border-radius: var(--radius-md);
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
 }
 
@@ -1601,7 +1624,7 @@ html[data-page="home"] .project-wide {
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   background: var(--surface-alt);
-  transition: transform 200ms ease, border-color 180ms ease, background-color 180ms ease;
+  transition: transform var(--motion-transition), border-color var(--motion-transition), background-color var(--motion-transition);
 }
 
 .experience-facts dt {
@@ -1609,7 +1632,7 @@ html[data-page="home"] .project-wide {
   font-size: 1.25rem;
   font-weight: 850;
   line-height: 1.2;
-  transition: transform 200ms ease;
+  transition: transform var(--motion-transition);
 }
 
 .experience-facts dd {
@@ -1668,7 +1691,7 @@ html[data-page="home"] .project-wide {
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   background: var(--surface-alt);
-  transition: transform 200ms ease, border-color 180ms ease, background-color 180ms ease;
+  transition: transform var(--motion-transition), border-color var(--motion-transition), background-color var(--motion-transition);
 }
 
 .experience-metric-grid strong {
@@ -1702,14 +1725,14 @@ html[data-page="home"] .project-wide {
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   background: var(--surface);
-  transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 180ms ease, box-shadow 220ms ease, background-color 180ms ease;
+  transition: transform var(--motion-transition), border-color var(--motion-transition), box-shadow var(--motion-transition), background-color var(--motion-transition);
 }
 
 .skill-group h3 {
   margin-bottom: 0.75rem;
   font-size: 1.05rem;
   letter-spacing: -0.02em;
-  transition: color 180ms ease, transform 200ms ease;
+  transition: color var(--motion-transition), transform var(--motion-transition);
 }
 
 .skill-group p,
@@ -1727,12 +1750,12 @@ html[data-page="home"] .project-wide {
   align-items: end;
   justify-content: space-between;
   gap: var(--layout-gap);
-  padding: clamp(2rem, 5vw, 4rem);
+  padding: var(--card-padding-lg);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   background: var(--surface);
   box-shadow: var(--shadow);
-  transition: transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 220ms ease, box-shadow 240ms ease;
+  transition: transform var(--motion-transition), border-color var(--motion-transition), box-shadow var(--motion-transition);
 }
 
 .contact-card h2 {
@@ -1756,176 +1779,92 @@ html[data-page="home"] .project-wide {
   margin-bottom: 0;
 }
 
-@media (hover: hover) {
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .theme-toggle:hover,
   .language-toggle:hover,
   .nav-toggle:hover,
   .social-link:hover,
-  .button-secondary:hover {
-    border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
-  }
-
-  .social-link:hover {
-    color: var(--accent);
-    transform: translateY(-2px);
-  }
-
-  .nav-menu > a:hover {
-    transform: translateY(-2px);
-  }
-
-  .language-toggle:hover {
-    box-shadow: 0 6px 14px color-mix(in srgb, var(--accent) 8%, transparent);
-    transform: translateY(-1px);
-  }
-
-  .language-toggle:hover .language-arrow {
-    transform: rotate(180deg) scale(1.05);
-  }
-
   .button:hover {
-    box-shadow: 0 6px 16px color-mix(in srgb, var(--accent) 8%, transparent);
-    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+    box-shadow: var(--shadow-hover);
+    transform: translateY(var(--hover-lift));
   }
 
-  .terminal-card:hover {
-    border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
-    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.3);
-    transform: rotate(0deg) translateY(-4px);
-  }
-
-  .tag-list li:hover,
-  .case-meta li:hover {
-    border-color: color-mix(in srgb, var(--accent) 60%, var(--border));
-    background: color-mix(in srgb, var(--accent-soft) 48%, transparent);
-    color: var(--text);
-    transform: translateY(-2px);
-  }
-
-  .case-formula:hover {
-    background: color-mix(in srgb, var(--accent-soft) 28%, var(--surface));
-    box-shadow: 0 10px 26px color-mix(in srgb, var(--accent) 5%, transparent);
-    transform: translateX(4px);
-  }
-
-  .case-figure:hover img {
-    border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
-    box-shadow: 0 16px 45px color-mix(in srgb, var(--accent) 6%, transparent);
-    transform: scale(1.006);
-  }
-
+  .project-card:hover,
+  .terminal-card:hover,
+  .case-figure:hover img,
   .case-highlight:hover,
+  .case-formula:hover,
   .case-cta:hover,
   .contact-card:hover,
-  .experience-card:hover {
-    border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
-    box-shadow: 0 14px 38px color-mix(in srgb, var(--accent) 6%, transparent);
-    transform: translateY(-3px);
-  }
-
+  .experience-card:hover,
   .flow-step:hover,
   .architecture-card:hover,
   .case-result:hover,
   .security-list li:hover,
-  .skill-group:hover {
-    z-index: 2;
-    border-color: color-mix(in srgb, var(--accent) 50%, var(--border));
-    background-color: color-mix(in srgb, var(--accent-soft) 22%, var(--surface));
-    box-shadow: 0 12px 30px color-mix(in srgb, var(--accent) 6%, transparent);
-    transform: translateY(-4px);
+  .skill-group:hover,
+  .decision-card:hover,
+  .state-node:hover,
+  .experience-facts div:hover,
+  .experience-metric-grid li:hover,
+  .evidence-detail:hover {
+    border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+    box-shadow: var(--shadow-hover);
+    transform: translateY(var(--hover-lift));
+  }
+
+  .tag-list li:hover,
+  .case-meta li:hover {
+    border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+    background: color-mix(in srgb, var(--accent-soft) 32%, var(--surface));
+    color: var(--text);
+    transform: translateY(var(--hover-lift));
+  }
+
+  .nav-menu > a:hover,
+  .text-link:hover,
+  .project-links a:hover,
+  .card-clickable:hover h3,
+  .flow-step:hover strong,
+  .architecture-card:hover h3,
+  .skill-group:hover h3,
+  .case-result:hover strong,
+  .evidence-detail > summary:hover {
+    color: var(--accent-strong);
   }
 
   .flow-step:hover .flow-index,
   .architecture-card:hover > span {
     color: var(--accent-strong);
-    transform: translateX(5px);
-  }
-
-  .flow-step:hover strong,
-  .architecture-card:hover h3,
-  .skill-group:hover h3 {
-    color: var(--accent);
-    transform: translateX(3px);
   }
 
   .flow-step:not(:last-child):hover::after {
     border-color: var(--accent);
     background: var(--accent);
-    color: #fff;
-  }
-
-  .case-result:hover strong {
-    color: var(--accent-strong);
-    transform: translateY(-1px);
-    transform-origin: left center;
-  }
-
-  .state-machine:hover {
-    border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
-    box-shadow: 0 10px 28px color-mix(in srgb, var(--accent) 5%, transparent);
-  }
-
-  .fsm-state:hover {
-    transform: scale(1.03);
-  }
-
-  .fsm-state:hover circle {
-    filter: drop-shadow(0 4px 8px color-mix(in srgb, var(--accent) 10%, transparent));
+    color: var(--on-accent);
   }
 
   .state-node:hover {
-    border-color: var(--accent);
-    background: color-mix(in srgb, var(--accent-soft) 55%, var(--background));
-    box-shadow: 0 6px 16px color-mix(in srgb, var(--accent) 8%, transparent);
-    color: var(--accent-strong);
-    transform: translateY(-2px);
+    background: color-mix(in srgb, var(--accent-soft) 32%, var(--surface));
   }
 
-  .state-node:hover + .state-arrow,
-  .state-node:hover + .state-return {
-    color: var(--accent-strong);
-    transform: translateX(3px);
+  .fsm-state:hover circle {
+    filter: drop-shadow(0 3px 6px color-mix(in srgb, var(--accent) 10%, transparent));
   }
 
-  .experience-facts div:hover {
-    border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
-    background: color-mix(in srgb, var(--accent-soft) 32%, var(--surface-alt));
-    transform: translateY(-2px);
-  }
-
-  .experience-facts div:hover dt {
-    transform: translateY(-1px);
-    transform-origin: left center;
-  }
-
-  .experience-metric-grid li:hover {
-    border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
-    background: color-mix(in srgb, var(--accent-soft) 32%, var(--surface-alt));
-    transform: translateY(-2px);
-  }
-
-  .text-link:hover,
-  .project-links a:hover {
-    color: var(--accent-strong);
-  }
-
-  .project-links a:not(.card-primary-link):hover {
-    transform: translateX(3px);
-  }
-
-  .card-clickable:hover .card-link-arrow {
-    transform: translateX(4px);
+  .trd-node:hover circle {
+    stroke: var(--accent);
   }
 }
 
 @media (hover: none), (pointer: coarse) {
-  .project-card:hover {
-    transform: none;
-  }
-
-  .card-clickable:active {
-    transform: scale(0.995);
-    border-color: color-mix(in srgb, var(--accent) 60%, var(--border));
+  .button:active,
+  .project-card:active,
+  .card-clickable:active,
+  .theme-toggle:active,
+  .language-toggle:active,
+  .social-link:active {
+    transform: translateY(1px);
   }
 
   .card-clickable:active h3 {
@@ -1939,9 +1878,6 @@ html[data-page="home"] .project-wide {
 }
 
 @media (max-width: 900px) {
-  .hero-proof {
-    grid-template-columns: 1fr;
-  }
   .hero-grid,
   .skills-layout,
   .experience-layout,
@@ -1955,12 +1891,12 @@ html[data-page="home"] .project-wide {
   }
 
   .projects-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .project-featured {
     grid-row: auto;
-    min-height: 460px;
+    min-height: var(--project-card-min-height);
   }
 
   .project-wide {
@@ -2031,12 +1967,17 @@ html[data-page="home"] .project-wide {
 }
 
 @media (max-width: 560px) {
+  .hero-proof,
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+
   .architecture-grid {
     grid-template-columns: 1fr;
   }
 }
 
-@media (max-width: 820px) {
+@media (max-width: 900px) {
   .nav {
     gap: 0.65rem;
   }
@@ -2061,7 +2002,7 @@ html[data-page="home"] .project-wide {
     opacity: 0;
     visibility: hidden;
     transform: translateY(-0.75rem);
-    transition: opacity 160ms ease, visibility 160ms ease, transform 160ms ease;
+    transition: opacity var(--motion-transition), visibility var(--motion-transition), transform var(--motion-transition);
   }
 
   .nav-menu.open {
@@ -2106,7 +2047,7 @@ html[data-page="home"] .project-wide {
   }
 
   .skills-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
 }
@@ -2137,6 +2078,10 @@ html[data-page="home"] .project-wide {
 }
 
 @media (max-width: 700px) {
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+
   .state-machine {
     overflow: hidden;
   }
@@ -2227,7 +2172,7 @@ html[data-page="home"] .project-wide {
   display: grid;
   gap: 1.5rem;
   min-width: 0;
-  padding: clamp(1.25rem, 3vw, 2.25rem);
+  padding: var(--card-padding-lg);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   background:
@@ -2281,20 +2226,20 @@ html[data-page="home"] .project-wide {
   cursor: pointer;
   transform-box: fill-box;
   transform-origin: center;
-  transition: transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: transform var(--motion-transition);
 }
 
 .trd-node circle {
   fill: var(--background);
   stroke: var(--border);
   stroke-width: 2.5;
-  transition: fill 180ms ease, stroke 180ms ease, stroke-width 180ms ease;
+  transition: fill var(--motion-transition), stroke var(--motion-transition), stroke-width var(--motion-transition);
 }
 
 .trd-node-value {
   fill: var(--muted);
   font: 800 19px/1 Inter, ui-sans-serif, system-ui, sans-serif;
-  transition: fill 180ms ease;
+  transition: fill var(--motion-transition);
 }
 
 .trd-node-name {
@@ -2352,7 +2297,7 @@ html[data-page="home"] .project-wide {
   height: 0.7rem;
   border-radius: 50%;
   background: var(--success);
-  transition: background-color 180ms ease;
+  transition: background-color var(--motion-transition);
 }
 
 .trd-status.is-exposed {
@@ -2518,15 +2463,7 @@ html[data-page="home"] .project-wide {
   font-size: 0.86em;
 }
 
-@media (hover: hover) {
-  .trd-node:hover {
-    transform: scale(1.04);
-  }
 
-  .trd-node:hover circle {
-    stroke: var(--accent);
-  }
-}
 
 @media (max-width: 900px) {
   .system-flow.flow-three {
@@ -2735,7 +2672,7 @@ html[data-page="home"] .hero h1 {
 .resume-options a { display: inline-block; padding: .5rem .75rem .5rem 0; }
 .experience-list { padding-left: 1.25rem; }
 .experience-list li + li { margin-top: .5rem; }
-@media (max-width: 640px) {
+@media (max-width: 700px) {
   .architecture-flow, .resume-options { grid-template-columns: 1fr; }
   .contribution-list { grid-template-columns: 1fr; gap: .5rem; }
   .contribution-list dd { margin-bottom: .75rem; }
@@ -2759,17 +2696,17 @@ html[data-page="home"] .hero h1 {
   color: var(--accent-strong);
   padding: .25rem;
 }
-.evidence-detail > summary:hover { color: var(--text); }
+.evidence-detail > summary:hover { color: var(--accent-strong); }
 .evidence-detail > summary:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 5px;
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
 }
 .evidence-detail[open] > summary { margin-bottom: 1.25rem; }
 .case-table td:last-child { white-space: normal; }
 .case-table { min-width: 620px; }
 [id] { scroll-margin-top: 6rem; }
-@media (max-width: 640px) {
+@media (max-width: 700px) {
   .evidence-detail { padding: 1rem; }
 }
 
