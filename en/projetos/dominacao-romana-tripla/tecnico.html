@@ -27,9 +27,9 @@
 <link href="/assets/favicon.svg" rel="icon" type="image/svg+xml"/>
 <link href="/assets/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
 <link href="/assets/apple-touch-icon.png" rel="apple-touch-icon"/>
-<link href="/styles.css?v=a549ddadc5a0" rel="stylesheet"/>
+<link href="/styles.css?v=c54f0fb3173d" rel="stylesheet"/>
 <script data-domain="israelsouza.speculummaius.com.br" defer="" src="https://plausible.io/js/script.tagged-events.js"></script>
-<script defer="" src="/script.js?v=b8cd0a28ab17"></script>
+<script defer="" src="/script.js?v=7a1a0465e0e4"></script>
 </head>
 <body>
 <a class="skip-link" href="#conteudo">Skip to content</a>
@@ -97,7 +97,7 @@
 </div>
 <p id="trdt-def-equivalencia">The overview uses the same inequality: every active neighbour contributes <em>h(u) − 1</em>, and the vertex itself contributes <em>h(v)</em>.</p>
 <p id="trdt-def-teorema"><strong>Reduction:</strong> an optimal function exists without label 1; the work therefore uses only {0, 2, 3, 4}.</p>
-<p id="trdt-def-limites">Reference bounds: γ<sub>3R</sub>(G) ≥ ⌈4n / (Δ+1)⌉ for connected graphs with Δ ≥ 3 and n ≥ 2 (Valenzuela-Tripodoro <em>et al.</em>, 2024); γ<sub>3R</sub>(G) ≤ 3n/2 when δ ≥ 2 (Hajjari <em>et al.</em>, 2023).</p>
+<p id="trdt-def-limites">The bounds used as reference in the work: γ<sub>3R</sub>(G) ≥ ⌈4n / (Δ+1)⌉ for connected graphs with Δ ≥ 3 and n ≥ 2 (Valenzuela-Tripodoro <em>et al.</em>, 2024), and γ<sub>3R</sub>(G) ≤ 3n/2 for connected graphs with δ ≥ 2 (Hajjari <em>et al.</em>, 2023).</p>
 </div>
 </article>
 </div>
@@ -110,11 +110,11 @@
 <h2 id="trdt-pli-titulo">A published formulation that accepts an invalid solution.</h2>
 </div>
 <details class="case-prose evidence-detail"><summary><span data-en="Inspect the correction and counterexample">Inspect the correction and counterexample</span></summary>
-<p class="lead" id="trdt-pli-lead">The published model (Vengaldas <em>et al.</em>, 2023) uses 6 binary variables per vertex and 4 constraint families. Its zero-label rule is too loose and accepts invalid functions.</p>
+<p class="lead" id="trdt-pli-lead">The only Integer Linear Programming formulation available for the problem (Vengaldas <em>et al.</em>, 2023) uses six binary variables per vertex and four families of constraints. The constraint responsible for zero-labelled vertices is linearly too loose: there are labellings that satisfy it without being triple Roman domination functions.</p>
 <div class="case-formula">
 <p class="section-kicker" id="trdt-pli-restricao-kicker">The faulty constraint</p>
 <code>p<sub>v</sub> + q<sub>v</sub> + r<sub>v</sub> + s<sub>v</sub> + Σ<sub>u∈N(v)</sub> s<sub>u</sub> + ⅓ Σ<sub>u∈N(v)</sub> q<sub>u</sub> + ½ (t<sub>v</sub> + x<sub>v</sub>) ≥ 1</code>
-<p id="trdt-pli-restricao-nota"><em>q</em>, <em>r</em>, and <em>s</em> represent labels 2, 3, and 4; <em>t</em> and <em>x</em> indicate neighbours with labels 2 and 3. The fractions let two neighbours labelled 2 plus indicator <em>t</em> satisfy the constraint, despite insufficient defence.</p>
+<p id="trdt-pli-restricao-nota">Here <em>q</em>, <em>r</em>, and <em>s</em> indicate labels 2, 3, and 4; <em>t</em> and <em>x</em> indicate the existence of some neighbour labelled 2 and some neighbour labelled 3. Summing fractions lets two neighbours labelled 2 “pay” the constraint together with the indicator <em>t</em>, even though two neighbours labelled 2 are not enough under the definition.</p>
 </div>
 <figure class="trd-diagram">
 <svg aria-labelledby="trdt-c10-titulo trdt-c10-desc" role="img" viewbox="0 0 400 340">
@@ -134,15 +134,15 @@
 <g class="trd-diagram-node"><circle cx="126.5" cy="68.9" r="21"></circle><text text-anchor="middle" x="126.5" y="74.9">2</text></g>
 </g>
 </svg>
-<figcaption id="trdt-c10-legenda">On C<sub>10</sub>, each 0-vertex has two 2-neighbours: the constraint totals ⅔ + ½ = 7/6 ≥ 1, but they provide only 2 of the 3 required legions.</figcaption>
+<figcaption id="trdt-c10-legenda">Counterexample on the cycle C<sub>10</sub>. Each vertex labelled 0 has two neighbours labelled 2, which yields ⅔ + ½ = 7/6 ≥ 1 in the constraint above. Under the definition, however, it only receives 1 + 1 = 2 legions of defence, below the required 3.</figcaption>
 </figure>
-<p id="trdt-pli-consequencia">The two refinements are equivalent but retain the zero-label constraint, so all three formulations inherit the flaw.</p>
+<p id="trdt-pli-consequencia">The authors refine that model into two further versions and show they are equivalent to one another. Since the faulty constraint is precisely the one modelling zero-labelled vertices and it remains in all three versions, all three inherit the flaw.</p>
 <div class="case-formula">
 <p class="section-kicker" id="trdt-pli-nova-kicker">The proposed formulation</p>
 <code id="trdt-pli-nova-objetivo">min Σ<sub>v∈V</sub> (2q<sub>v</sub> + 3r<sub>v</sub> + 4s<sub>v</sub>)</code>
 <code id="trdt-pli-nova-restricao">(2q<sub>v</sub> + 3r<sub>v</sub> + 4s<sub>v</sub>) + Σ<sub>u∈N(v)</sub> (q<sub>u</sub> + 2r<sub>u</sub> + 3s<sub>u</sub>) ≥ 3</code>
 <code id="trdt-pli-nova-unicidade">q<sub>v</sub> + r<sub>v</sub> + s<sub>v</sub> ≤ 1,   q<sub>v</sub>, r<sub>v</sub>, s<sub>v</sub> ∈ {0,1}</code>
-<p id="trdt-pli-nova-nota">Cancelling |AN(v)| reveals the definition: neighbours labelled 2, 3, and 4 contribute 1, 2, and 3 legions. Excluding label 1 reduces the model from 6|V| variables and 4|V| constraints to 3|V| and 2|V|.</p>
+<p id="trdt-pli-nova-nota">The constraint is the definition itself written in binary variables, after cancelling the |AN(v)| term: a neighbour labelled 2 contributes 1, one labelled 3 contributes 2, and one labelled 4 contributes 3 — exactly “sends everything but one legion”. Dropping the label 1 through the theorem above reduces the model from 6|V| variables and 4|V| constraints to 3|V| variables and 2|V| constraints.</p>
 </div>
 </details>
 </article>

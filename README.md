@@ -61,7 +61,8 @@ ignorados pelo Git e excluídos do GitHub Pages por `_config.yml`. O PDF interno
 fornecido pelo autor nunca foi copiado para este repositório. `robots.txt` não é
 controle de acesso: mantenha essas minutas fora de qualquer upload estático direto.
 
-A navegação segue experiência → projeto → evidências técnicas → documentação/código.
+A página inicial prioriza projetos selecionados e experiência; os estudos de caso
+seguem da visão executiva às evidências técnicas e à documentação/código.
 Registros extensos usam `<details>`; âncoras revelam automaticamente o registro.
 Resultados devem conter comparação, interpretação e limite.
 

@@ -97,7 +97,8 @@ def main():
         nojs.route('https://**/*',lambda route:route.abort())
         plain = nojs.new_page()
         plain.goto(args.url+'/en/',wait_until='networkidle')
-        assert 'research' in plain.locator('h1').inner_text()
+        assert plain.locator('h1').inner_text() == 'Israel Souza Ferreira'
+        assert 'Data Science' in plain.locator('.hero-role').inner_text()
         assert 'LLM components with DSPy' in plain.locator('#tieta').inner_text()
         assert plain.locator('.language-toggle').get_attribute('href') == '/'
         assert plain.locator('a[href*="/en/projetos/face-clock-evoluir/tecnico.html"]').count() > 0

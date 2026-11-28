@@ -27,9 +27,9 @@
 <link href="/assets/favicon.svg" rel="icon" type="image/svg+xml"/>
 <link href="/assets/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
 <link href="/assets/apple-touch-icon.png" rel="apple-touch-icon"/>
-<link href="/styles.css?v=a549ddadc5a0" rel="stylesheet"/>
+<link href="/styles.css?v=c54f0fb3173d" rel="stylesheet"/>
 <script data-domain="israelsouza.speculummaius.com.br" defer="" src="https://plausible.io/js/script.tagged-events.js"></script>
-<script defer="" src="/script.js?v=b8cd0a28ab17"></script>
+<script defer="" src="/script.js?v=7a1a0465e0e4"></script>
 </head>
 <body>
 <a class="skip-link" href="#conteudo">Skip to content</a>
@@ -121,7 +121,7 @@
 <h2>Four inherited decisions, four measurements.</h2>
 </div>
 <div class="case-prose">
-<p class="lead" id="reconhecimento-lead">I evaluated threshold, frame count, vector index, and model replacement in the kiosk pipeline.</p>
+<p class="lead" id="reconhecimento-lead">I evaluated the 1:N threshold, frame count, vector-search cost, and model replacement in the attendance flow.</p>
 <p class="table-scroll-hint" id="reconhecimento-scroll">Swipe the table to compare all four columns →</p>
 <figure class="case-table-wrapper">
 <div class="case-table-scroll">
@@ -138,9 +138,9 @@
 </tbody>
 </table>
 </div>
-<figcaption id="tabela-reconhecimento-nota">Threshold and frame count were measured on a public dataset and synthetic sessions. Lower unknown-person acceptance does not measure false rejection among enrolled people; calibration with the institution’s real population and gallery remains necessary.</figcaption>
+<figcaption data-en="Threshold and frame count were measured on a public dataset and synthetic sessions. Lower unknown-person acceptance does not measure false rejection among enrolled people; calibration with the institution’s real population and gallery remains necessary." id="tabela-reconhecimento-nota">Threshold and frame count were measured on a public dataset and synthetic sessions. Lower unknown-person acceptance does not measure false rejection among enrolled people; calibration with the institution’s real population and gallery remains necessary.</figcaption>
 </figure>
-<div aria-label="Current facial-recognition latency" class="case-results">
+<div aria-label="Current facial-recognition latency" class="case-results" data-en-aria-label="Current facial-recognition latency">
 <div class="case-result">
 <strong>74 ms</strong>
 <span>p95 with one concurrent identification, using the current 3-frame burst</span>
@@ -155,7 +155,7 @@
 <p><strong>Two simultaneous clock-ins caused 6 out of 6 extraction failures.</strong></p>
 <p>Detector and recognizer shared state: 8 punches caused 24 failures. I serialized access and added a regression test with 8 threads × 3 frames.</p>
 </div>
-<p id="reconhecimento-reproducao">The protocol and results of this evaluation are summarized on this page. <a class="text-link" data-en="Read the public facial-recognition overview →" href="https://github.com/isrreal/face-clock-evoluir-public#facial-recognition" rel="noopener noreferrer" target="_blank">Read the public facial-recognition overview →</a> The public repository does not include production code or tests.</p>
+<p id="reconhecimento-reproducao"><span data-en="The protocol and results of this evaluation are summarized on this page.">The protocol and results of this evaluation are summarized on this page.</span> <a class="text-link" data-en="Read the public facial-recognition overview →" href="https://github.com/isrreal/face-clock-evoluir-public#facial-recognition" rel="noopener noreferrer" target="_blank">Read the public facial-recognition overview →</a> <span data-en="The public repository does not include production code or tests.">The public repository does not include production code or tests.</span></p>
 </div>
 </article>
 <article class="case-block" id="atestados">
@@ -204,10 +204,10 @@
 </div>
 <p id="atestado-hog">HOG + SVM reached F1 0.636, below the original neural head (0.651). The selected solution combines EfficientNet’s 1,280-dimensional embeddings with Logistic Regression. OCR provides rule-based review.</p>
 <div class="interpretation" id="atestado-fsm">
-<h3>Finite-state machine for certificate review</h3>
-<p><strong>Class and state are different things:</strong> the classifier estimates whether a document is a medical certificate; the state records where that document is in review and which action is allowed.</p>
-<p><strong>Simplified flow:</strong> received → analysis (image normalization, EfficientNet + Logistic Regression, and OCR/rule checks) → classified or review pending → completed. The review path keeps an inconclusive case from being treated as a confirmed outcome. These labels explain the workflow; they are not claimed as literal API enum names.</p>
-<p><strong>Why use an FSM instead of a simple <code>if/else</code> chain?</strong> A conditional is enough for one isolated rule. Here, explicit states and allowed transitions centralize the document lifecycle, make invalid jumps harder to represent, and make classification, review, and completion paths easier to test and audit. <code>If/else</code> remains useful as a guard for each transition; it no longer has to encode the entire workflow through nested branches.</p>
+<h3 data-en="Finite-state machine for certificate review">Finite-state machine for certificate review</h3>
+<p data-en="The classifier's label and the workflow state are different: the model estimates whether a document is a medical certificate; the state records where that document is in review and which action is allowed.">The classifier's label and the workflow state are different: the model estimates whether a document is a medical certificate; the state records where that document is in review and which action is allowed.</p>
+<p data-en="Simplified flow: received → analysis (image normalization, EfficientNet + Logistic Regression, and OCR/rule checks) → classified or review pending → completed. The transition to review keeps unclear cases from being treated as a confirmed outcome. These labels explain the workflow; they are not claimed as literal API enum names.">Simplified flow: received → analysis (image normalization, EfficientNet + Logistic Regression, and OCR/rule checks) → classified or review pending → completed. The transition to review keeps unclear cases from being treated as a confirmed outcome. These labels explain the workflow; they are not claimed as literal API enum names.</p>
+<p data-en="Why use an FSM instead of a simple if/else chain? A conditional is enough for one isolated rule. Here, explicit states and allowed transitions centralize the document lifecycle, make invalid jumps harder to represent, and make classification, review, and completion paths easier to test and audit. If/else remains useful as a guard for each transition; it no longer has to encode the entire workflow through nested branches.">Why use an FSM instead of a simple if/else chain? A conditional is enough for one isolated rule. Here, explicit states and allowed transitions centralize the document lifecycle, make invalid jumps harder to represent, and make classification, review, and completion paths easier to test and audit. If/else remains useful as a guard for each transition; it no longer has to encode the entire workflow through nested branches.</p>
 </div>
 <p data-en="Both detected 14/20 certificates, with 6 false negatives each. The hybrid: 9→2 false positives, accuracy 49/64→56/64, ROC/PR AUC 0.814/0.697→0.892/0.823. Metrics do not set the threshold." id="atestado-precisao">Both detected 14/20 certificates, with 6 false negatives each. The hybrid: 9→2 false positives, accuracy 49/64→56/64, ROC/PR AUC 0.814/0.697→0.892/0.823. Metrics do not set the threshold.</p>
 <p data-en="Each error shifts accuracy by 1.56 points; this sample is too small to rank classifiers by minor validation differences." id="atestado-ressalvas">Each error shifts accuracy by 1.56 points; this sample is too small to rank classifiers by minor validation differences.</p>
@@ -369,7 +369,7 @@
 <p>FastAPI’s <code>OAuth2PasswordBearer</code> standardizes how the API receives the token. In this project, it does not represent social login through Google or Microsoft.</p>
 </div>
 <p data-en="The public documentation summarizes the security controls. Implementation details require validation against the private code; legal compliance assessment remains outside this project.">The public documentation summarizes the security controls. Implementation details require validation against the private code; legal compliance assessment remains outside this project.</p>
-<p><a class="text-link" data-en="Read the public documentation →" href="https://github.com/isrreal/face-clock-evoluir-public#security-controls" rel="noopener noreferrer" target="_blank">Read the public documentation →</a></p>
+<p><a class="text-link" data-en="Read the public security documentation →" href="https://github.com/isrreal/face-clock-evoluir-public#security-controls" rel="noopener noreferrer" target="_blank">Read the public security documentation →</a></p>
 <p><a class="text-link" data-en="Read the public validation scope →" href="https://github.com/isrreal/face-clock-evoluir-public#quality-and-validation" rel="noopener noreferrer" target="_blank">Read the public validation scope →</a></p>
 </div>
 </article>
@@ -485,7 +485,7 @@
 <aside class="case-highlight" id="execucao">
 <p class="section-kicker">Architecture decision</p>
 <p class="lead">CPU inference remains synchronous; asynchronous concurrency handles I/O waits.</p>
-<p class="case-highlight-note">Bcrypt held database connections and exhausted the pool: at ~100 ms per hash, one connection caps throughput at ~10 logins/s. Release it before hashing.</p>
+<p class="case-highlight-note">Load testing revealed connections held during bcrypt, exhausting the pool. With hashes costing about 100 ms, each connection limited throughput to ten logins per second. The diagnosis indicated releasing connections before hashing.</p>
 </aside>
 <aside class="case-highlight" id="reenvio-ponto">
 <p class="section-kicker" data-en="Transactional consistency">Transactional consistency</p>
@@ -503,30 +503,30 @@
 <h2>The target server had no GPU.</h2>
 </div>
 <details class="case-prose evidence-detail"><summary><span data-en="Inspect disk, RAM, and ONNX parity">Inspect disk, RAM, and ONNX parity</span></summary>
-<p class="lead">The target server is CPU-only. The initial inference image included CUDA/PyTorch dependencies the environment did not use.</p>
-<p>To fit inference to that hardware, I removed GPU dependencies from the runtime, exported the classifier to ONNX Runtime, and optimized packaging.</p>
+<p class="lead" data-en="The target server is CPU-only. The initial inference image included CUDA/PyTorch dependencies the environment did not use.">The target server is CPU-only. The initial inference image included CUDA/PyTorch dependencies the environment did not use.</p>
+<p data-en="To fit inference to that hardware, I removed GPU dependencies from the runtime, exported the classifier to ONNX Runtime, and optimized packaging.">To fit inference to that hardware, I removed GPU dependencies from the runtime, exported the classifier to ONNX Runtime, and optimized packaging.</p>
 <div aria-label="Capacity planning results" class="case-results" data-en-aria-label="Capacity planning results">
 <div class="case-result">
-<strong>94.8%</strong>
-<span>inference-image reduction, from 8.06 GB to 423 MB</span>
+<strong>94,8%</strong>
+<span data-en="inference-image reduction, from 8.06 GB to 423 MB">inference-image reduction, from 8.06 GB to 423 MB</span>
 </div>
 <div class="case-result">
 <strong>44</strong>
-<span>images; same preprocessing and maximum probability difference of 9.4e-05</span>
+<span data-en="images; same preprocessing and maximum probability difference of 9.4e-05">images; same preprocessing and maximum probability difference of 9.4e-05</span>
 </div>
 <div class="case-result">
 <strong>0</strong>
-<span>decisions changed at the tested threshold</span>
+<span data-en="decisions changed at the tested threshold">decisions changed at the tested threshold</span>
 </div>
 </div>
-<p>This comparison demonstrates PyTorch → ONNX parity on those 44 images; it does not prove overall model quality.</p>
+<p data-en="This comparison demonstrates PyTorch → ONNX parity on those 44 images; it does not prove overall model quality.">This comparison demonstrates PyTorch → ONNX parity on those 44 images; it does not prove overall model quality.</p>
 <p><a class="text-link" data-en="Read the public deployment notes →" href="https://github.com/isrreal/face-clock-evoluir-public/blob/main/docs/deployment.md" rel="noopener noreferrer" target="_blank">Read the public deployment notes →</a></p>
 </details>
 </article>
 <aside class="case-highlight" id="isolamento">
 <p class="section-kicker">Inference isolation</p>
 <p class="lead">I retained triage in a separate service after measuring its processing cost.</p>
-<p class="case-highlight-note">The network took 14 ms; OCR took 909 ms (98% of the path). The separate service avoids occupying half the two-process backend for about a second.</p>
+<p class="case-highlight-note">The network took 14 ms and OCR took 909 ms (98% of processing time). Merging triage into the two-process backend would occupy half its capacity for about one second. A separate service preserves capacity for facial attendance.</p>
 </aside>
 </div>
 </section>
