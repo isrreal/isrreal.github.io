@@ -621,6 +621,136 @@ function applyLanguage(language) {
 // The URL defines the language so indexed pages and no-JS content agree.
 applyLanguage(root.dataset.staticLanguage === 'en' ? 'en' : 'pt');
 
+// User-controlled walkthrough of the certificate-review state machine.
+const certificateFsm = document.querySelector('[data-fsm-demo]');
+if (certificateFsm) {
+  const controls = certificateFsm.querySelector('[data-fsm-controls]');
+  const nodes = [...certificateFsm.querySelectorAll('[data-fsm-state]')];
+  const pathButtons = [...certificateFsm.querySelectorAll('[data-fsm-path-select]')];
+  const playButton = certificateFsm.querySelector('[data-fsm-play]');
+  const stepButton = certificateFsm.querySelector('[data-fsm-step]');
+  const liveRegion = certificateFsm.querySelector('[data-fsm-live]');
+  const motionNote = certificateFsm.querySelector('[data-fsm-motion-note]');
+  const paths = {
+    classificado: ['recebido', 'analise', 'classificado', 'concluido'],
+    revisao: ['recebido', 'analise', 'revisao', 'concluido'],
+  };
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let selectedPath = certificateFsm.dataset.fsmPath in paths
+    ? certificateFsm.dataset.fsmPath
+    : 'classificado';
+  let currentStep = -1;
+  let playbackTimer;
+
+  const textFor = (english, portuguese) => currentLanguage === 'en' ? english : portuguese;
+  const stateName = (state) => nodes.find((node) => node.dataset.fsmState === state)
+    ?.querySelector('[data-fsm-name]')?.textContent.trim() || state;
+  const stopPlayback = () => {
+    window.clearInterval(playbackTimer);
+    playbackTimer = undefined;
+    playButton.textContent = playButton.dataset[`fsmPlay${currentLanguage === 'en' ? 'En' : 'Pt'}`];
+    playButton.setAttribute('aria-pressed', 'false');
+  };
+  const renderPath = () => {
+    const route = paths[selectedPath];
+    nodes.forEach((node) => {
+      const index = route.indexOf(node.dataset.fsmState);
+      const isOnRoute = index !== -1;
+      node.classList.toggle('is-route', isOnRoute);
+      node.classList.toggle('is-current', isOnRoute && index === currentStep);
+      node.classList.toggle('is-passed', isOnRoute && index < currentStep);
+      if (isOnRoute && index === currentStep) node.setAttribute('aria-current', 'step');
+      else node.removeAttribute('aria-current');
+    });
+    stepButton.disabled = currentStep >= route.length - 1;
+  };
+  const announceSelection = () => {
+    liveRegion.textContent = selectedPath === 'revisao'
+      ? textFor('Review-pending path selected. Advance a step to begin.', 'Caminho de revisão pendente selecionado. Avance uma etapa para começar.')
+      : textFor('Classified path selected. Advance a step to begin.', 'Caminho classificado selecionado. Avance uma etapa para começar.');
+  };
+  const advanceStep = () => {
+    const route = paths[selectedPath];
+    if (currentStep >= route.length - 1) {
+      stopPlayback();
+      return false;
+    }
+    currentStep += 1;
+    renderPath();
+    const state = stateName(route[currentStep]);
+    liveRegion.textContent = currentStep === route.length - 1
+      ? textFor(`Workflow completed at ${state}.`, `Fluxo concluído em ${state}.`)
+      : textFor(`Current state: ${state}.`, `Estado atual: ${state}.`);
+    if (currentStep === route.length - 1) stopPlayback();
+    return true;
+  };
+  const updateMotionPreference = () => {
+    if (prefersReducedMotion.matches) {
+      stopPlayback();
+      playButton.hidden = true;
+      motionNote.hidden = false;
+    } else {
+      playButton.hidden = false;
+      motionNote.hidden = true;
+    }
+  };
+
+  pathButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      stopPlayback();
+      selectedPath = button.dataset.fsmPathSelect;
+      currentStep = -1;
+      certificateFsm.dataset.fsmPath = selectedPath;
+      pathButtons.forEach((option) => {
+        option.setAttribute('aria-pressed', String(option === button));
+      });
+      renderPath();
+      announceSelection();
+    });
+  });
+  stepButton.addEventListener('click', () => {
+    stopPlayback();
+    advanceStep();
+  });
+  playButton.addEventListener('click', () => {
+    if (playbackTimer) {
+      stopPlayback();
+      liveRegion.textContent = textFor('Workflow paused.', 'Fluxo pausado.');
+      return;
+    }
+    if (currentStep >= paths[selectedPath].length - 1) currentStep = -1;
+    playButton.textContent = playButton.dataset[`fsmPause${currentLanguage === 'en' ? 'En' : 'Pt'}`];
+    playButton.setAttribute('aria-pressed', 'true');
+    advanceStep();
+    if (currentStep < paths[selectedPath].length - 1) {
+      playbackTimer = window.setInterval(advanceStep, 1150);
+    }
+  });
+  document.addEventListener('portfolio:languagechange', () => {
+    if (playbackTimer) {
+      playButton.textContent = playButton.dataset[`fsmPause${currentLanguage === 'en' ? 'En' : 'Pt'}`];
+      playButton.setAttribute('aria-pressed', 'true');
+    } else {
+      stopPlayback();
+    }
+    if (currentStep < 0) announceSelection();
+    else {
+      const state = stateName(paths[selectedPath][currentStep]);
+      liveRegion.textContent = currentStep === paths[selectedPath].length - 1
+        ? textFor(`Workflow completed at ${state}.`, `Fluxo concluído em ${state}.`)
+        : textFor(`Current state: ${state}.`, `Estado atual: ${state}.`);
+    }
+  });
+  if (prefersReducedMotion.addEventListener) {
+    prefersReducedMotion.addEventListener('change', updateMotionPreference);
+  } else {
+    prefersReducedMotion.addListener(updateMotionPreference);
+  }
+  renderPath();
+  updateMotionPreference();
+  controls.hidden = false;
+}
+
 // Add visible column labels before narrow-screen tables are restyled as cards.
 const responsiveTables = [...document.querySelectorAll('.case-table')];
 const responsiveTableLabelsReady = responsiveTables.every((table) => {

@@ -3830,3 +3830,230 @@ html[data-page="home"] .project-secondary .tag-list {
     display: none;
   }
 }
+
+/* Accessible, user-controlled state walkthrough for certificate review. */
+.fsm-explainer > h3 {
+  margin-bottom: 0.8rem;
+}
+
+.fsm-explainer > .fsm-context,
+.fsm-explainer > .fsm-rationale {
+  margin-bottom: 0.75rem;
+}
+
+.fsm-demo {
+  display: grid;
+  gap: 0.8rem;
+  margin-block: 1rem;
+  padding-block: 0.9rem;
+  border-block: 1px solid color-mix(in srgb, var(--border) 75%, transparent);
+}
+
+.fsm-caption {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.fsm-flow {
+  display: grid;
+  grid-template-columns: minmax(7.5rem, 1fr) 1.5rem minmax(9rem, 1.2fr) 1.5rem minmax(10rem, 1.4fr) 1.5rem minmax(7.5rem, 1fr);
+  gap: 0.35rem;
+  align-items: center;
+}
+
+.fsm-node {
+  min-width: 0;
+  display: grid;
+  align-content: center;
+  gap: 0.2rem;
+  min-height: 5.25rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  transition: background-color var(--motion-transition), border-color var(--motion-transition), box-shadow var(--motion-transition), opacity var(--motion-transition);
+}
+
+.fsm-step-no {
+  color: var(--muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+  font-weight: 750;
+}
+
+.fsm-node strong {
+  font-size: 0.9rem;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.fsm-node small {
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.fsm-node.is-route {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+  background: color-mix(in srgb, var(--accent-soft) 48%, var(--surface));
+}
+
+.fsm-node.is-current,
+.fsm-node[aria-current="step"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+.fsm-node.is-passed {
+  border-style: dashed;
+}
+
+.fsm-node.fsm-completed.is-route {
+  border-color: color-mix(in srgb, var(--success) 60%, var(--border));
+  background: color-mix(in srgb, var(--success) 9%, var(--surface));
+}
+
+.fsm-connector {
+  color: var(--accent);
+  font-size: 1.35rem;
+  font-weight: 850;
+  line-height: 1;
+  text-align: center;
+}
+
+.fsm-outcomes {
+  min-width: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fsm-outcomes > p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 750;
+}
+
+.fsm-outcome-list {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.fsm-node.fsm-outcome {
+  min-height: 0;
+  padding-block: 0.5rem;
+}
+
+.fsm-controls {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.fsm-path-picker {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.fsm-path-picker legend {
+  margin-bottom: 0.4rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.fsm-path-buttons,
+.fsm-playback {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.fsm-path-buttons button {
+  min-height: 2.75rem;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.fsm-path-buttons button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.fsm-path-buttons button[aria-pressed="true"]::before {
+  content: "✓ ";
+  color: var(--accent-strong);
+}
+
+.fsm-playback .button {
+  min-height: 2.75rem;
+}
+
+.fsm-live {
+  flex: 1 1 15rem;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.fsm-motion-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.fsm-controls[hidden],
+.fsm-controls [hidden] {
+  display: none !important;
+}
+
+@media (max-width: 700px) {
+  .fsm-flow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.45rem;
+  }
+
+  .fsm-node {
+    min-height: 4.25rem;
+    padding: 0.65rem 0.8rem;
+  }
+
+  .fsm-connector {
+    justify-self: center;
+    transform: rotate(90deg);
+  }
+
+  .fsm-outcomes > p {
+    margin-bottom: 0.1rem;
+  }
+
+  .fsm-outcome-list {
+    grid-template-columns: 1fr;
+  }
+
+  .fsm-path-buttons,
+  .fsm-playback {
+    align-items: stretch;
+  }
+
+  .fsm-path-buttons button,
+  .fsm-playback .button {
+    flex: 1 1 100%;
+    justify-content: center;
+    min-height: 2.75rem;
+  }
+}

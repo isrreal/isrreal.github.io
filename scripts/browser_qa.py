@@ -92,6 +92,23 @@ def main():
         expect(page.locator('#trd-score-custo')).to_have_text('0')
         page.locator('#trd-botao-otimo').click()
         expect(page.locator('#trd-score-custo')).to_have_text('8')
+        # Certificate-review FSM: both routes are manually understandable when reduced motion is on.
+        for route,branch,states in [
+            ('/projetos/face-clock-evoluir/tecnico.html','revisao',
+             ['recebido','analise','revisao','concluido']),
+            ('/en/projetos/face-clock-evoluir/tecnico.html','classificado',
+             ['recebido','analise','classificado','concluido']),
+        ]:
+            page.goto(args.url+route+'#atestado-fsm',wait_until='networkidle')
+            expect(page.locator('[data-fsm-controls]')).to_be_visible()
+            assert page.locator('[data-fsm-play]').is_hidden(), 'autoplay should be hidden for reduced motion'
+            page.locator(f'[data-fsm-path-select="{branch}"]').click()
+            for state in states:
+                page.locator('[data-fsm-step]').click()
+                assert page.locator(f'[data-fsm-state="{state}"]').get_attribute('aria-current') == 'step', (route,state)
+            expect(page.locator('[data-fsm-step]')).to_be_disabled()
+            completion_word = 'completed' if route.startswith('/en/') else 'conclu'
+            assert completion_word in page.locator('[data-fsm-live]').inner_text().lower(), route
         # No-JavaScript English content and language/technical routes still work.
         nojs = browser.new_context(java_script_enabled=False, viewport={'width':360,'height':950})
         nojs.route('https://**/*',lambda route:route.abort())
@@ -102,11 +119,16 @@ def main():
         assert 'LLM components with DSPy' in plain.locator('#tieta').inner_text()
         assert plain.locator('.language-toggle').get_attribute('href') == '/'
         assert plain.locator('a[href*="/en/projetos/face-clock-evoluir/tecnico.html"]').count() > 0
+        plain.goto(args.url+'/en/projetos/face-clock-evoluir/tecnico.html',wait_until='networkidle')
+        assert plain.locator('[data-fsm-state]').count() == 5
+        assert plain.locator('[data-fsm-controls]').is_hidden()
+        assert plain.locator('[data-fsm-state="revisao"]').inner_text().startswith('Review pending')
         browser.close()
     if errors: raise AssertionError(errors)
     print(json.dumps({'page_viewports':visits,'widths':[320,360,1440],
           'checks':['overflow closed/open','JS errors','static PT/EN','no-JS','keyboard/menu',
-                    'language/UTM/hash','CV links','analytics/privacy','disclosure anchor','interactive graph'],
+                    'language/UTM/hash','CV links','analytics/privacy','disclosure anchor',
+                    'interactive graph','certificate FSM routes/reduced-motion/no-JS'],
           'screenshots':str(artifacts)},ensure_ascii=False))
 
 
