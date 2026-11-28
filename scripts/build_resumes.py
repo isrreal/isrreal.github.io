@@ -16,6 +16,20 @@ import zlib
 ROOT = Path(__file__).resolve().parent.parent
 PROFILE = json.loads((ROOT / 'data/profile.json').read_text())
 VARIANTS = [('ml', 'pt'), ('ds', 'pt'), ('ml', 'en'), ('ds', 'en'), ('applied-ai', 'en')]
+ACADEMIC = {
+    'pt': {
+        'entry': 'Monitor PID · Algoritmos e Complexidade Computacional · UFC',
+        'bullet': 'Docência acadêmica em algoritmos; coautor de artigo sobre 2-aproximação para Vertex Cover nos Encontros Universitários da UFC (2023).',
+    },
+    'en': {
+        'entry': 'PID Teaching Assistant · Algorithms and Computational Complexity · UFC',
+        'bullet': 'Academic teaching in algorithms; co-authored a Vertex Cover 2-approximation paper for UFC’s 2023 Encontros Universitários.',
+    },
+}
+SYSTEMS_SKILLS = {
+    'pt': 'FastAPI, PostgreSQL/pgvector, Docker, ONNX Runtime; Git, GitLab: documentação de problemas, organização e rastreamento de issues; GitHub Actions, pytest, SQL, Pandas, NumPy.',
+    'en': 'FastAPI, PostgreSQL/pgvector, Docker, ONNX Runtime; Git, GitLab: problem documentation and issue organization/tracking; GitHub Actions, pytest, SQL, Pandas, NumPy.',
+}
 
 
 def paragraphs(role, lang):
@@ -58,7 +72,9 @@ def paragraphs(role, lang):
         rows += [('bullet', 'Busca exata pgvector mantida: custo irrelevante no fluxo medido; HNSW economizou 0,036 ms/1.000 vetores, mas perdeu 8,5% de recall@1.' if pt else 'Retained exact pgvector search: negligible cost in the measured flow; HNSW saved 0.036 ms per 1,000 vectors but lost 8.5% recall@1.')]
         rows += [('bullet', 'MLOps CPU: removi CUDA/PyTorch do runtime, exportei para ONNX Runtime e usei Docker multi-stage. Imagem de 8,06 GB para 423 MB (94,8%); multi-stage isolado: 32,9 MiB (7,4%), runtime fixo.' if pt else 'MLOps for CPU inference: removed CUDA/PyTorch from runtime, exported to ONNX Runtime, and used multi-stage Docker. Image fell from 8.06 GB to 423 MB (94.8%); multi-stage alone: 32.9 MiB (7.4%), runtime fixed.')]
         rows += [('bullet', 'Paridade PyTorch/ONNX em 44 imagens: mesmo pré-processamento, diferença máx. 9,4e-05 e zero decisões alteradas; resultado restrito ao conjunto.' if pt else 'PyTorch/ONNX parity on 44 images: identical preprocessing, max difference 9.4e-05, and zero changed decisions; result limited to this set.')]
-    rows += [('section', 'Pesquisa e Projetos' if pt else 'Research and Projects'),
+    rows += [('section', 'Experiência Acadêmica, Pesquisa e Projetos' if pt else 'Academic Experience & Projects'),
+             ('entry', ACADEMIC[lang]['entry']),
+             ('bullet', ACADEMIC[lang]['bullet']),
              ('entry', 'Dominação Romana Tripla em Grafos · TCC · 2024–2025' if pt else 'Triple Roman Domination in Graphs · Undergraduate thesis · 2024–2025'),
              ('bullet', 'Identifiquei contraexemplo de uma formulação PLI publicada e implementei formulação corrigida, GA e ACO (C++, Python/Pyomo). Avaliei 362 grafos; uma execução por instância limita as conclusões.' if pt else 'Identified a counterexample to a published ILP formulation; implemented a corrected model, GA, and ACO (C++, Python/Pyomo). Evaluated 362 graphs; one run per instance limits conclusions.')]
     if role == 'ds':
@@ -71,12 +87,12 @@ def paragraphs(role, lang):
         'evaluation': 'Avaliação e Otimização' if pt else 'Evaluation and Optimization',
     }
     for key in ('ml', 'systems', 'evaluation'):
-        rows.append(('body', skill_labels[key] + ': ' + PROFILE['skills'][key][lang]))
+        value = SYSTEMS_SKILLS[lang] if key == 'systems' else PROFILE['skills'][key][lang]
+        rows.append(('body', skill_labels[key] + ': ' + value))
     rows += [('section', 'Formação Acadêmica' if pt else 'Education'),
              ('entry', 'Bacharelado em Ciência da Computação · Universidade Federal do Ceará (UFC), Quixadá' if pt else 'B.Sc. in Computer Science · Federal University of Ceará (UFC), Quixadá, Brazil'),
              ('body', '2021–19/08/2026 · TCC defendido em 02/2025.' if pt else '2021–19 Aug 2026 · Thesis defended in Feb 2025.'),
-             ('section', 'Idiomas' if pt else 'Languages'),
-             ('body', 'Português nativo. Inglês: boa comunicação; leitura técnica fluente de artigos e documentação.' if pt else 'Native Portuguese. English: good communication; fluent technical reading of papers and documentation.')]
+             ('body', 'Idiomas: Português nativo; inglês com boa comunicação e leitura técnica fluente.' if pt else 'Languages: Native Portuguese; English with good communication and fluent technical reading.')]
     return rows
 
 
@@ -150,7 +166,7 @@ def wrap_line(text, size, width):
 def make_pdf(rows, title, author):
     page_width, page_height = 595.28, 841.89
     left, right = 42.0, 42.0
-    top, bottom = 40.0, 38.0
+    top, bottom = 34.0, 30.0
     usable = page_width - left - right
     pages, current = [[]], []
     y = page_height - top
@@ -174,7 +190,7 @@ def make_pdf(rows, title, author):
             y -= leading
         return y
 
-    for kind, text in rows:
+    for index, (kind, text) in enumerate(rows):
         if kind == 'name':
             add_text(text, 'F2', 18, 21)
         elif kind == 'headline':
@@ -182,7 +198,13 @@ def make_pdf(rows, title, author):
             add_text(text, 'F2', 11.5, 15)
             y -= 3
         elif kind == 'section':
-            if y - 45 < bottom:
+            next_kind, next_text = rows[index + 1] if index + 1 < len(rows) else ('body', '')
+            next_indent = 11 if next_kind == 'bullet' else 0
+            if next_kind == 'bullet':
+                next_text = '- ' + next_text
+            next_size, next_leading = (10, 12) if next_kind == 'entry' else (9.7, 11.7)
+            next_height = len(wrap_line(next_text, next_size, usable - next_indent)) * next_leading
+            if y - (4 + 13 + 2 + next_height + 2) < bottom:
                 new_page()
             y -= 4
             add_text(text, 'F2', 10.5, 13)

@@ -24,15 +24,16 @@ REP-P system undergoing homologation. Version v1.3.0-rc.3 deployed to a test env
 - Retained exact pgvector search: negligible cost in the measured flow; HNSW saved 0.036 ms per 1,000 vectors but lost 8.5% recall@1.
 - MLOps for CPU inference: removed CUDA/PyTorch from runtime, exported to ONNX Runtime, and used multi-stage Docker. Image fell from 8.06 GB to 423 MB (94.8%); multi-stage alone: 32.9 MiB (7.4%), runtime fixed.
 - PyTorch/ONNX parity on 44 images: identical preprocessing, max difference 9.4e-05, and zero changed decisions; result limited to this set.
-Research and Projects
+Academic Experience & Projects
+PID Teaching Assistant · Algorithms and Computational Complexity · UFC
+- Academic teaching in algorithms; co-authored a Vertex Cover 2-approximation paper for UFC’s 2023 Encontros Universitários.
 Triple Roman Domination in Graphs · Undergraduate thesis · 2024–2025
 - Identified a counterexample to a published ILP formulation; implemented a corrected model, GA, and ACO (C++, Python/Pyomo). Evaluated 362 graphs; one run per instance limits conclusions.
 Technical Skills
 Machine Learning: Python, PyTorch, scikit-learn; multimodal and multi-task deep learning, representation learning, embeddings, vector search, LLMs, DSPy.
-MLOps, Software and Data: FastAPI, PostgreSQL/pgvector, Docker, ONNX Runtime, Git, pytest; SQL, Pandas, NumPy.
+MLOps, Software and Data: FastAPI, PostgreSQL/pgvector, Docker, ONNX Runtime; Git, GitLab: problem documentation and issue organization/tracking; GitHub Actions, pytest, SQL, Pandas, NumPy.
 Evaluation and Optimization: Cross-validation, calibration, ablation, classification metrics; C++, GA, ACO, Python/Pyomo.
 Education
 B.Sc. in Computer Science · Federal University of Ceará (UFC), Quixadá, Brazil
 2021–19 Aug 2026 · Thesis defended in Feb 2025.
-Languages
-Native Portuguese. English: good communication; fluent technical reading of papers and documentation.
+Languages: Native Portuguese; English with good communication and fluent technical reading.
