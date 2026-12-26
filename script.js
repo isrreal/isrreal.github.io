@@ -69,6 +69,32 @@ document.querySelectorAll('details.evidence-detail').forEach((detail) => {
   });
 });
 
+document.querySelectorAll('[data-copy-email]').forEach((button) => {
+  button.addEventListener('click', async () => {
+    const email = button.dataset.copyEmail;
+    trackPortfolioEvent('email_click');
+    let copied = false;
+    try {
+      await navigator.clipboard.writeText(email);
+      copied = true;
+    } catch {
+      const field = document.createElement('textarea');
+      field.value = email;
+      field.setAttribute('readonly', '');
+      field.style.position = 'fixed';
+      field.style.opacity = '0';
+      document.body.append(field);
+      field.select();
+      copied = document.execCommand('copy');
+      field.remove();
+    }
+    const feedback = button.parentElement.querySelector('.copy-feedback');
+    if (feedback) feedback.textContent = copied
+      ? (root.lang === 'en' ? 'Email copied.' : 'E-mail copiado.')
+      : (root.lang === 'en' ? 'Could not copy the email.' : 'Não foi possível copiar o e-mail.');
+  });
+});
+
 const interfaceText = {
   pt: {
     openMenu: 'Abrir menu',
@@ -110,8 +136,8 @@ const englishPages = {
     ],
   },
   "home": {
-    title: "Israel Souza Ferreira | Machine Learning Engineer, Applied AI & Data Science",
-    description: "Machine-learning systems with Docker, OCR, medical-certificate classification, and CPU inference. Explore projects, professional experience, and tailored résumés.",
+    title: "Israel Souza Ferreira | Data Science & Machine Learning",
+    description: "Data Science and machine-learning projects with problem formulation, evaluation, and evidence. Explore selected work, experience, and tailored résumés.",
     content: [
       [".skip-link", "Skip to content"],
       [".nav-menu a[href=\"#experiencia\"]", "Experience"],
@@ -554,15 +580,15 @@ function applyLanguage(language) {
 
   const resumeFiles = language === 'en'
     ? {
-        pdf: root.dataset.resumePdfEn || 'assets/israel-cv-english.pdf',
-        tex: '/assets/israel-cv-english.tex',
-        text: '/assets/israel-cv-english.txt',
+        pdf: root.dataset.resumePdfEn || '/assets/israel-cv-ds-en.pdf',
+        tex: '/assets/israel-cv-ds-en.tex',
+        text: '/assets/israel-cv-ds-en.txt',
         download: 'Israel-Souza-Ferreira-Resume.pdf',
       }
     : {
-        pdf: root.dataset.resumePdfPt || 'assets/israel_cv_pt.pdf',
-        tex: '/assets/israel-cv-portugues.tex',
-        text: '/assets/israel-cv-portugues.txt',
+        pdf: root.dataset.resumePdfPt || '/assets/israel-cv-ds-pt.pdf',
+        tex: '/assets/israel-cv-ds-pt.tex',
+        text: '/assets/israel-cv-ds-pt.txt',
         download: 'Israel-Souza-Ferreira-Curriculo.pdf',
       };
 

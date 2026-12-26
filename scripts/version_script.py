@@ -16,10 +16,8 @@ def main():
     styles_version = hashlib.sha256((root / 'styles.css').read_bytes()).hexdigest()[:12]
     resume_urls = {}
     for language, code in [('portugues', 'pt'), ('english', 'en')]:
-        path = 'assets/israel_cv_pt.pdf' if code == 'pt' else 'assets/israel-cv-english.pdf'
+        path = f'assets/israel-cv-ds-{code}.pdf'
         pdf = (root / path).read_bytes()
-        if code == 'en' and pdf != (root / 'assets/israel_cv_en.pdf').read_bytes():
-            raise SystemExit(f'As duas cópias do PDF {language} devem ser idênticas')
         resume_urls[code] = f'{path}?v={hashlib.sha256(pdf).hexdigest()[:12]}'
     pages = [root / 'index.html', root / '404.html', *sorted((root / 'projetos').rglob('*.html')), *sorted((root / 'en').rglob('*.html'))]
     pattern = re.compile(r'(src="(?:(?:\.\./)+|/)?script\.js)(?:\?v=[a-f0-9]+)?(")')
@@ -42,6 +40,10 @@ def main():
                 updated = updated.replace('data-page="home"', f'data-page="home" {attribute}="/{url}"', 1)
             updated = re.sub(r'href="assets/(?:israel_cv_pt|israel-cv-portugues)\.pdf(?:\?v=[a-f0-9]+)?"',
                              lambda _: f'href="{resume_urls["pt"]}"', updated)
+        if page == root / 'en/index.html':
+            for code, url in resume_urls.items():
+                attribute = f'data-resume-pdf-{code}'
+                updated = re.sub(rf'{attribute}="[^"]*"', f'{attribute}="/{url}"', updated)
         # Version every résumé variant, including the generated English pages.
         def version_pdf(match):
             path = root / match[1].lstrip('/')

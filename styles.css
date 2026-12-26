@@ -3487,8 +3487,8 @@ html[data-page="home"] .home-hero + #projetos {
 
 html[data-page="home"] .home-hero h1 {
   max-width: 100%;
-  margin-bottom: 1.1rem;
-  font-size: clamp(3.25rem, 7vw, 5.4rem);
+  margin-bottom: 0.7rem;
+  font-size: clamp(3rem, 6vw, 4.65rem);
   letter-spacing: -0.06em;
 }
 
@@ -3507,9 +3507,30 @@ html[data-page="home"] .home-hero .eyebrow {
 
 html[data-page="home"] .home-hero .hero-description {
   max-width: 740px;
-  margin-bottom: 1rem;
+  margin-bottom: 0.65rem;
   font-size: clamp(1.1rem, 2vw, 1.3rem);
   line-height: 1.55;
+}
+
+.hero-epigraph {
+  margin: 0.4rem 0 0;
+  color: var(--muted);
+  font-size: 0.94rem;
+  font-style: italic;
+}
+
+.resume-format-links {
+  width: min(calc(100% - 2rem), var(--container));
+  margin: 0.8rem auto 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.copy-feedback {
+  flex-basis: 100%;
+  min-height: 1.3em;
+  color: var(--muted);
+  font-size: 0.86rem;
 }
 
 .hero-highlight {
@@ -3528,7 +3549,11 @@ html[data-page="home"] .home-hero .hero-description {
 }
 
 html[data-page="home"] .hero-actions {
-  margin-block: 1.35rem 0.85rem;
+  margin-block: 1rem 0;
+}
+
+html[data-page="home"] .hero-actions .button {
+  min-height: 3rem;
 }
 
 .button-quiet {
@@ -3691,11 +3716,12 @@ html[data-page="home"] .project-secondary .tag-list {
 
 @media (max-width: 700px) {
   html[data-page="home"] .home-hero {
-    padding-block: 2.5rem 2.25rem;
+    padding-block: 1.7rem 1.5rem;
   }
 
   html[data-page="home"] .home-hero h1 {
-    font-size: clamp(2.5rem, 10vw, 3.25rem);
+    margin-bottom: 0.55rem;
+    font-size: clamp(2.2rem, 8.5vw, 3rem);
     overflow-wrap: anywhere;
   }
 
@@ -3706,12 +3732,19 @@ html[data-page="home"] .project-secondary .tag-list {
   }
 
   html[data-page="home"] .hero-actions {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.55rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.4rem;
+    margin-top: 0.8rem;
+  }
+
+  html[data-page="home"] .hero-actions .button {
+    min-height: 3.35rem;
+    padding-inline: 0.45rem;
+    font-size: 0.88rem;
   }
 
   html[data-page="home"] .hero-actions .button:first-child {
-    grid-column: 1 / -1;
+    grid-column: auto;
   }
 
   .hero-social-links {
@@ -3761,7 +3794,7 @@ html[data-page="home"] .project-secondary .tag-list {
 
 @media (max-width: 360px) {
   html[data-page="home"] .hero-actions {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   html[data-page="home"] .hero-actions .button:first-child {

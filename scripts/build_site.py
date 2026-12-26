@@ -94,16 +94,16 @@ def render_english(path, translations):
                     if not resolved.startswith('/en/'):
                         resolved = '/en' + resolved
             node[attr] = resolved + ('?' + absolute.query if absolute.query else '') + ('#' + absolute.fragment if absolute.fragment else '')
-    for code, name in [('pt', 'israel_cv_pt.pdf'), ('en', 'israel-cv-english.pdf')]:
+    for code, name in [('pt', 'israel-cv-ds-pt.pdf'), ('en', 'israel-cv-ds-en.pdf')]:
         if soup.html.has_attr(f'data-resume-pdf-{code}'):
             pdf = ROOT / 'assets' / name
             soup.html[f'data-resume-pdf-{code}'] = f'/assets/{name}?v={hashlib.sha256(pdf.read_bytes()).hexdigest()[:12]}'
     for node in soup.select('[data-resume-action]'):
         action = node['data-resume-action']
         extension = {'text': 'txt', 'source': 'tex'}.get(action, 'pdf')
-        node['href'] = '/assets/israel-cv-english.' + extension
+        node['href'] = '/assets/israel-cv-ds-en.' + extension
         if extension == 'pdf':
-            node['href'] += '?v=' + hashlib.sha256((ROOT/'assets/israel-cv-english.pdf').read_bytes()).hexdigest()[:12]
+            node['href'] += '?v=' + hashlib.sha256((ROOT/'assets/israel-cv-ds-en.pdf').read_bytes()).hexdigest()[:12]
     for node in soup.select('script[type="application/ld+json"]'):
         data = json.loads(node.string)
         data['url'] = BASE + english_route
