@@ -61,6 +61,8 @@ def render_english(path, translations):
     for attribute in ('aria-label', 'alt', 'title', 'placeholder'):
         for node in soup.select(f'[data-en-{attribute}]'):
             node[attribute] = node[f'data-en-{attribute}']
+    for cell in soup.select('[data-en-label]'):
+        cell['data-label'] = cell['data-en-label']
     soup.html['lang'] = 'en'
     soup.html['data-static-language'] = 'en'
     soup.title.string = translated['title']

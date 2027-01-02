@@ -1,15 +1,79 @@
 {
-  "source": "Face Clock private repository: app/services/face_service.py, docker/backend.Dockerfile, ml/notebooks/13_baselines_hog_sklearn.ipynb and 14_embeddings_efficientnet_sklearn.ipynb; portfolio text for status/version",
+  "source": "Face Clock Evoluir: docs/portfolio/reconhecimento-facial-medicao.md, docs/entrega/limitacoes-conhecidas.md, docs/portfolio/docker-multistage-case-study.md, docs/entrega/correcoes-e-prontidao-2027-01-01.md, notebooks/*.ipynb, scripts/avaliar_sugestoes.cjs",
   "current_model": "YuNet + SFace",
   "embedding_dimensions": 128,
-  "test_count": null,
-  "test_count_note": "A contagem de testes da release candidate não foi confirmada em artefato versionado.",
-  "split_train_validation_test": [297, 64, 64],
-  "test_positive_negative": [20, 44],
-  "hybrid_tp_fp": [14, 2],
+  "test_count": 2306,
+  "test_count_note": "Execução local em 01/01/2027. Medições locais de 31/12/2026 a 02/01/2027 sem arquivo versionado: testes, processos, carga em um núcleo e telas sob carga.",
+  "split_train_validation_test": [
+    297,
+    64,
+    64
+  ],
+  "test_positive_negative": [
+    20,
+    44
+  ],
+  "hybrid_tp_fp": [
+    14,
+    2
+  ],
   "hybrid_f1": "0.778",
   "hybrid_accuracy": "0.875",
-  "version": "v1.3.0-rc.3",
+  "version": "v1.3.3",
   "status_pt": "sistema REP-P em homologação",
-  "status_en": "REP-P system undergoing homologation"
+  "status_en": "REP-P system undergoing homologation",
+  "resume_version": "v1.3.0-rc.3",
+  "post_release": [
+    "f20e70c7",
+    "bd5b1984"
+  ],
+  "test_date": "2027-01-01",
+  "local_measurements": {
+    "processes": [
+      1,
+      2,
+      4
+    ],
+    "seconds": [
+      20,
+      19.2,
+      18.8
+    ],
+    "memory_mb": [
+      214,
+      379,
+      717
+    ],
+    "single_core_seconds": 22.7,
+    "other_views_seconds": 0.09
+  },
+  "load": {
+    "people": 64,
+    "two_core_seconds": [
+      20.1,
+      14.9
+    ],
+    "four_core_seconds": [
+      26,
+      14.3
+    ],
+    "memory_mb_from_brief": [
+      [
+        197,
+        248
+      ],
+      [
+        198,
+        358
+      ]
+    ]
+  },
+  "triage": {
+    "documents": 468,
+    "found": 147,
+    "positive": 153,
+    "precision": "93.6",
+    "ocr_experiment_precision": "93.0"
+  },
+  "historical_note": "Split e métricas hybrid: experimento histórico de embeddings + regressão logística, fora do fluxo atual."
 }

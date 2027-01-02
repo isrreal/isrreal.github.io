@@ -69,15 +69,22 @@ def main():
         language.click()
         page.wait_for_url('**/en/?utm_source=qa&utm_campaign=portfolio#curriculo')
         assert page.locator('html').get_attribute('lang') == 'en'
-        assert '/assets/israel-cv-english.pdf?' in page.locator('[data-resume-action="open"]').first.get_attribute('href')
+        assert '/assets/israel-cv-ds-en.pdf?' in page.locator('[data-resume-action="open"]').first.get_attribute('href')
         page.locator('.language-toggle').click()
         page.wait_for_url('**/?utm_source=qa&utm_campaign=portfolio#curriculo')
         assert page.locator('html').get_attribute('lang') == 'pt-BR'
         # Custom events, without real network or any personal destination properties.
         page.goto(args.url+'/',wait_until='networkidle')
+        # The home offers PDF opens only. Exercise the download handler on a temporary copy.
+        page.locator('[data-resume-action="open"]').first.evaluate("""link => {
+            const download = link.cloneNode(true);
+            download.download = "";
+            download.dataset.resumeAction = "download";
+            document.body.append(download);
+        }""")
         event_links = ['a[href^="mailto:"]', 'a[href*="linkedin.com"]',
                        '[data-resume-action="open"]', '[data-resume-action="download"]',
-                       '.hero-actions a[href*="face-clock-evoluir"]',
+                       '.project-spotlight a[href*="face-clock-evoluir"]',
                        'a[href*="face-clock-evoluir/tecnico.html"]', '.language-toggle']
         for selector in event_links:
             link = page.locator(selector).first
@@ -99,7 +106,7 @@ def main():
         plain.goto(args.url+'/en/',wait_until='networkidle')
         assert plain.locator('h1').inner_text() == 'Israel Souza Ferreira'
         assert 'Data Science' in plain.locator('.hero-role').inner_text()
-        assert 'LLM components with DSPy' in plain.locator('#tieta').inner_text()
+        assert 'LLM/DSPy components' in plain.locator('#tieta').inner_text()
         assert plain.locator('.language-toggle').get_attribute('href') == '/'
         assert plain.locator('a[href*="/en/projetos/face-clock-evoluir/tecnico.html"]').count() > 0
         browser.close()

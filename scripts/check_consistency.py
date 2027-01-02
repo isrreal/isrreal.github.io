@@ -96,6 +96,58 @@ def local_target(page_path, value):
     return path.resolve(), unquote(parsed.fragment)
 
 
+def visible_text(markup):
+    return " ".join(re.sub(r"<[^>]+>", " ", markup).split())
+
+
+def check_face_clock(facts, failures):
+    # The résumé snapshot is pinned separately until its copy is approved.
+    for name in ("portugues", "english"):
+        path = ROOT / f"assets/israel-cv-{name}.tex"
+        if facts["resume_version"] not in path.read_text(encoding="utf-8"):
+            failures.append(f"{path}: version differs")
+
+    triage = facts["triage"]
+    load = facts["load"]
+    split = "/".join(map(str, facts["split_train_validation_test"]))
+    date = "/".join(reversed(facts["test_date"].split("-")))
+    for lang, root in (("pt", ROOT), ("en", ROOT / "en")):
+        face = root / "projetos/face-clock-evoluir"
+        home = (root / "index.html").read_text(encoding="utf-8")
+        match = re.search(r'<article [^>]*project-spotlight[^>]*>(.*?)</article>', home, re.S)
+        card = visible_text(match[1]) if match else ""
+        case = visible_text((face / "index.html").read_text(encoding="utf-8"))
+        tech = visible_text((face / "tecnico.html").read_text(encoding="utf-8"))
+
+        def localized(number):
+            return str(number).replace(".", ",") if lang == "pt" else str(number)
+
+        for page, content in (("card", card), ("case", case), ("technical", tech)):
+            if not all(value in content for value in (str(load["people"]), localized(load["two_core_seconds"][1]))):
+                failures.append(f"{lang} {page}: simultaneous clock-in result missing")
+        for content in (case, tech):
+            if not all(word.lower() in content.lower() for word in facts[f"status_{lang}"].split()):
+                failures.append(f"{lang}: REP-P homologation status missing")
+        if sum(bool(re.search(r"\w", word)) for word in card.split()) > 45:
+            failures.append(f"{lang}: Face Clock card exceeds 45 words")
+        if localized(facts["hybrid_f1"]) in visible_text(home) + case:
+            failures.append(f"{lang}: historical F1 outside technical page")
+
+        total = format(facts["test_count"], ",")
+        positive = facts["test_positive_negative"][0]
+        required = [
+            total.replace(",", ".") if lang == "pt" else total, date,
+            facts["version"], facts["current_model"], str(facts["embedding_dimensions"]),
+            localized(triage["precision"]) + "%", localized(triage["ocr_experiment_precision"]) + "%",
+            str(triage["documents"]), localized(facts["hybrid_f1"]), localized(facts["hybrid_accuracy"]),
+            split, f"{facts['hybrid_tp_fp'][0]}/{positive}",
+            f"{triage['found']} {'de' if lang == 'pt' else 'of'} {triage['positive']}",
+        ]
+        for value in required:
+            if value not in tech:
+                failures.append(f"{lang}: technical evidence missing: {value}")
+
+
 def main():
     facts = json.loads((ROOT / "data/facts.yaml").read_text(encoding="utf-8"))
     failures = []
@@ -130,31 +182,7 @@ def main():
             target = local_target(path, link)
             if target and target[1] and target[0] in pages and target[1] not in pages[target[0]].ids:
                 failures.append(f"{path}: missing fragment {link}")
-    face = ROOT / "projetos/face-clock-evoluir"
-    summary = (face / "index.html").read_text(encoding="utf-8")
-    detail = (face / "tecnico.html").read_text(encoding="utf-8")
-    home = (ROOT / "index.html").read_text(encoding="utf-8")
-    if any(not all(name in page for name in ("YuNet", "SFace")) for page in (summary, detail)):
-        failures.append("current facial model missing from a Face Clock project page")
-    if str(facts["embedding_dimensions"]) not in detail:
-        failures.append("embedding dimensions missing from technical page")
-    for path in (ROOT / "index.html", face / "index.html", face / "tecnico.html"):
-        content = path.read_text(encoding="utf-8").lower()
-        if not all(word.lower() in content for word in facts["status_pt"].split()):
-            failures.append(f"{path}: canonical Portuguese REP-P homologation status missing")
-        if not all(word.lower() in content for word in facts["status_en"].split()):
-            failures.append(f"{path}: canonical English REP-P homologation status missing")
-    for value in (facts["version"], facts["hybrid_f1"].replace(".", ","), facts["hybrid_accuracy"].replace(".", ",")):
-        if value not in summary + detail:
-            failures.append(f"canonical value missing: {value}")
-    split = "/".join(str(x) for x in facts["split_train_validation_test"])
-    if split not in detail or f"{facts['hybrid_tp_fp'][0]}/20" not in detail:
-        failures.append("benchmark split or true-positive count missing")
-    for path in (ROOT / "assets/israel-cv-portugues.tex", ROOT / "assets/israel-cv-english.tex"):
-        if facts["version"] not in path.read_text(encoding="utf-8"):
-            failures.append(f"{path}: version differs")
-    if facts["test_count"] is not None and str(facts["test_count"]) not in summary + detail:
-        failures.append("test count missing")
+    check_face_clock(facts, failures)
     # Validate selector + translation together, independent of generated JS layout.
     translations = json.loads((ROOT / 'data/translations.json').read_text())
     for page_name, values in translations.items():

@@ -5,12 +5,12 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<meta content="1:N facial identification and medical-certificate detection and classification with ONNX Runtime and OCR. The REP-P system is undergoing homologation; deployment is in a test environment." name="description"/>
+<meta content="Facial recognition time clock for a school on a basic computer. Explore simulations, medical note screening and design decisions." name="description"/>
 <meta content="Israel Souza Ferreira" name="author"/>
 <meta content="#071417" name="theme-color"/>
 <meta content="article" property="og:type"/>
 <meta content="Face Clock Evoluir | Israel Souza Ferreira" property="og:title"/>
-<meta content="1:N facial identification and medical-certificate detection and classification with ONNX Runtime and OCR. The REP-P system is undergoing homologation; deployment is in a test environment." property="og:description"/>
+<meta content="Facial recognition time clock for a school on a basic computer. Explore simulations, medical note screening and design decisions." property="og:description"/>
 <meta content="https://israelsouza.speculummaius.com.br/en/projetos/face-clock-evoluir/" property="og:url"/>
 <meta content="en_US" property="og:locale"/>
 <meta content="https://israelsouza.speculummaius.com.br/assets/og-portfolio.jpg" property="og:image"/>
@@ -27,9 +27,9 @@
 <link href="/assets/favicon.svg" rel="icon" type="image/svg+xml"/>
 <link href="/assets/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
 <link href="/assets/apple-touch-icon.png" rel="apple-touch-icon"/>
-<link href="/styles.css?v=a7f39526070b" rel="stylesheet"/>
+<link href="/styles.css?v=8458cd204cd2" rel="stylesheet"/>
 <script data-domain="israelsouza.speculummaius.com.br" defer="" src="https://plausible.io/js/script.tagged-events.js"></script>
-<script defer="" src="/script.js?v=03239538dca8"></script>
+<script defer="" src="/script.js?v=4d6d905491b0"></script>
 </head>
 <body>
 <a class="skip-link" href="#conteudo">Skip to content</a>
@@ -61,73 +61,91 @@
 </nav>
 </header>
 <main id="conteudo">
-<section class="case-hero face-case-hero">
-<div class="container"><a class="case-breadcrumb" data-en="← Back to projects" href="/en/index.html#projetos">← Back to projects</a>
-<p class="eyebrow" data-en="Project · 03/2026 — present · v1.3.0-rc.3 · REP-P system undergoing homologation">Project · 03/2026 — present · v1.3.0-rc.3 · REP-P system undergoing homologation</p>
-<div class="case-brand"><img alt="" class="case-logo" height="80" src="/assets/face-clock-evoluir-logo.png" width="80"/>
-<h1 class="case-title">Face Clock Evoluir</h1>
-</div>
-<p class="hero-description" data-en="Facial identification 1:N on CPU plus a separate service for medical-certificate detection and classification with ONNX Runtime and OCR. REP-P homologation is ongoing; deployment is in testing and calibration is pending.">Facial identification 1:N on CPU plus a separate service for medical-certificate detection and classification with ONNX Runtime and OCR. REP-P homologation is ongoing; deployment is in testing and calibration is pending.</p>
-<p class="hero-description" data-en="I containerized the complete Face Clock stack with Docker to standardize development and test environments and avoid “works on my machine” drift.">I containerized the complete Face Clock stack with Docker to standardize development and test environments and avoid “works on my machine” drift.</p>
-<div class="hero-actions"><a class="button button-primary" data-en="See the measured evidence" href="#evidencias">See the measured evidence</a><a class="button button-secondary" data-en="Inspect technical details" href="/en/projetos/face-clock-evoluir/tecnico.html">Inspect technical details</a>
-</div>
-</div>
-</section>
-<section class="section section-alt" id="problema">
-<div class="container narrow">
-<p class="section-kicker" data-en="Problem and constraints">Problem and constraints</p>
-<h2 data-en="Recognition must work within an operational routine.">Recognition must work within an operational routine.</h2>
-<p class="lead" data-en="The institution needs 1:N facial identification, understandable kiosk feedback, HR review, auditability, and deployment on its CPU-only server.">The institution needs 1:N facial identification, understandable kiosk feedback, HR review, auditability, and deployment on its CPU-only server.</p>
-<p data-en="My work focused on evaluating 1:N recognition and integrating the inference flow with the API and PostgreSQL/pgvector for the CPU-only server.">My work focused on evaluating 1:N recognition and integrating the inference flow with the API and PostgreSQL/pgvector for the CPU-only server.</p>
-</div>
-</section>
-<section class="section" id="como-funciona">
-<div class="container narrow">
-<p class="section-kicker" data-en="Solution">Solution</p>
-<h2 data-en="From capture to an auditable record.">From capture to an auditable record.</h2>
-<figure class="architecture" id="arquitetura">
-<figcaption data-en="Documented architecture · CPU-only target">Documented architecture · CPU-only target</figcaption>
-<ol class="architecture-flow">
-<li><strong data-en="Kiosk / PWA">Kiosk / PWA</strong><span data-en="Camera capture">Camera capture</span></li>
-<li><strong>FastAPI</strong><span data-en="Authentication, attendance, HR">Authentication, attendance, HR</span></li>
-<li><strong>OpenCV DNN</strong><span data-en="YuNet + SFace · 1:N identification">YuNet + SFace · 1:N identification</span></li>
-<li><strong>PostgreSQL / pgvector</strong><span data-en="Embeddings, exact search, records">Embeddings, exact search, records</span></li>
-</ol>
-<p data-en="Document triage runs in a separate service: ONNX Runtime classifier and OCR. It is distinct from the facial-recognition path.">Document triage runs in a separate service: ONNX Runtime classifier and OCR. It is distinct from the facial-recognition path.</p>
-</figure>
-<ol class="system-flow flow-three">
-<li class="flow-step"><span class="flow-index">01</span><strong data-en="Capture">Capture</strong>
-<p data-en="The kiosk guides the employee through the camera and recovery states.">The kiosk guides the employee through the camera and recovery states.</p></li>
-<li class="flow-step"><span class="flow-index">02</span><strong data-en="Identify">Identify</strong>
-<p data-en="YuNet and SFace run through OpenCV DNN; pgvector stores embeddings for 1:N search.">YuNet and SFace run through OpenCV DNN; pgvector stores embeddings for 1:N search.</p></li>
-<li class="flow-step"><span class="flow-index">03</span><strong data-en="Record, review, and resolve">Record, review, and resolve</strong>
-<p data-en="Calendars, hour balances, HR review, and audit trails support exceptions.">Calendars, hour balances, HR review, and audit trails support exceptions.</p></li>
-</ol>
-</div>
-</section>
-<section class="section section-alt" id="evidencias">
-<div class="container narrow">
-<p class="section-kicker" data-en="Engineering decisions">Engineering decisions</p>
-<h2 data-en="Three decisions, measured with explicit limits">Three decisions, measured with explicit limits</h2>
-<p data-en="The detailed page contains protocols and supporting evidence for each result.">The detailed page contains protocols and supporting evidence for each result.</p>
-<div class="decision-grid">
-<article class="decision-card"><h3 data-en="Threshold for 1:N identification">Threshold for 1:N identification</h3><p data-en="On a public dataset, unknown-person acceptance fell from 45.4% at threshold 0.363 to 0.2% at 0.50. This does not measure false rejection among enrolled people; institutional calibration is pending.">On a public dataset, unknown-person acceptance fell from 45.4% at threshold 0.363 to 0.2% at 0.50. This does not measure false rejection among enrolled people; institutional calibration is pending.</p><a class="text-link" data-en="See protocol and limits →" href="/en/projetos/face-clock-evoluir/tecnico.html#reconhecimento-limiar">See protocol and limits →</a></article>
-<article class="decision-card"><h3 data-en="CPU inference and ONNX validation">CPU inference and ONNX validation</h3><p data-en="The ONNX Runtime image fell from 8.06 GB to 423 MB after removing CUDA/PyTorch from inference. Parity held on 44 images; model quality requires separate evaluation.">The ONNX Runtime image fell from 8.06 GB to 423 MB after removing CUDA/PyTorch from inference. Parity held on 44 images; model quality requires separate evaluation.</p><a class="text-link" data-en="See protocol and limits →" href="/en/projetos/face-clock-evoluir/tecnico.html#entrega">See protocol and limits →</a></article>
-<article class="decision-card"><h3 data-en="Backend reliability">Backend reliability</h3><p data-en="The documented backend covers concurrent face extraction, idempotent attendance, PostgreSQL transactions, and audit trails. Tests cover specific flows, not operational scale.">The documented backend covers concurrent face extraction, idempotent attendance, PostgreSQL transactions, and audit trails. Tests cover specific flows, not operational scale.</p><a class="text-link" data-en="See concurrency evidence →" href="/en/projetos/face-clock-evoluir/tecnico.html#reconhecimento-concorrencia">See concurrency evidence →</a> <a class="text-link" data-en="See idempotency and transactions →" href="/en/projetos/face-clock-evoluir/tecnico.html#reenvio-ponto">See idempotency and transactions →</a> <a class="text-link" data-en="See the public validation scope →" href="https://github.com/isrreal/face-clock-evoluir-public#quality-and-validation" rel="noopener noreferrer" target="_blank">See the public validation scope →</a></article>
-</div>
-<p class="interpretation" data-en="The public repository documents architecture but excludes production code and tests; the technical page links the available public references and records the measurement protocols.">The public repository documents architecture but excludes production code and tests; the technical page links the available public references and records the measurement protocols.</p>
-</div>
-</section>
-<section class="section" id="status">
-<div class="container narrow">
-<p class="section-kicker" data-en="Delivery and limits">Delivery and limits</p>
-<h2 data-en="Current status and limits">Current status and limits</h2>
-<p data-en="The REP-P system is undergoing homologation. Version v1.3.0-rc.3 is deployed in a test environment; that deployment does not mean homologation, approval, or certification is complete.">The REP-P system is undergoing homologation. Version v1.3.0-rc.3 is deployed in a test environment; that deployment does not mean homologation, approval, or certification is complete.</p>
-<p data-en="Calibration with the institution’s real population remains necessary. The public repository is documentation-only and does not expose production code, tests, or biometric data.">Calibration with the institution’s real population remains necessary. The public repository is documentation-only and does not expose production code, tests, or biometric data.</p>
-<div class="hero-actions"><a class="button button-primary" data-en="See protocols, decisions, and limits" href="/en/projetos/face-clock-evoluir/tecnico.html">See protocols, decisions, and limits</a><a class="button button-secondary" data-en="Public documentation" href="https://github.com/isrreal/face-clock-evoluir-public" rel="noopener noreferrer" target="_blank">Public documentation</a>
-</div>
-</div>
-</section>
+<section class="container fc-intro" id="problema">
+<a class="case-breadcrumb" data-en="← Back to projects" href="/en/index.html#projetos">← Back to projects</a>
+<div class="case-brand"><img alt="" class="case-logo" src="/assets/face-clock-evoluir-logo.png"/><h1 class="case-title">Face Clock Evoluir</h1></div>
+<p data-en="A facial recognition time clock for a school.">A facial recognition time clock for a school.</p>
+<div class="fc-grid">
+<article><h2 data-en="I lost connection after clocking in. Did it count?">I lost connection after clocking in. Did it count?</h2>
+<p data-en="If the server saved it, retrying retrieves the same entry without duplicating it.">If the server saved it, retrying retrieves the same entry without duplicating it.</p>
+<a class="text-link" data-en="See 4 processes and 1 entry →" href="/en/projetos/face-clock-evoluir/tecnico.html#reenvio-ponto">See 4 processes and 1 entry →</a>
+</article>
+<article><h2 data-en="What if everyone arrives together?">What if everyone arrives together?</h2>
+<p data-en="In testing, all 64 simultaneous clock-ins went through within 14.9 seconds.">In testing, all 64 simultaneous clock-ins went through within 14.9 seconds.</p>
+<a class="text-link" data-en="See the queue test →" href="/en/projetos/face-clock-evoluir/tecnico.html#carga">See the queue test →</a>
+</article>
+<article><h2 data-en="How did I get this time balance?">How did I get this time balance?</h2>
+<p data-en="Each entry shows its source, reserved hours and available balance.">Each entry shows its source, reserved hours and available balance.</p>
+<a class="text-link" data-en="See how to check the balance →" href="/en/projetos/face-clock-evoluir/tecnico.html#saldo">See how to check the balance →</a>
+</article>
+<article><h2 data-en="Did my medical note arrive?">Did my medical note arrive?</h2>
+<p data-en="The screen shows receipt, status and reason. The system suggests, HR decides.">The screen shows receipt, status and reason. The system suggests, HR decides.</p>
+<a class="text-link" data-en="See 147 of 153 notes detected →" href="/en/projetos/face-clock-evoluir/tecnico.html#atestados">See 147 of 153 notes detected →</a>
+</article>
+<article><h2 data-en="I left after midnight. Which day counts?">I left after midnight. Which day counts?</h2>
+<p data-en="Clocking out closes the shift that started when you clocked in.">Clocking out closes the shift that started when you clocked in.</p>
+<a class="text-link" data-en="See shift rules →" href="/en/projetos/face-clock-evoluir/tecnico.html#ponto-estados">See shift rules →</a>
+</article>
+<article><h2 data-en="Who changed my entry?">Who changed my entry?</h2>
+<p data-en="The original stays on file. Each correction shows who changed it and why.">The original stays on file. Each correction shows who changed it and why.</p>
+<a class="text-link" data-en="See the audit trail →" href="/en/projetos/face-clock-evoluir/tecnico.html#auditoria">See the audit trail →</a>
+</article>
+</div></section>
+<section class="section" id="evidencias"><div class="container">
+<h2 data-en="What I tested before integration">What I tested before integration</h2>
+<p data-en="Screen prototype → A/B comparison → automated test → system">Screen prototype → A/B comparison → automated test → system</p>
+<p data-en="Offline A/B tests use the same data and change one thing at a time.">Offline A/B tests use the same data and change one thing at a time.</p>
+<div class="fc-grid fc-decisions">
+<article><h3 data-en="How strict should matching be?">How strict should matching be?</h3>
+<dl><dt data-en="Compared">Compared</dt>
+<dd data-en="Thresholds of 0.363 and 0.50">Thresholds of 0.363 and 0.50</dd>
+<dt data-en="Result">Result</dt>
+<dd data-en="Unknowns accepted 45.4% → 0.2%. Enrolled matches 99.9% → 99.8%.">Unknowns accepted 45.4% → 0.2%. Enrolled matches 99.9% → 99.8%.</dd>
+<dt data-en="Decision">Decision</dt>
+<dd data-en="Threshold of 0.50.">Threshold of 0.50.</dd>
+</dl><a class="text-link" data-en="See the threshold test →" href="/en/projetos/face-clock-evoluir/tecnico.html#reconhecimento-limiar">See the threshold test →</a>
+</article>
+<article><h3 data-en="Do more photos improve accuracy?">Do more photos improve accuracy?</h3>
+<dl><dt data-en="Compared">Compared</dt>
+<dd data-en="2, 3, 5 and 10 photos">2, 3, 5 and 10 photos</dd>
+<dt data-en="Result">Result</dt>
+<dd data-en="3 and 5 tied at 99.0%. Using 5 took 67% longer.">3 and 5 tied at 99.0%. Using 5 took 67% longer.</dd>
+<dt data-en="Decision">Decision</dt>
+<dd data-en="Keep 3. Verify the 32% saving with 2 on real captures.">Keep 3. Verify the 32% saving with 2 on real captures.</dd>
+</dl><a class="text-link" data-en="See the frame count test →" href="/en/projetos/face-clock-evoluir/tecnico.html#fotos">See the frame count test →</a>
+</article>
+<article><h3 data-en="Does search need an index?">Does search need an index?</h3>
+<dl><dt data-en="Compared">Compared</dt>
+<dd data-en="Linear and indexed search for 64 users">Linear and indexed search for 64 users</dd>
+<dt data-en="Result">Result</dt>
+<dd data-en="2.5 ms and 1.7 ms in a roughly 160 ms clock-in.">2.5 ms and 1.7 ms in a roughly 160 ms clock-in.</dd>
+<dt data-en="Decision">Decision</dt>
+<dd data-en="Linear search. Retest near 1,000 users.">Linear search. Retest near 1,000 users.</dd>
+</dl><a class="text-link" data-en="See the search test →" href="/en/projetos/face-clock-evoluir/tecnico.html#busca">See the search test →</a>
+</article>
+<article><h3 data-en="Can another reader find more notes?">Can another reader find more notes?</h3>
+<dl><dt data-en="Compared">Compared</dt>
+<dd data-en="Tesseract, docTR, OnnxTR, lightweight and combined readers">Tesseract, docTR, OnnxTR, lightweight and combined readers</dd>
+<dt data-en="Result">Result</dt>
+<dd data-en="147 to 151 of 153. No alternative met all three criteria.">147 to 151 of 153. No alternative met all three criteria.</dd>
+<dt data-en="Decision">Decision</dt>
+<dd data-en="Keep Tesseract. Retest lightweight OnnxTR.">Keep Tesseract. Retest lightweight OnnxTR.</dd>
+</dl><a class="text-link" data-en="See the OCR test →" href="/en/projetos/face-clock-evoluir/tecnico.html#ocr">See the OCR test →</a>
+</article>
+</div><aside class="fc-cut"><h3 data-en="What I tested and left out">What I tested and left out</h3>
+<a class="text-link" data-en="Vector index saved just 0.8 ms." href="/en/projetos/face-clock-evoluir/tecnico.html#busca">Vector index saved just 0.8 ms.</a>
+<a class="text-link" data-en="docTR took 11.0 s versus 3.9 s for Tesseract." href="/en/projetos/face-clock-evoluir/tecnico.html#ocr">docTR took 11.0 s versus 3.9 s for Tesseract.</a>
+<a class="text-link" data-en="4 processes used 717 MB versus 214 MB with 1." href="/en/projetos/face-clock-evoluir/tecnico.html#processos">4 processes used 717 MB versus 214 MB with 1.</a>
+<a class="text-link" data-en="5 and 10 photos took 67% and 232% longer." href="/en/projetos/face-clock-evoluir/tecnico.html#fotos">5 and 10 photos took 67% and 232% longer.</a>
+</aside></div></section>
+<section class="section" id="status"><div class="container">
+<h2 data-en="What still needs testing">What still needs testing</h2>
+<p data-en="Testing is underway. The existing clock remains official. The REP-P system is undergoing homologation.">Testing is underway. The existing clock remains official. The REP-P system is undergoing homologation.</p>
+<p data-en="I used a public face dataset and simulated sequences. Calibration with school staff is pending.">I used a public face dataset and simulated sequences. Calibration with school staff is pending.</p>
+<p data-en="I measured load on a test computer. Clocking in requires a server connection.">I measured load on a test computer. Clocking in requires a server connection.</p>
+<p data-en="I tested text suggestions with fictional sentences.">I tested text suggestions with fictional sentences.</p>
+<a class="button button-primary" data-en="See all tests and limits →" href="/en/projetos/face-clock-evoluir/tecnico.html">See all tests and limits →</a>
+</div></section>
 </main>
 <footer class="site-footer">
 <div class="container footer-content">

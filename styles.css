@@ -2805,38 +2805,9 @@ html[data-page="home"] .hero h1 {
     text-transform: uppercase;
   }
 
-  html[data-page="face-clock-tecnico"] .case-table tbody th::before { content: "Item"; }
-  html[data-page="face-clock-tecnico"] #tabela-reconhecimento td:nth-child(2)::before { content: "Antes"; }
-  html[data-page="face-clock-tecnico"] #tabela-reconhecimento td:nth-child(3)::before { content: "Medição"; }
-  html[data-page="face-clock-tecnico"] #tabela-reconhecimento td:nth-child(4)::before { content: "Decisão"; }
-  html[data-page="face-clock-tecnico"] #tabela-baselines td:nth-child(2)::before { content: "Acurácia"; }
-  html[data-page="face-clock-tecnico"] #tabela-baselines td:nth-child(3)::before { content: "Precisão"; }
-  html[data-page="face-clock-tecnico"] #tabela-baselines td:nth-child(4)::before { content: "Recall"; }
-  html[data-page="face-clock-tecnico"] #tabela-baselines td:nth-child(5)::before { content: "F1"; }
-  html[data-page="face-clock-tecnico"] #tabela-baselines td:nth-child(6)::before { content: "Leitura"; }
-  html[data-page="face-clock-tecnico"] #tabela-procedencia td:nth-child(2)::before { content: "Acurácia"; }
-  html[data-page="face-clock-tecnico"] #tabela-procedencia td:nth-child(3)::before { content: "Situação"; }
-  html[data-page="face-clock-tecnico"] #tabela-multi-stage td:nth-child(2)::before { content: "Tamanho"; }
-  html[data-page="face-clock-tecnico"] #tabela-multi-stage td:nth-child(3)::before { content: "Diferença"; }
-  html[data-page="face-clock-tecnico"] #tabela-progressao td:nth-child(2)::before { content: "Backend"; }
-  html[data-page="face-clock-tecnico"] #tabela-progressao td:nth-child(3)::before { content: "Inferência"; }
-  html[data-page="face-clock-tecnico"] #tabela-progressao td:nth-child(4)::before { content: "Total"; }
-  html[data-page="face-clock-tecnico"] #tabela-progressao td:nth-child(5)::before { content: "Mudança"; }
-
-  html[lang="en"][data-page="face-clock-tecnico"] .case-table tbody th::before { content: "Item"; }
-  html[lang="en"][data-page="face-clock-tecnico"] #tabela-reconhecimento td:nth-child(2)::before { content: "Before"; }
-  html[lang="en"][data-page="face-clock-tecnico"] #tabela-reconhecimento td:nth-child(3)::before { content: "Measurement"; }
-  html[lang="en"][data-page="face-clock-tecnico"] #tabela-reconhecimento td:nth-child(4)::before { content: "Decision"; }
-  html[lang="en"][data-page="face-clock-tecnico"] #tabela-baselines td:nth-child(2)::before { content: "Accuracy"; }
-  html[lang="en"][data-page="face-clock-tecnico"] #tabela-baselines td:nth-child(3)::before { content: "Precision"; }
-  html[lang="en"][data-page="face-clock-tecnico"] #tabela-baselines td:nth-child(4)::before { content: "Recall"; }
-  html[lang="en"][data-page="face-clock-tecnico"] #tabela-baselines td:nth-child(6)::before { content: "Reading"; }
-  html[lang="en"][data-page="face-clock-tecnico"] #tabela-procedencia td:nth-child(2)::before { content: "Accuracy"; }
-  html[lang="en"][data-page="face-clock-tecnico"] #tabela-procedencia td:nth-child(3)::before { content: "Status"; }
-  html[lang="en"][data-page="face-clock-tecnico"] #tabela-multi-stage td:nth-child(2)::before { content: "Size"; }
-  html[lang="en"][data-page="face-clock-tecnico"] #tabela-multi-stage td:nth-child(3)::before { content: "Difference"; }
-  html[lang="en"][data-page="face-clock-tecnico"] #tabela-progressao td:nth-child(3)::before { content: "Inference"; }
-  html[lang="en"][data-page="face-clock-tecnico"] #tabela-progressao td:nth-child(5)::before { content: "Change"; }
+  html[data-page="face-clock-tecnico"] .case-table tbody [data-label]::before {
+    content: attr(data-label);
+  }
 }
 @media print {
   .evidence-detail:not([open]) > :not(summary) { display: block; }
@@ -3881,4 +3852,59 @@ html[data-page="home"] .project-secondary .tag-list {
   .ponto-scroll-hint { display: block; }
   .ponto-automaton { overflow-x: auto; }
   .ponto-automaton svg { min-width: 480px; }
+}
+
+/* Face Clock */
+.fc-result {
+  display: block;
+  font-size: clamp(1.45rem, 3vw, 2rem);
+  color: var(--accent);
+}
+
+.fc-intro { padding-block: 2rem; }
+.fc-intro .case-title { font-size: clamp(2rem, 5vw, 4rem); }
+.fc-intro p { margin-block: 1rem; }
+
+.fc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 1rem;
+}
+
+.fc-grid article, .fc-cut {
+  display: flex;
+  flex-direction: column;
+  gap: .8rem;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.fc-grid :is(h2, h3), .fc-cut h3 {
+  font-size: 1.25rem;
+  letter-spacing: -.02em;
+  margin: 0;
+}
+
+.fc-grid :is(p, dl, dd) { margin: 0; }
+.fc-grid a { margin-top: auto; }
+.fc-grid dt { font-weight: 700; color: var(--muted); }
+.fc-grid dd + dt { margin-top: .6rem; }
+.fc-cut { margin-top: 1.5rem; border-left: 4px solid var(--accent); }
+.fc-cut a { text-decoration: underline; text-underline-offset: .2em; }
+.fc-decisions { grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); }
+html[data-page^="face-clock"] .section { padding-block: 2.5rem; }
+html[data-page^="face-clock"] .section:nth-child(even) { background: var(--surface-alt); }
+html[data-page="face-clock-tecnico"] .section .container { max-width: 960px; }
+html[data-page="face-clock-tecnico"] .section h3 { margin: 2rem 0 .75rem; }
+html[data-page="face-clock-tecnico"] .case-table-scroll { margin-block: 1.25rem; }
+html[data-page="face-clock-tecnico"] .section p { max-width: 78ch; }
+@media (min-width: 900px) {
+  html[data-page="home"] .project-spotlight {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    align-items: center;
+    gap: 2rem;
+  }
 }

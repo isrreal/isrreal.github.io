@@ -5,12 +5,12 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<meta content="Face Clock Evoluir: 1:N recognition, CPU inference, backend reliability, security, delivery evidence, and measured limits. The REP-P system is undergoing homologation." name="description"/>
+<meta content="Face Clock Evoluir in testing. Face recognition, medical note screening, load, memory and CPU delivery." name="description"/>
 <meta content="Israel Souza Ferreira" name="author"/>
 <meta content="#071417" name="theme-color"/>
 <meta content="article" property="og:type"/>
 <meta content="Face Clock Evoluir — technical breakdown | Israel Souza Ferreira" property="og:title"/>
-<meta content="Face Clock Evoluir: 1:N recognition, CPU inference, backend reliability, security, delivery evidence, and measured limits. The REP-P system is undergoing homologation." property="og:description"/>
+<meta content="Face Clock Evoluir in testing. Face recognition, medical note screening, load, memory and CPU delivery." property="og:description"/>
 <meta content="https://israelsouza.speculummaius.com.br/en/projetos/face-clock-evoluir/tecnico.html" property="og:url"/>
 <meta content="en_US" property="og:locale"/>
 <meta content="https://israelsouza.speculummaius.com.br/assets/og-portfolio.jpg" property="og:image"/>
@@ -27,9 +27,9 @@
 <link href="/assets/favicon.svg" rel="icon" type="image/svg+xml"/>
 <link href="/assets/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
 <link href="/assets/apple-touch-icon.png" rel="apple-touch-icon"/>
-<link href="/styles.css?v=a7f39526070b" rel="stylesheet"/>
+<link href="/styles.css?v=8458cd204cd2" rel="stylesheet"/>
 <script data-domain="israelsouza.speculummaius.com.br" defer="" src="https://plausible.io/js/script.tagged-events.js"></script>
-<script defer="" src="/script.js?v=03239538dca8"></script>
+<script defer="" src="/script.js?v=4d6d905491b0"></script>
 </head>
 <body>
 <a class="skip-link" href="#conteudo">Skip to content</a>
@@ -61,112 +61,254 @@
 </nav>
 </header>
 <main id="conteudo">
-<section class="case-hero face-tech-hero">
-<div class="container">
+<div class="container fc-intro">
 <a class="case-breadcrumb" href="/en/projetos/face-clock-evoluir/index.html">← Back to the case study</a>
-<div class="case-brand case-brand-sm">
-<img alt="" class="case-logo case-logo-sm" height="44" src="/assets/face-clock-evoluir-logo.png" width="44"/>
-<p class="eyebrow">Technical deep dive · Face Clock Evoluir</p>
-</div>
-<h1 class="case-title" id="face-tech-title">From results to evidence.</h1>
-<p class="hero-description case-intro" id="face-tech-intro">Experimental protocols, baselines, benchmarks, and limitations, with reproducible evidence.</p>
-<div class="hero-actions">
-<a class="button button-primary" href="#reconhecimento">Facial recognition</a>
-<a class="button button-secondary" href="#atestados">See the classification experiment</a>
-<a class="button button-secondary" href="#diagnostico">See the model diagnosis</a>
-<a class="button button-secondary" href="#engenharia">See engineering and security</a>
-<a class="button button-secondary" data-en="See the delivery trajectory" href="#progressao">See the delivery trajectory</a>
-</div>
-<ul aria-label="Topics on this page" class="case-meta">
-<li data-en="1:N facial recognition">1:N facial recognition</li>
-<li>Controlled experiments</li>
-<li data-en="Transactional pgvector; exact search retained">Transactional pgvector; exact search retained</li>
-<li>PyTorch + scikit-learn</li>
-<li data-en="Security and delivery preparation">Security and delivery preparation</li>
-<li data-en="Explicit limitations">Explicit limitations</li>
-</ul>
-</div>
-</section>
-<section class="section section-alt" id="resumo-tecnico"><div class="container narrow">
-<p class="section-kicker">TL;DR</p><h2 data-en="A CPU-only ML system, with testable decisions.">A CPU-only ML system, with testable decisions.</h2>
-<p data-en="The REP-P system is undergoing homologation. Version v1.3.0-rc.3 is deployed for testing; deployment does not mean homologation is complete.">The REP-P system is undergoing homologation. Version v1.3.0-rc.3 is deployed for testing; deployment does not mean homologation is complete.</p>
-<p data-en="CPU p95: 74 ms with one recognition and 1.87 s with 20. Document F1: 0.778 on the 297/64/64 split. These are separate tasks and benchmarks.">CPU p95: 74 ms with one recognition and 1.87 s with 20. Document F1: 0.778 on the 297/64/64 split. These are separate tasks and benchmarks.</p>
-<p class="interpretation" data-en="Calibration, false rejection, document metrics, ONNX parity, and load results remain limited to the measured data and environments. Sample FAR=0 does not mean zero risk.">Calibration, false rejection, document metrics, ONNX parity, and load results remain limited to the measured data and environments. Sample FAR=0 does not mean zero risk.</p>
-<p data-en="Local development adds a host-only installer and guided setup; these changes are not in the documented rc.3 release.">Local development adds a host-only installer and guided setup; these changes are not in the documented rc.3 release.</p>
-<figure class="architecture" id="arquitetura-tecnica">
-<figcaption data-en="Documented architecture · CPU-only target">Documented architecture · CPU-only target</figcaption>
-<ol class="architecture-flow">
-<li><strong data-en="Kiosk / PWA">Kiosk / PWA</strong><span data-en="Camera capture">Camera capture</span></li>
-<li><strong>FastAPI</strong><span data-en="Authentication, attendance, HR">Authentication, attendance, HR</span></li>
-<li><strong>OpenCV DNN</strong><span data-en="YuNet + SFace · 1:N identification">YuNet + SFace · 1:N identification</span></li>
-<li><strong>PostgreSQL / pgvector</strong><span data-en="Embeddings, exact search, records">Embeddings, exact search, records</span></li>
-</ol>
-<p data-en="Document triage runs in a separate service: ONNX Runtime classifier and OCR. It is distinct from the facial-recognition path.">Document triage runs in a separate service: ONNX Runtime classifier and OCR. It is distinct from the facial-recognition path.</p>
-</figure>
-<nav aria-label="Technical evidence map" class="evidence-map" data-en-aria-label="Technical evidence map">
-<a data-en="A · Facial recognition · current benchmark" href="#reconhecimento">A · Facial recognition · current benchmark</a>
-<a data-en="B · Document triage · current split" href="#atestados">B · Document triage · current split</a>
-<a data-en="C · Experimental investigation · historical, different splits" href="#metodo">C · Experimental investigation · historical, different splits</a>
-<a data-en="D · Backend and security" href="#engenharia">D · Backend and security</a>
-<a data-en="E · Model lineage and release integrity · separate audit" href="#procedencia">E · Model lineage and release integrity · separate audit</a>
-<a data-en="F · Performance and deployment · historical measurements" href="#entrega">F · Performance and deployment · historical measurements</a>
-</nav></div></section>
-<section class="section" id="leitura"><div class="container narrow"><p class="section-kicker" data-en="Evidence map">Evidence map</p><h2 data-en="Current results and historical investigations.">Current results and historical investigations.</h2><p data-en="Current: recognition and document benchmarks. Historical: diagnostics and packaging; results from different splits are not comparable.">Current: recognition and document benchmarks. Historical: diagnostics and packaging; results from different splits are not comparable.</p>
-<p class="interpretation" data-en="The current delivery uses YuNet + SFace (128 dimensions); public documentation also describes historical InsightFace. REP-P homologation is ongoing; v1.3.0-rc.3 is deployed for testing.">The current delivery uses YuNet + SFace (128 dimensions); public documentation also describes historical InsightFace. REP-P homologation is ongoing; v1.3.0-rc.3 is deployed for testing.</p></div></section>
-<section class="section">
-<div class="container case-content">
-<article class="case-block" id="reconhecimento">
-<div>
-<p class="section-kicker">Facial recognition</p>
-<h2>Four inherited decisions, four measurements.</h2>
-</div>
-<div class="case-prose">
-<p class="lead" id="reconhecimento-lead">I evaluated the 1:N threshold, frame count, vector-search cost, and model replacement in the attendance flow.</p>
-<p class="table-scroll-hint" id="reconhecimento-scroll">Swipe the table to compare all four columns →</p>
-<figure class="case-table-wrapper">
-<div class="case-table-scroll">
-<table class="case-table" id="tabela-reconhecimento">
-<caption id="tabela-reconhecimento-titulo">From inherited assumption to measured decision</caption>
-<thead>
-<tr id="tabela-reconhecimento-cabecalho"><th scope="col">Question</th><th scope="col">Before</th><th scope="col">Measurement</th><th scope="col">Decision</th></tr>
-</thead>
-<tbody>
-<tr data-en='&lt;th scope="row"&gt;Which threshold to accept?&lt;/th&gt;&lt;td&gt;0.363 reference threshold, published for 1:1&lt;/td&gt;&lt;td&gt;Public-dataset benchmark: 45.4% of unknown people accepted at 0.363; 0.2% at 0.50&lt;/td&gt;&lt;td&gt;The higher threshold reduced unknown-person acceptance in this benchmark. Selected 0.50 for the measured setup; it does not measure false rejection among enrolled people. Calibrate with the institution’s population and gallery.&lt;/td&gt;' id="reconhecimento-limiar"><th scope="row">Which threshold to accept?</th><td>0.363 reference threshold, published for 1:1</td><td>Public-dataset benchmark: 45.4% of unknown people accepted at 0.363; 0.2% at 0.50</td><td>The higher threshold reduced unknown-person acceptance in this benchmark. Selected 0.50 for the measured setup; it does not measure false rejection among enrolled people. Calibrate with the institution’s population and gallery.</td></tr>
-<tr data-en='&lt;th scope="row"&gt;How many frames?&lt;/th&gt;&lt;td&gt;5 frames, 160 ms apart&lt;/td&gt;&lt;td&gt;Identical accuracy from 1 to 8; two extras cost ~3 s of CPU in the ablation experiment&lt;/td&gt;&lt;td&gt;3 frames preserve median aggregation and liveness signals with less work. Ablation cost is not the current service p95 latency.&lt;/td&gt;' id="reconhecimento-frames"><th scope="row">How many frames?</th><td>5 frames, 160 ms apart</td><td>Identical accuracy from 1 to 8; two extras cost ~3 s of CPU in the ablation experiment</td><td>3 frames preserve median aggregation and liveness signals with less work. Ablation cost is not the current service p95 latency.</td></tr>
-<tr data-en='&lt;th scope="row"&gt;Was approximate search useful in the measured flow?&lt;/th&gt;&lt;td&gt;Exact pgvector search&lt;/td&gt;&lt;td&gt;At 1,000 vectors: exact search 0.076 ms; HNSW 0.04 ms, recall@1 0.915&lt;/td&gt;&lt;td&gt;Exact vector search had negligible cost in the tested attendance flow. HNSW saved about 0.036 ms in this benchmark while losing 8.5% recall@1; retained exact transactional pgvector search. This test does not establish larger-gallery capacity.&lt;/td&gt;' id="reconhecimento-busca-vetorial"><th scope="row">Was approximate search useful in the measured flow?</th><td>Exact pgvector search</td><td>At 1,000 vectors: exact search 0.076 ms; HNSW 0.04 ms, recall@1 0.915</td><td>Exact vector search had negligible cost in the tested attendance flow. HNSW saved about 0.036 ms in this benchmark while losing 8.5% recall@1; retained exact transactional pgvector search. This test does not establish larger-gallery capacity.</td></tr>
-<tr class="case-table-highlight" data-en='&lt;th scope="row"&gt;Replace the model?&lt;/th&gt;&lt;td&gt;Historical InsightFace: 512 dimensions&lt;/td&gt;&lt;td&gt;YuNet + SFace: 128 dimensions; observed FAR=0 at the comparable point and 32× less CPU&lt;/td&gt;&lt;td&gt;Less CPU is better for the target server. Sample FAR=0 does not prove zero risk; different models and thresholds require recalibration.&lt;/td&gt;' id="reconhecimento-modelo"><th scope="row">Replace the model?</th><td>Historical InsightFace: 512 dimensions</td><td>YuNet + SFace: 128 dimensions; observed FAR=0 at the comparable point and 32× less CPU</td><td>Less CPU is better for the target server. Sample FAR=0 does not prove zero risk; different models and thresholds require recalibration.</td></tr>
-</tbody>
-</table>
-</div>
-<figcaption data-en="Threshold and frame count were measured on a public dataset and synthetic sessions. Lower unknown-person acceptance does not measure false rejection among enrolled people; calibration with the institution’s real population and gallery remains necessary." id="tabela-reconhecimento-nota">Threshold and frame count were measured on a public dataset and synthetic sessions. Lower unknown-person acceptance does not measure false rejection among enrolled people; calibration with the institution’s real population and gallery remains necessary.</figcaption>
-</figure>
-<div aria-label="Current facial-recognition latency" class="case-results" data-en-aria-label="Current facial-recognition latency">
-<div class="case-result">
-<strong>74 ms</strong>
-<span>p95 with one concurrent identification, using the current 3-frame burst</span>
-</div>
-<div class="case-result">
-<strong data-en="1.87&amp;nbsp;s">1.87 s</strong>
-<span>p95 with 20 concurrent identifications in the CPU-only benchmark</span>
-</div>
-</div>
-<div class="case-formula" id="reconhecimento-concorrencia">
-<p class="section-kicker">Unplanned finding</p>
-<p><strong>Two simultaneous clock-ins caused 6 out of 6 extraction failures.</strong></p>
-<p>Detector and recognizer shared state: 8 punches caused 24 failures. I serialized access and added a regression test with 8 threads × 3 frames.</p>
-</div>
-<p id="reconhecimento-reproducao"><span data-en="The protocol and results of this evaluation are summarized on this page.">The protocol and results of this evaluation are summarized on this page.</span> <a class="text-link" data-en="Read the public facial-recognition overview →" href="https://github.com/isrreal/face-clock-evoluir-public#facial-recognition" rel="noopener noreferrer" target="_blank">Read the public facial-recognition overview →</a> <span data-en="The public repository does not include production code or tests.">The public repository does not include production code or tests.</span></p>
-</div>
-</article>
-<article class="case-block" id="ponto-estados">
-<div>
-<p class="section-kicker" data-en="Attendance workflow">Attendance workflow</p>
-<h2 data-en="Finite-state machine">Finite-state machine</h2>
-</div>
-<div class="case-prose">
-<p data-en="Each punch determines which actions are allowed next. Explicit transitions make invalid sequences easier to prevent and test than nested if/else branches.">Each punch determines which actions are allowed next. Explicit transitions make invalid sequences easier to prevent and test than nested if/else branches.</p>
-<p class="ponto-scroll-hint" data-en="Swipe to explore the diagram →">Swipe to explore the diagram →</p>
-<div aria-label="Start or clock-out: clock-in. Clock-in: break or clock-out. Break: return or clock-out. Return: break or clock-out." class="ponto-automaton" data-en-aria-label="Start or clock-out: clock-in. Clock-in: break or clock-out. Break: return or clock-out. Return: break or clock-out." role="img">
+<h1 class="case-title">Face Clock Evoluir</h1>
+<p data-en="Tests, decisions and limits · v1.3.3 and subsequent development">Tests, decisions and limits · v1.3.3 and subsequent development</p>
+<nav aria-label="On this page" class="hero-actions" data-en-aria-label="On this page"><a class="text-link" data-en="Facial recognition" href="#reconhecimento">Facial recognition</a>
+<a class="text-link" data-en="Medical notes" href="#atestados">Medical notes</a>
+<a class="text-link" data-en="Load and memory" href="#carga">Load and memory</a>
+<a class="text-link" data-en="Backend" href="#engenharia">Backend</a>
+<a class="text-link" data-en="Delivery" href="#entrega">Delivery</a>
+<a class="text-link" data-en="Limitations" href="#limites">Limitations</a>
+</nav></div>
+<section class="section" id="reconhecimento"><div class="container">
+<h2 data-en="Facial recognition">Facial recognition</h2>
+<p data-en="The kiosk captures a sequence. The FastAPI service uses OpenCV DNN with YuNet for detection and SFace for 128-dimensional vectors. pgvector searches the PostgreSQL gallery for a match.">The kiosk captures a sequence. The FastAPI service uses OpenCV DNN with YuNet for detection and SFace for 128-dimensional vectors. pgvector searches the PostgreSQL gallery for a match.</p>
+<h3 data-en="How strict should 1:N identification be?" id="reconhecimento-limiar">How strict should 1:N identification be?</h3>
+<p data-en="Offline A/B tests use the same data and vary one factor. For the threshold test I used public LFW data with 60 identities and up to 20 photos each. The reference came from 1:1 verification.">Offline A/B tests use the same data and vary one factor. For the threshold test I used public LFW data with 60 identities and up to 20 photos each. The reference came from 1:1 verification.</p>
+<div class="case-table-scroll"><table class="case-table">
+<caption data-en="Open-set identification">Open-set identification</caption>
+<thead><tr>
+<th data-en="Threshold" scope="col">Threshold</th>
+<th data-en="Enrolled accuracy" scope="col">Enrolled accuracy</th>
+<th data-en="Unknowns accepted" scope="col">Unknowns accepted</th>
+</tr></thead><tbody>
+<tr>
+<th data-en="0.363" data-en-label="Threshold" data-label="Threshold" scope="row">0.363</th>
+<td data-en="99.9%" data-en-label="Enrolled accuracy" data-label="Enrolled accuracy">99.9%</td>
+<td data-en="45.4%" data-en-label="Unknowns accepted" data-label="Unknowns accepted">45.4%</td>
+</tr>
+<tr>
+<th data-en="0.50" data-en-label="Threshold" data-label="Threshold" scope="row">0.50</th>
+<td data-en="99.8%" data-en-label="Enrolled accuracy" data-label="Enrolled accuracy">99.8%</td>
+<td data-en="0.2%" data-en-label="Unknowns accepted" data-label="Unknowns accepted">0.2%</td>
+</tr>
+</tbody></table></div>
+<p data-en="I chose 0.50. The drop in unknown acceptances cost 0.1 percentage points in enrolled accuracy.">I chose 0.50. The drop in unknown acceptances cost 0.1 percentage points in enrolled accuracy.</p>
+<h3 data-en="Do extra frames help?" id="fotos">Do extra frames help?</h3>
+<div class="case-table-scroll"><table class="case-table">
+<caption data-en="Accuracy on 200 simulated attempts. Timing on 20 attempts repeated 3 times.">Accuracy on 200 simulated attempts. Timing on 20 attempts repeated 3 times.</caption>
+<thead><tr>
+<th data-en="Frames" scope="col">Frames</th>
+<th data-en="Accuracy" scope="col">Accuracy</th>
+<th data-en="Relative time" scope="col">Relative time</th>
+</tr></thead><tbody>
+<tr>
+<th data-en="2" data-en-label="Frames" data-label="Frames" scope="row">2</th>
+<td data-en="99.0%" data-en-label="Accuracy" data-label="Accuracy">99.0%</td>
+<td data-en="−32%" data-en-label="Relative time" data-label="Relative time">−32%</td>
+</tr>
+<tr>
+<th data-en="3" data-en-label="Frames" data-label="Frames" scope="row">3</th>
+<td data-en="99.0%" data-en-label="Accuracy" data-label="Accuracy">99.0%</td>
+<td data-en="Reference" data-en-label="Relative time" data-label="Relative time">Reference</td>
+</tr>
+<tr>
+<th data-en="5" data-en-label="Frames" data-label="Frames" scope="row">5</th>
+<td data-en="99.0%" data-en-label="Accuracy" data-label="Accuracy">99.0%</td>
+<td data-en="+67%" data-en-label="Relative time" data-label="Relative time">+67%</td>
+</tr>
+<tr>
+<th data-en="10" data-en-label="Frames" data-label="Frames" scope="row">10</th>
+<td data-en="99.5%" data-en-label="Accuracy" data-label="Accuracy">99.5%</td>
+<td data-en="+232%" data-en-label="Relative time" data-label="Relative time">+232%</td>
+</tr>
+</tbody></table></div>
+<p data-en="The gain with 10 was within uncertainty. The median of 3 allows one poor frame. With 2, both faces must be detectable. The saving needs testing on real sequences.">The gain with 10 was within uncertainty. The median of 3 allows one poor frame. With 2, both faces must be detectable. The saving needs testing on real sequences.</p>
+<h3 data-en="When should faces be indexed?" id="busca">When should faces be indexed?</h3>
+<p data-en="Warm PostgreSQL database, 64 synthetic users with 15 vectors each. Exact search took 2.5 ms and approximate HNSW search took 1.7 ms. The 0.8 ms saving represents 0.5% of the roughly 160 ms per clock-in measured separately.">Warm PostgreSQL database, 64 synthetic users with 15 vectors each. Exact search took 2.5 ms and approximate HNSW search took 1.7 ms. The 0.8 ms saving represents 0.5% of the roughly 160 ms per clock-in measured separately.</p>
+<p data-en="I kept exact search. Savings reached 16 ms with 1,000 users. Retest with real data at that scale.">I kept exact search. Savings reached 16 ms with 1,000 users. Retest with real data at that scale.</p>
+<h3 data-en="Which model fits the hardware?" id="modelos">Which model fits the hardware?</h3>
+<div class="case-table-scroll"><table class="case-table">
+<caption data-en="Historical comparison with separate configurations. 332 photos accepted by both models, 20 LFW identities.">Historical comparison with separate configurations. 332 photos accepted by both models, 20 LFW identities.</caption>
+<thead><tr>
+<th data-en="Model" scope="col">Model</th>
+<th data-en="CPU per photo" scope="col">CPU per photo</th>
+<th data-en="Equal error rate (EER)" scope="col">Equal error rate (EER)</th>
+</tr></thead><tbody>
+<tr>
+<th data-en="InsightFace buffalo_l (historical)" data-en-label="Model" data-label="Model" scope="row">InsightFace buffalo_l (historical)</th>
+<td data-en="304.6 ms" data-en-label="CPU per photo" data-label="CPU per photo">304.6 ms</td>
+<td data-en="0.00%" data-en-label="Equal error rate (EER)" data-label="Equal error rate (EER)">0.00%</td>
+</tr>
+<tr>
+<th data-en="YuNet + SFace" data-en-label="Model" data-label="Model" scope="row">YuNet + SFace</th>
+<td data-en="9.6 ms" data-en-label="CPU per photo" data-label="CPU per photo">9.6 ms</td>
+<td data-en="0.16%" data-en-label="Equal error rate (EER)" data-label="Equal error rate (EER)">0.16%</td>
+</tr>
+</tbody></table></div>
+<p data-en="SFace licensing permits the intended use and processing was about 32× faster. For one identification, p95 fell from 3.54 s to 74 ms. With 20 simultaneous identifications it fell from 34.43 s to 1.87 s. These times measure facial identification.">SFace licensing permits the intended use and processing was about 32× faster. For one identification, p95 fell from 3.54 s to 74 ms. With 20 simultaneous identifications it fell from 34.43 s to 1.87 s. These times measure facial identification.</p>
+</div></section>
+<section class="section" id="atestados"><div class="container">
+<h2 data-en="Medical notes">Medical notes</h2>
+<p data-en="A separate service combines EfficientNet-B0 on ONNX Runtime, Tesseract OCR and text rules. HR decides. The sender can track the receipt, status and reason.">A separate service combines EfficientNet-B0 on ONNX Runtime, Tesseract OCR and text rules. HR decides. The sender can track the receipt, status and reason.</p>
+<h3 data-en="Can another classifier find more notes?" id="classificadores">Can another classifier find more notes?</h3>
+<p data-en="I grouped 468 documents by similarity into 442 groups to split training, validation and test data. I compared test predictions across rounds. Selection prioritized recall with a 70% precision floor. The SVM led on validation.">I grouped 468 documents by similarity into 442 groups to split training, validation and test data. I compared test predictions across rounds. Selection prioritized recall with a 70% precision floor. The SVM led on validation.</p>
+<div class="case-table-scroll"><table class="case-table">
+<caption data-en="153 medical notes and 315 other documents">153 medical notes and 315 other documents</caption>
+<thead><tr>
+<th data-en="Method" scope="col">Method</th>
+<th data-en="Detected" scope="col">Detected</th>
+<th data-en="Precision" scope="col">Precision</th>
+<th data-en="False positives" scope="col">False positives</th>
+</tr></thead><tbody>
+<tr>
+<th data-en="Current pipeline" data-en-label="Method" data-label="Method" scope="row">Current pipeline</th>
+<td data-en="147 of 153" data-en-label="Detected" data-label="Detected">147 of 153</td>
+<td data-en="93.6%" data-en-label="Precision" data-label="Precision">93.6%</td>
+<td data-en="10" data-en-label="False positives" data-label="False positives">10</td>
+</tr>
+<tr>
+<th data-en="Linear text SVM" data-en-label="Method" data-label="Method" scope="row">Linear text SVM</th>
+<td data-en="143 of 153" data-en-label="Detected" data-label="Detected">143 of 153</td>
+<td data-en="87.2%" data-en-label="Precision" data-label="Precision">87.2%</td>
+<td data-en="21" data-en-label="False positives" data-label="False positives">21</td>
+</tr>
+<tr>
+<th data-en="Text Random Forest" data-en-label="Method" data-label="Method" scope="row">Text Random Forest</th>
+<td data-en="143 of 153" data-en-label="Detected" data-label="Detected">143 of 153</td>
+<td data-en="93.5%" data-en-label="Precision" data-label="Precision">93.5%</td>
+<td data-en="10" data-en-label="False positives" data-label="False positives">10</td>
+</tr>
+</tbody></table></div>
+<p data-en="I kept the current pipeline. Neither alternative showed a test gain. The network alone found 113 of 153. Rules may have been tuned on some of these documents, favoring the result. The experiment retrained models and did not evaluate the exact release weights.">I kept the current pipeline. Neither alternative showed a test gain. The network alone found 113 of 153. Rules may have been tuned on some of these documents, favoring the result. The experiment retrained models and did not evaluate the exact release weights.</p>
+<p data-en="10 or 15 hidden units? This EfficientNet-B0 has no hidden dense layer.">10 or 15 hidden units? This EfficientNet-B0 has no hidden dense layer.</p>
+<h3 data-en="Should the OCR engine change?" id="ocr">Should the OCR engine change?</h3>
+<div class="case-table-scroll"><table class="case-table">
+<caption data-en="Separate trial with fixed network and rules. Only the reader changes across 468 documents.">Separate trial with fixed network and rules. Only the reader changes across 468 documents.</caption>
+<thead><tr>
+<th data-en="Reader" scope="col">Reader</th>
+<th data-en="Found out of 153" scope="col">Found out of 153</th>
+<th data-en="Precision" scope="col">Precision</th>
+<th data-en="Per document" scope="col">Per document</th>
+<th data-en="Peak RAM" scope="col">Peak RAM</th>
+</tr></thead><tbody>
+<tr>
+<th data-en="Tesseract" data-en-label="Reader" data-label="Reader" scope="row">Tesseract</th>
+<td data-en="147" data-en-label="Found out of 153" data-label="Found out of 153">147</td>
+<td data-en="93.0%" data-en-label="Precision" data-label="Precision">93.0%</td>
+<td data-en="3.9 s" data-en-label="Per document" data-label="Per document">3.9 s</td>
+<td data-en="283 MiB" data-en-label="Peak RAM" data-label="Peak RAM">283 MiB</td>
+</tr>
+<tr>
+<th data-en="docTR" data-en-label="Reader" data-label="Reader" scope="row">docTR</th>
+<td data-en="150" data-en-label="Found out of 153" data-label="Found out of 153">150</td>
+<td data-en="93.8%" data-en-label="Precision" data-label="Precision">93.8%</td>
+<td data-en="11.0 s" data-en-label="Per document" data-label="Per document">11.0 s</td>
+<td data-en="1253 MiB" data-en-label="Peak RAM" data-label="Peak RAM">1253 MiB</td>
+</tr>
+<tr>
+<th data-en="OnnxTR" data-en-label="Reader" data-label="Reader" scope="row">OnnxTR</th>
+<td data-en="150" data-en-label="Found out of 153" data-label="Found out of 153">150</td>
+<td data-en="92.6%" data-en-label="Precision" data-label="Precision">92.6%</td>
+<td data-en="8.3 s" data-en-label="Per document" data-label="Per document">8.3 s</td>
+<td data-en="1060 MiB" data-en-label="Peak RAM" data-label="Peak RAM">1060 MiB</td>
+</tr>
+<tr>
+<th data-en="Lightweight OnnxTR" data-en-label="Reader" data-label="Reader" scope="row">Lightweight OnnxTR</th>
+<td data-en="151" data-en-label="Found out of 153" data-label="Found out of 153">151</td>
+<td data-en="92.6%" data-en-label="Precision" data-label="Precision">92.6%</td>
+<td data-en="1.9 s" data-en-label="Per document" data-label="Per document">1.9 s</td>
+<td data-en="620 MiB" data-en-label="Peak RAM" data-label="Peak RAM">620 MiB</td>
+</tr>
+<tr>
+<th data-en="Tesseract + OnnxTR" data-en-label="Reader" data-label="Reader" scope="row">Tesseract + OnnxTR</th>
+<td data-en="149" data-en-label="Found out of 153" data-label="Found out of 153">149</td>
+<td data-en="93.1%" data-en-label="Precision" data-label="Precision">93.1%</td>
+<td data-en="7.8 s" data-en-label="Per document" data-label="Per document">7.8 s</td>
+<td data-en="866 MiB" data-en-label="Peak RAM" data-label="Peak RAM">866 MiB</td>
+</tr>
+</tbody></table></div>
+<p data-en="I set three criteria in advance. The 95% interval for recall gain had to stay above zero, precision could drop by up to 5 points and 95% of responses had to arrive within 15 s.">I set three criteria in advance. The 95% interval for recall gain had to stay above zero, precision could drop by up to 5 points and 95% of responses had to arrive within 15 s.</p>
+<p data-en="No alternative met all three. I kept Tesseract, favored by rules written for it. The lightweight OnnxTR interval touched zero. It is next for real phone photos because its advantage appeared on artificially degraded images.">No alternative met all three. I kept Tesseract, favored by rules written for it. The lightweight OnnxTR interval touched zero. It is next for real phone photos because its advantage appeared on artificially degraded images.</p>
+<details class="evidence-detail"><summary data-en="Historical image experiment with HOG features and SVM">Historical image experiment with HOG features and SVM</summary>
+<p data-en="Split 297/64/64. On 64 held-out documents, a linear SVM on HOG features scored 0.636 F1. EfficientNet embeddings with logistic regression scored 0.778 F1 and 0.875 accuracy with 14/20 notes and 2 false positives. This hybrid stayed out of the system. Different data and protocols preclude comparison with the current trial.">Split 297/64/64. On 64 held-out documents, a linear SVM on HOG features scored 0.636 F1. EfficientNet embeddings with logistic regression scored 0.778 F1 and 0.875 accuracy with 14/20 notes and 2 false positives. This hybrid stayed out of the system. Different data and protocols preclude comparison with the current trial.</p>
+<p data-en="In a separate investigation I normalized EXIF orientation at load time and during training. Of 468 images, 38 arrived rotated. Retraining showed a neutral effect. I switched to paired comparisons by document because identical distributions could hide opposite decisions.">In a separate investigation I normalized EXIF orientation at load time and during training. Of 468 images, 38 arrived rotated. Retraining showed a neutral effect. I switched to paired comparisons by document because identical distributions could hide opposite decisions.</p>
+<p data-en="The fine-tuning study used 406 images and 5 folds. Mean validation accuracy was 67.0% ± 3.9 for the head alone, 74.9% ± 6.7 with one extra block and 84.2% ± 1.7 with two. I kept two blocks.">The fine-tuning study used 406 images and 5 folds. Mean validation accuracy was 67.0% ± 3.9 for the head alone, 74.9% ± 6.7 with one extra block and 84.2% ± 1.7 with two. I kept two blocks.</p>
+</details>
+</div></section>
+<section class="section" id="carga"><div class="container">
+<h2 data-en="Load and memory">Load and memory</h2>
+<h3 data-en="How can 64 people clock in at once?" id="reconhecimento-concorrencia">How can 64 people clock in at once?</h3>
+<ol><li data-en="Two concurrent clock-ins corrupted 6 of 6 readings. Shared state produced a missing-face message.">Two concurrent clock-ins corrupted 6 of 6 readings. Shared state produced a missing-face message.</li>
+<li data-en="First fix, one face at a time. Regression test with 8 threads and 3 frames each.">First fix, one face at a time. Regression test with 8 threads and 3 frames each.</li>
+<li data-en="Each active reader now has its own model copy, one per core up to 4. The queue triggers extra copies. On 4 cores, retry requests fell from 5 to 0.">Each active reader now has its own model copy, one per core up to 4. The queue triggers extra copies. On 4 cores, retry requests fell from 5 to 0.</li>
+</ol><div class="case-table-scroll"><table class="case-table">
+<caption data-en="64 simultaneous simulated clock-ins on a core-limited i5-8265U. Time to last response.">64 simultaneous simulated clock-ins on a core-limited i5-8265U. Time to last response.</caption>
+<thead><tr>
+<th data-en="Cores" scope="col">Cores</th>
+<th data-en="Serial" scope="col">Serial</th>
+<th data-en="Per core" scope="col">Per core</th>
+<th data-en="Server RAM" scope="col">Server RAM</th>
+</tr></thead><tbody>
+<tr>
+<th data-en="1" data-en-label="Cores" data-label="Cores" scope="row">1</th>
+<td data-en="22.7 s" data-en-label="Serial" data-label="Serial">22.7 s</td>
+<td data-en="Same strategy" data-en-label="Per core" data-label="Per core">Same strategy</td>
+<td data-en="Unreported" data-en-label="Server RAM" data-label="Server RAM">Unreported</td>
+</tr>
+<tr>
+<th data-en="2" data-en-label="Cores" data-label="Cores" scope="row">2</th>
+<td data-en="20.1 s" data-en-label="Serial" data-label="Serial">20.1 s</td>
+<td data-en="14.9 s" data-en-label="Per core" data-label="Per core">14.9 s</td>
+<td data-en="197 → 248 MB" data-en-label="Server RAM" data-label="Server RAM">197 → 248 MB</td>
+</tr>
+<tr>
+<th data-en="4" data-en-label="Cores" data-label="Cores" scope="row">4</th>
+<td data-en="26.0 s" data-en-label="Serial" data-label="Serial">26.0 s</td>
+<td data-en="14.3 s" data-en-label="Per core" data-label="Per core">14.3 s</td>
+<td data-en="198 → 358 MB" data-en-label="Server RAM" data-label="Server RAM">198 → 358 MB</td>
+</tr>
+</tbody></table></div>
+<p data-en="With 8 kiosks on 4 cores, other screens responded within 0.09 s. A separate queue test across 28 configurations × 4 load levels yielded 112 measurements and 2,520 clock-ins with zero refusals. Each combination ran once.">With 8 kiosks on 4 cores, other screens responded within 0.09 s. A separate queue test across 28 configurations × 4 load levels yielded 112 measurements and 2,520 clock-ins with zero refusals. Each combination ran once.</p>
+<h3 data-en="Do extra processes help?" id="processos">Do extra processes help?</h3>
+<div class="case-table-scroll"><table class="case-table">
+<caption data-en="Time and memory by local configuration">Time and memory by local configuration</caption>
+<thead><tr>
+<th data-en="Processes" scope="col">Processes</th>
+<th data-en="Time" scope="col">Time</th>
+<th data-en="Memory" scope="col">Memory</th>
+</tr></thead><tbody>
+<tr>
+<th data-en="1" data-en-label="Processes" data-label="Processes" scope="row">1</th>
+<td data-en="20.0 s" data-en-label="Time" data-label="Time">20.0 s</td>
+<td data-en="214 MB" data-en-label="Memory" data-label="Memory">214 MB</td>
+</tr>
+<tr>
+<th data-en="2" data-en-label="Processes" data-label="Processes" scope="row">2</th>
+<td data-en="19.2 s" data-en-label="Time" data-label="Time">19.2 s</td>
+<td data-en="379 MB" data-en-label="Memory" data-label="Memory">379 MB</td>
+</tr>
+<tr>
+<th data-en="4" data-en-label="Processes" data-label="Processes" scope="row">4</th>
+<td data-en="18.8 s" data-en-label="Time" data-label="Time">18.8 s</td>
+<td data-en="717 MB" data-en-label="Memory" data-label="Memory">717 MB</td>
+</tr>
+</tbody></table></div>
+<p data-en="I kept one process. Four saved 1.2 s and used an extra 503 MB.">I kept one process. Four saved 1.2 s and used an extra 503 MB.</p>
+<h3 data-en="What happens during an export?" id="exportacao">What happens during an export?</h3>
+<p data-en="A year of CSV data now exports in batches that pause for clock-ins. Peak RAM fell from 410 to 178 MB and typical clock-in time from 1.40 to 0.62 s. CSV time rose from 7 to 14 s.">A year of CSV data now exports in batches that pause for clock-ins. Peak RAM fell from 410 to 178 MB and typical clock-in time from 1.40 to 0.62 s. CSV time rose from 7 to 14 s.</p>
+</div></section>
+<section class="section" id="engenharia"><div class="container">
+<h2 data-en="Backend">Backend</h2>
+<h3 data-en="What if the response gets lost?" id="reenvio-ponto">What if the response gets lost?</h3>
+<p data-en="The client resends the attempt UUID. A PostgreSQL transaction commits the entry, balance and response. After a commit the API returns the original response. Four processes retried the same attempt and produced 1 record.">The client resends the attempt UUID. A PostgreSQL transaction commits the entry, balance and response. After a commit the API returns the original response. Four processes retried the same attempt and produced 1 record.</p>
+<h3 data-en="How can staff check their balance?" id="saldo">How can staff check their balance?</h3>
+<p data-en="Each entry in the time bank identifies its source. The screen separates reserved hours from the available balance.">Each entry in the time bank identifies its source. The screen separates reserved hours from the available balance.</p>
+<h3 data-en="How does a shift end after midnight?" id="ponto-estados">How does a shift end after midnight?</h3>
+<p data-en="Clocking out closes the shift opened at clock-in, even the next day. The state machine also allows clock-out during a break.">Clocking out closes the shift opened at clock-in, even the next day. The state machine also allows clock-out during a break.</p>
+<div aria-label="Start or clock-out: clock-in. Clock-in: break or clock-out. Break: return or clock-out. Return: break or clock-out." class="ponto-automaton" data-en-aria-label="Start or clock-out: clock-in. Clock-in: break or clock-out. Break: return or clock-out. Return: break or clock-out." role="img" tabindex="0">
 <svg aria-hidden="true" focusable="false" viewbox="0 0 600 310">
 <defs><marker id="ponto-arrow" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M 0 0 L 10 5 L 0 10 z"></path></marker></defs>
 <g class="ponto-edges" fill="none" marker-end="url(#ponto-arrow)">
@@ -186,387 +328,67 @@
 <g class="ponto-state"><rect height="42" rx="21" width="143" x="367" y="224"></rect><text data-en="Clock-out" text-anchor="middle" x="438" y="251">Clock-out</text></g>
 </svg>
 </div>
-<p class="ponto-note" data-en="Clock-out is also allowed during a break; after clock-out, a new clock-in can begin another cycle.">Clock-out is also allowed during a break; after clock-out, a new clock-in can begin another cycle.</p>
-</div>
-</article>
-<article class="case-block" id="atestados">
-<div>
-<p class="section-kicker">Classification experiment</p>
-<h2>A ladder of baselines, from trivial to hybrid.</h2>
-</div>
-<div class="case-prose">
-<p class="lead" id="atestado-lead">I compared trivial, classical, neural, and hybrid classifiers under the same selection and test protocol.</p>
-<p id="atestado-dados">Separate service: 297 training, 64 validation, and 64 test documents in a versioned stratified split. The test set was excluded from selection.</p>
-<p data-en="Grid search with five-fold stratified validation optimized medical-document F1. The majority baseline has 68.8% accuracy and zero F1; the held-out test supports this comparison only." id="atestado-metodo">Grid search with five-fold stratified validation optimized medical-document F1. The majority baseline has 68.8% accuracy and zero F1; the held-out test supports this comparison only.</p>
-<figure class="case-table-wrapper">
-<div class="case-table-scroll">
-<table class="case-table" id="tabela-baselines">
-<caption id="tabela-baselines-titulo">Baseline ladder on the held-out test set</caption>
-<thead>
-<tr data-en='&lt;th scope="col"&gt;Approach&lt;/th&gt;&lt;th scope="col"&gt;Accuracy&lt;/th&gt;&lt;th scope="col"&gt;Precision&lt;/th&gt;&lt;th scope="col"&gt;Recall&lt;/th&gt;&lt;th scope="col"&gt;F1&lt;/th&gt;&lt;th scope="col"&gt;Test interpretation&lt;/th&gt;' id="tabela-baselines-cabecalho"><th scope="col">Approach</th><th scope="col">Accuracy</th><th scope="col">Precision</th><th scope="col">Recall</th><th scope="col">F1</th><th scope="col">Test interpretation</th></tr>
-</thead>
-<tbody>
-<tr data-en='&lt;th scope="row"&gt;Majority class (floor)&lt;/th&gt;&lt;td&gt;0.688&lt;/td&gt;&lt;td&gt;0.000&lt;/td&gt;&lt;td&gt;0.000&lt;/td&gt;&lt;td&gt;0.000&lt;/td&gt;&lt;td&gt;Worst for triage: none of the 20 medical documents detected.&lt;/td&gt;' id="tabela-linha-dummy"><th scope="row">Majority class (floor)</th><td>0.688</td><td>0.000</td><td>0.000</td><td>0.000</td><td>Worst for triage: none of the 20 medical documents detected.</td></tr>
-<tr data-en='&lt;th scope="row"&gt;HOG + linear SVM&lt;/th&gt;&lt;td&gt;0.750&lt;/td&gt;&lt;td&gt;0.583&lt;/td&gt;&lt;td&gt;0.700&lt;/td&gt;&lt;td&gt;0.636&lt;/td&gt;&lt;td&gt;14/20 medical documents detected, 10 false positives. Better than dummy; still many incorrect alerts.&lt;/td&gt;' id="tabela-linha-hog-svm"><th scope="row">HOG + linear SVM</th><td>0.750</td><td>0.583</td><td>0.700</td><td>0.636</td><td>14/20 medical documents detected, 10 false positives. Better than dummy; still many incorrect alerts.</td></tr>
-<tr data-en='&lt;th scope="row"&gt;HOG + RBF SVM&lt;/th&gt;&lt;td&gt;0.797&lt;/td&gt;&lt;td&gt;0.733&lt;/td&gt;&lt;td&gt;0.550&lt;/td&gt;&lt;td&gt;0.629&lt;/td&gt;&lt;td&gt;11/20 detected and 4 false positives. Higher accuracy, but lower recall and F1 than linear SVM: misses more medical documents.&lt;/td&gt;' id="tabela-linha-hog-rbf"><th scope="row">HOG + RBF SVM</th><td>0.797</td><td>0.733</td><td>0.550</td><td>0.629</td><td>11/20 detected and 4 false positives. Higher accuracy, but lower recall and F1 than linear SVM: misses more medical documents.</td></tr>
-<tr data-en='&lt;th scope="row"&gt;EfficientNet, original head&lt;/th&gt;&lt;td&gt;0.766&lt;/td&gt;&lt;td&gt;0.609&lt;/td&gt;&lt;td&gt;0.700&lt;/td&gt;&lt;td&gt;0.651&lt;/td&gt;&lt;td&gt;14/20 detected, 9 false positives. Slightly higher F1 than linear HOG; the small sample does not establish superiority.&lt;/td&gt;' id="tabela-linha-cnn"><th scope="row">EfficientNet, original head</th><td>0.766</td><td>0.609</td><td>0.700</td><td>0.651</td><td>14/20 detected, 9 false positives. Slightly higher F1 than linear HOG; the small sample does not establish superiority.</td></tr>
-<tr class="case-table-highlight" data-en='&lt;th scope="row"&gt;Embeddings + Logistic Regression&lt;/th&gt;&lt;td&gt;0.875&lt;/td&gt;&lt;td&gt;0.875&lt;/td&gt;&lt;td&gt;0.700&lt;/td&gt;&lt;td&gt;0.778&lt;/td&gt;&lt;td&gt;14/20 detected, 2 false positives. Best observed F1; improves precision without losing recall versus the original head.&lt;/td&gt;' id="tabela-linha-embeddings"><th scope="row">Embeddings + Logistic Regression</th><td>0.875</td><td>0.875</td><td>0.700</td><td>0.778</td><td>14/20 detected, 2 false positives. Best observed F1; improves precision without losing recall versus the original head.</td></tr>
-</tbody>
-</table>
-</div>
-<figcaption id="tabela-baselines-nota">64 test documents, evaluated once. Precision, recall, and F1 refer to the certificate class; the threshold is the default 0.5.</figcaption>
-</figure>
-<details class="evidence-detail"><summary data-en="Wilson 95% intervals and paired-test limit">Wilson 95% intervals and paired-test limit</summary>
-<p class="interpretation" data-en="Wilson 95% CIs (accuracy / precision / recall), in table order: floor 0.566–0.788 / undefined / 0–0.161; linear HOG 0.632–0.840 / 0.388–0.755 / 0.481–0.855; RBF HOG 0.683–0.877 / 0.480–0.891 / 0.342–0.742; original head 0.649–0.853 / 0.408–0.778 / 0.481–0.855; hybrid 0.772–0.935 / 0.640–0.965 / 0.481–0.855. Versioned artifacts lack per-document predictions, so no paired McNemar test.">Wilson 95% CIs (accuracy / precision / recall), in table order: floor 0.566–0.788 / undefined / 0–0.161; linear HOG 0.632–0.840 / 0.388–0.755 / 0.481–0.855; RBF HOG 0.683–0.877 / 0.480–0.891 / 0.342–0.742; original head 0.649–0.853 / 0.408–0.778 / 0.481–0.855; hybrid 0.772–0.935 / 0.640–0.965 / 0.481–0.855. Versioned artifacts lack per-document predictions, so no paired McNemar test.</p>
+<h3 data-en="How are corrections traced?" id="auditoria">How are corrections traced?</h3>
+<p data-en="The PostgreSQL audit trail preserves the original entry. Corrections append the author and reason to the event sequence, which also records each closing snapshot.">The PostgreSQL audit trail preserves the original entry. Corrections append the author and reason to the event sequence, which also records each closing snapshot.</p>
+<details class="evidence-detail"><summary data-en="Sessions, authorization and connections">Sessions, authorization and connections</summary>
+<p data-en="The API checks the signed temporary credential and route permission. Releasing the connection before bcrypt avoids holding it for roughly 100 ms per hash. CPU inference is synchronous. Screening requests use asynchronous I/O.">The API checks the signed temporary credential and route permission. Releasing the connection before bcrypt avoids holding it for roughly 100 ms per hash. CPU inference is synchronous. Screening requests use asynchronous I/O.</p>
 </details>
-<div aria-label="Results of the medical-document classification experiment" class="case-results">
-<div class="case-result">
-<strong data-en="0.778">0.778</strong>
-<span>F1 for the certificate class of the winning solution: EfficientNet as an embedding extractor + Logistic Regression</span>
-</div>
-<div class="case-result">
-<strong data-en="0.875">0.875</strong>
-<span>accuracy of the hybrid solution on the held-out test set, above the network’s original head (0.766)</span>
-</div>
-<div class="case-result">
-<strong>−7</strong>
-<span>false positives relative to the original neural head, preserving the same recall of 0.700</span>
-</div>
-</div>
-<p id="atestado-hog">HOG + SVM reached F1 0.636, below the original neural head (0.651). The selected solution combines EfficientNet’s 1,280-dimensional embeddings with Logistic Regression. OCR provides rule-based review.</p>
-<p data-en="Both detected 14/20 certificates, with 6 false negatives each. The hybrid: 9→2 false positives, accuracy 49/64→56/64, ROC/PR AUC 0.814/0.697→0.892/0.823. Metrics do not set the threshold." id="atestado-precisao">Both detected 14/20 certificates, with 6 false negatives each. The hybrid: 9→2 false positives, accuracy 49/64→56/64, ROC/PR AUC 0.814/0.697→0.892/0.823. Metrics do not set the threshold.</p>
-<p data-en="Each error shifts accuracy by 1.56 points; this sample is too small to rank classifiers by minor validation differences." id="atestado-ressalvas">Each error shifts accuracy by 1.56 points; this sample is too small to rank classifiers by minor validation differences.</p>
-</div>
-</article>
-<article class="case-block" id="metodo">
-<div>
-<p class="section-kicker">Investigation method</p>
-<h2>Measure before concluding.</h2>
-</div>
-<details class="case-prose evidence-detail"><summary><span data-en="Inspect orientation and paired comparisons">Inspect orientation and paired comparisons</span></summary>
-<p class="lead">I investigated OCR failures and identified images loaded with incorrect orientation.</p>
-<div aria-label="Investigation indicators" class="case-results">
-<div class="case-result">
-<strong>468</strong>
-<span>documents triaged automatically using objective quality signals</span>
-</div>
-<div class="case-result">
-<strong>38</strong>
-<span>images reached the model rotated because of an ignored EXIF metadata tag</span>
-</div>
-<div class="case-result">
-<strong data-en="2,071">2,071</strong>
-<span>lines removed after concluding that an experiment’s premise did not hold</span>
-</div>
-</div>
-<ul aria-label="Technical decisions from the investigation" class="case-list">
-<li><strong>EXIF orientation:</strong> the pipeline ignored the <code>Orientation</code> tag and sent rotated documents to the network and OCR; normalization is now centralized at loading.</li>
-<li><strong>Hypothesis validation:</strong> the orientation detector flagged 45% of the data; 91 of 109 “180°” cases were screenshots. EXIF metadata distinguished actual rotation from detector noise.</li>
-<li><strong>Training/inference consistency:</strong> I centralized normalization in image loading and the training loader to avoid <em>train/serve skew</em>. After retraining, the classifier effect was neutral.</li>
-<li><strong>Paired metrics:</strong> I rejected Jensen-Shannon after demonstrating zero marginal divergence in a case with 100% document-level disagreement. I adopted document-by-document comparisons.</li>
-</ul>
+<h3 data-en="How much context should suggestions use?" id="sugestoes">How much context should suggestions use?</h3>
+<div class="case-table-scroll"><table class="case-table">
+<caption data-en="N-grams from 1 to 5 on fictional sentences. Evaluation on 1,439 words.">N-grams from 1 to 5 on fictional sentences. Evaluation on 1,439 words.</caption>
+<thead><tr>
+<th data-en="Order" scope="col">Order</th>
+<th data-en="Next word accuracy" scope="col">Next word accuracy</th>
+<th data-en="Invented phrases" scope="col">Invented phrases</th>
+</tr></thead><tbody>
+<tr>
+<th data-en="1" data-en-label="Order" data-label="Order" scope="row">1</th>
+<td data-en="11.6%" data-en-label="Next word accuracy" data-label="Next word accuracy">11.6%</td>
+<td data-en="—" data-en-label="Invented phrases" data-label="Invented phrases">—</td>
+</tr>
+<tr>
+<th data-en="2" data-en-label="Order" data-label="Order" scope="row">2</th>
+<td data-en="47.5%" data-en-label="Next word accuracy" data-label="Next word accuracy">47.5%</td>
+<td data-en="5,244 / 5,266" data-en-label="Invented phrases" data-label="Invented phrases">5,244 / 5,266</td>
+</tr>
+<tr>
+<th data-en="3" data-en-label="Order" data-label="Order" scope="row">3</th>
+<td data-en="53.4%" data-en-label="Next word accuracy" data-label="Next word accuracy">53.4%</td>
+<td data-en="141 / 211" data-en-label="Invented phrases" data-label="Invented phrases">141 / 211</td>
+</tr>
+<tr>
+<th data-en="4" data-en-label="Order" data-label="Order" scope="row">4</th>
+<td data-en="54.8%" data-en-label="Next word accuracy" data-label="Next word accuracy">54.8%</td>
+<td data-en="72 / 144" data-en-label="Invented phrases" data-label="Invented phrases">72 / 144</td>
+</tr>
+<tr>
+<th data-en="5" data-en-label="Order" data-label="Order" scope="row">5</th>
+<td data-en="54.7%" data-en-label="Next word accuracy" data-label="Next word accuracy">54.7%</td>
+<td data-en="18 / 103" data-en-label="Invented phrases" data-label="Invented phrases">18 / 103</td>
+</tr>
+</tbody></table></div>
+<p data-en="I chose the 5-gram for its lower share of invented phrases. It runs in the browser without learning from user input.">I chose the 5-gram for its lower share of invented phrases. It runs in the browser without learning from user input.</p>
+</div></section>
+<section class="section" id="entrega"><div class="container">
+<h2 data-en="Delivery">Delivery</h2>
+<p data-en="I used 325 HTML prototypes across 18 areas before changing screens. The local run on 01/01/2027 passed 2,306 automated tests.">I used 325 HTML prototypes across 18 areas before changing screens. The local run on 01/01/2027 passed 2,306 automated tests.</p>
+<p data-en="The reference release is v1.3.3. Parallel face reading and text suggestions came later and are still untagged.">The reference release is v1.3.3. Parallel face reading and text suggestions came later and are still untagged.</p>
+<h3 data-en="How large is CPU inference?" id="docker">How large is CPU inference?</h3>
+<p data-en="Migrating from PyTorch to ONNX Runtime, removing CUDA and tuning the Docker image cut inference size from 8.06 GB to 423 MB. With identical preprocessing, none of the 44 images changed decisions at the tested threshold.">Migrating from PyTorch to ONNX Runtime, removing CUDA and tuning the Docker image cut inference size from 8.06 GB to 423 MB. With identical preprocessing, none of the 44 images changed decisions at the tested threshold.</p>
+<details class="evidence-detail"><summary data-en="Isolating the multi-stage build effect">Isolating the multi-stage build effect</summary>
+<p data-en="With identical code, model and ONNX dependencies, separating the build cut size from 446.2 to 413.3 MiB. Both images loaded the model and returned 200 on /health.">With identical code, model and ONNX dependencies, separating the build cut size from 446.2 to 413.3 MiB. Both images loaded the model and returned 200 on /health.</p>
 </details>
-</article>
-<article class="case-block" id="diagnostico">
-<div>
-<p class="section-kicker">Experimental diagnosis</p>
-<h2>Hypotheses evaluated through experiments.</h2>
-</div>
-<details class="case-prose evidence-detail"><summary><span data-en="Read historical hypotheses and ablations">Read historical hypotheses and ablations</span></summary>
-<p class="lead">I investigated the classifier’s limited learning through controlled experiments, changing one variable at a time.</p>
-<div aria-label="Diagnosis indicators" class="case-results">
-<div class="case-result">
-<strong>3</strong>
-<span><span data-en="hypotheses investigated; results weakened initial explanations within the tested protocol">hypotheses investigated; results weakened initial explanations within the tested protocol</span></span>
-</div>
-<div class="case-result">
-<strong>4</strong>
-<span data-en="epochs for the same parameters to fit a subset, indicating ability to memorize that subset">epochs for the same parameters to fit a subset, indicating ability to memorize that subset</span>
-</div>
-<div class="case-result">
-<strong>+16</strong>
-<span data-en="percentage points gained in historical validation; successive changes do not isolate interactions">percentage points gained in historical validation; successive changes do not isolate interactions</span>
-</div>
-</div>
-<ul aria-label="Experiments conducted" class="case-list">
-<li><strong>Capacity:</strong> without regularization, the same parameters fit a subset in four epochs. The test showed the network could memorize this subset; it does not measure generalization.</li>
-<li><strong>Label smoothing:</strong> removing it did not raise the observed confidence ceiling, ruling out the initial hypothesis.</li>
-<li><strong>Threshold:</strong> I simulated the pipeline across nine values. Lower thresholds improved the isolated classifier but worsened the final result by favoring the less accurate component.</li>
-<li><strong>Augmentation:</strong> removing horizontal flipping alone had no effect. Reducing the total transformation load raised validation accuracy by thirteen percentage points and extended learning from four to twenty-three epochs.</li>
-<li><strong>Early stopping:</strong> accuracy saturated on the small validation set. I compared three criteria in isolated runs; the selected criterion allowed training for three times longer before stopping.</li>
-<li><strong>Reevaluation:</strong> after the fixes, the network crossed the threshold on 23.7% of documents, up from 0.6%. Agreement with OCR moved from chance to moderate, and probability squared error fell below one quarter. I reran existing evaluation tools to revise the conclusion about the network’s contribution.</li>
-</ul>
-</details>
-</article>
-<article class="case-block" id="congelamento">
-<div>
-<p class="section-kicker">Architecture validation</p>
-<h2>Fine-tuning depth evaluated with 5-fold.</h2>
-</div>
-<details class="case-prose evidence-detail"><summary><span data-en="Compare fine-tuning depth">Compare fine-tuning depth</span></summary>
-<p class="lead" id="congelamento-lead">The training (97%) versus test (70%, 40 images) gap prompted a cross-validation comparison of three unfreezing depths.</p>
-<p id="congelamento-contexto">With ImageNet weights, I compared head only, head + last block, and head + last two blocks. Protocol: stratified 5-fold on 406 training images, up to 30 epochs, patience 7, the same seed and class balancing.</p>
-<figure class="case-figure case-figure-chart">
-<svg aria-labelledby="congelamento-svg-titulo congelamento-svg-desc" role="img" viewbox="0 0 720 380" xmlns="http://www.w3.org/2000/svg">
-<title id="congelamento-svg-titulo">Validation accuracy by unfreezing depth, 5-fold</title>
-<desc id="congelamento-svg-desc">Column chart with error bars (standard deviation) comparing three configurations: A, 67.0% plus or minus 3.9; B, 74.9% plus or minus 6.7; C, the selected configuration, 84.2% plus or minus 1.7.</desc>
-<style>
-                  .fc-grid { stroke: var(--border); stroke-width: 1; }
-                  .fc-tick { fill: var(--muted); font-size: 11px; }
-                  .fc-bar-muted { fill: var(--muted); }
-                  .fc-bar-good { fill: var(--success); }
-                  .fc-whisker-halo { stroke: var(--surface); stroke-width: 5; stroke-linecap: round; fill: none; }
-                  .fc-whisker { stroke: var(--text); stroke-opacity: 0.55; stroke-width: 2; stroke-linecap: round; fill: none; }
-                  .fc-value { fill: var(--text); font-weight: 600; font-size: 16px; text-anchor: middle; }
-                  .fc-cat { fill: var(--text); font-weight: 600; font-size: 12.5px; text-anchor: middle; }
-                  .fc-status { fill: var(--muted); font-size: 11.5px; text-anchor: middle; }
-                </style>
-<g>
-<line class="fc-grid" x1="48" x2="696" y1="294.0" y2="294.0"></line>
-<text class="fc-tick" text-anchor="end" x="44" y="298.0">0%</text>
-<line class="fc-grid" x1="48" x2="696" y1="228.5" y2="228.5"></line>
-<text class="fc-tick" text-anchor="end" x="44" y="232.5">25%</text>
-<line class="fc-grid" x1="48" x2="696" y1="163.0" y2="163.0"></line>
-<text class="fc-tick" text-anchor="end" x="44" y="167.0">50%</text>
-<line class="fc-grid" x1="48" x2="696" y1="97.5" y2="97.5"></line>
-<text class="fc-tick" text-anchor="end" x="44" y="101.5">75%</text>
-<line class="fc-grid" x1="48" x2="696" y1="32.0" y2="32.0"></line>
-<text class="fc-tick" text-anchor="end" x="44" y="36.0">100%</text>
-</g>
-<g>
-<title id="congelamento-tip-a">Configuration A: 67.0% average validation accuracy, discarded.</title>
-<path class="fc-bar-muted" d="M142.0,294.0 L142.0,122.5 Q142.0,118.5 146.0,118.5 L166.0,118.5 Q170.0,118.5 170.0,122.5 L170.0,294.0 Z"></path>
-<path class="fc-whisker-halo" d="M156.0,108.2 L156.0,128.8 M149.0,108.2 L163.0,108.2 M149.0,128.8 L163.0,128.8"></path>
-<path class="fc-whisker" d="M156.0,108.2 L156.0,128.8 M149.0,108.2 L163.0,108.2 M149.0,128.8 L163.0,128.8"></path>
-<text class="fc-value" id="congelamento-valor-a" x="156" y="98.2">67.0%</text>
-<text class="fc-cat" id="congelamento-cat-a" x="156" y="328">A — head only</text>
-<text class="fc-status" id="congelamento-status-a" x="156" y="346">discarded</text>
-</g>
-<g>
-<title id="congelamento-tip-b">Configuration B: 74.9% average validation accuracy, discarded.</title>
-<path class="fc-bar-muted" d="M358.0,294.0 L358.0,101.9 Q358.0,97.9 362.0,97.9 L382.0,97.9 Q386.0,97.9 386.0,101.9 L386.0,294.0 Z"></path>
-<path class="fc-whisker-halo" d="M372.0,80.2 L372.0,115.5 M365.0,80.2 L379.0,80.2 M365.0,115.5 L379.0,115.5"></path>
-<path class="fc-whisker" d="M372.0,80.2 L372.0,115.5 M365.0,80.2 L379.0,80.2 M365.0,115.5 L379.0,115.5"></path>
-<text class="fc-value" id="congelamento-valor-b" x="372" y="70.2">74.9%</text>
-<text class="fc-cat" id="congelamento-cat-b" x="372" y="328">B — +1 block</text>
-<text class="fc-status" id="congelamento-status-b" x="372" y="346">discarded</text>
-</g>
-<g>
-<title id="congelamento-tip-c">Configuration C: 84.2% average validation accuracy, kept in the pipeline.</title>
-<path class="fc-bar-good" d="M574.0,294.0 L574.0,77.3 Q574.0,73.3 578.0,73.3 L598.0,73.3 Q602.0,73.3 602.0,77.3 L602.0,294.0 Z"></path>
-<path class="fc-whisker-halo" d="M588.0,69.0 L588.0,77.7 M581.0,69.0 L595.0,69.0 M581.0,77.7 L595.0,77.7"></path>
-<path class="fc-whisker" d="M588.0,69.0 L588.0,77.7 M581.0,69.0 L595.0,69.0 M581.0,77.7 L595.0,77.7"></path>
-<text class="fc-value" id="congelamento-valor-c" x="588" y="59.0">84.2%</text>
-<text class="fc-cat" id="congelamento-cat-c" x="588" y="328">C — +2 blocks (current)</text>
-<text class="fc-status" id="congelamento-status-c" x="588" y="346">kept in the pipeline</text>
-</g>
-</svg>
-<figcaption id="congelamento-figura-legenda">Mean validation accuracy and standard deviation across five folds.</figcaption>
-</figure>
-<div aria-label="Freeze-depth experiment results" class="case-results">
-<div class="case-result">
-<strong data-en="84.2% ± 1.7">84.2% ± 1.7</strong>
-<span>average validation accuracy of the selected configuration — the highest and most stable of the three</span>
-</div>
-<div class="case-result">
-<strong data-en="67.0% ± 3.9">67.0% ± 3.9</strong>
-<span data-en="accuracy for training only the classification head — lowest observed mean in this protocol">accuracy for training only the classification head — lowest observed mean in this protocol</span>
-</div>
-<div class="case-result">
-<strong>40</strong>
-<span>images in the test set that triggered the initial alarm — too much variance to support a conclusion on its own</span>
-</div>
-</div>
-<p data-en="Two unfrozen blocks: 84.2% ± 1.7; one block: 74.9% ± 6.7; head only: 67.0% ± 3.9. C led in this protocol. The 406-image training set and historical 40-image test are separate from the final 297/64/64 split." id="congelamento-conclusao">Two unfrozen blocks: 84.2% ± 1.7; one block: 74.9% ± 6.7; head only: 67.0% ± 3.9. C led in this protocol. The 406-image training set and historical 40-image test are separate from the final 297/64/64 split.</p>
-</details>
-</article>
-<article class="case-block" id="engenharia">
-<div>
-<p class="section-kicker">Engineering and security</p>
-<h2>Authentication and public-documentation limits.</h2>
-</div>
-<div class="case-prose">
-<p class="lead">Validation of identity, session, authorization, device, and biometric attempt.</p>
-<div class="case-formula auth-summary">
-<p class="section-kicker">In simple terms</p>
-<p><strong>Login generates a signed temporary credential; protected routes validate it before performing any action.</strong></p>
-<code>Login → validated credential → authorized access</code>
-<p>FastAPI’s <code>OAuth2PasswordBearer</code> standardizes how the API receives the token. In this project, it does not represent social login through Google or Microsoft.</p>
-</div>
-<p data-en="The public documentation summarizes the security controls. Implementation details require validation against the private code; legal compliance assessment remains outside this project.">The public documentation summarizes the security controls. Implementation details require validation against the private code; legal compliance assessment remains outside this project.</p>
-<p><a class="text-link" data-en="Read the public security documentation →" href="https://github.com/isrreal/face-clock-evoluir-public#security-controls" rel="noopener noreferrer" target="_blank">Read the public security documentation →</a></p>
-<p><a class="text-link" data-en="Read the public validation scope →" href="https://github.com/isrreal/face-clock-evoluir-public#quality-and-validation" rel="noopener noreferrer" target="_blank">Read the public validation scope →</a></p>
-</div>
-</article>
-<article class="case-block" id="procedencia">
-<div>
-<p class="section-kicker" data-en="Delivery integrity">Delivery integrity</p>
-<h2>Packaged-model traceability.</h2>
-</div>
-<details class="case-prose evidence-detail"><summary><span data-en="Audit checkpoint lineage">Audit checkpoint lineage</span></summary>
-<p class="lead">The delivery-image audit identified a PyTorch checkpoint that did not match the versioned checksum.</p>
-<p>An experiment overwrote the promoted checkpoint. The packaged ONNX also differed from the versioned checkpoints, as shown by image-level probability comparisons.</p>
-<div class="case-formula">
-<p class="section-kicker" data-en="Why historical metrics did not expose the issue">Why historical metrics did not expose the issue</p>
-<p data-en="&lt;strong&gt;The recorded accuracies were not comparable: each training run used a different split (424/44 versus 297/64).&lt;/strong&gt;"><strong>The recorded accuracies were not comparable: each training run used a different split (424/44 versus 297/64).</strong></p>
-<code data-en="90.9% vs 78.1% → different splits → meaningless comparison">90.9% vs 78.1% → different splits → meaningless comparison</code>
-<p data-en="Evaluating both on the &lt;em&gt;same&lt;/em&gt; test set exposed the actual difference — the delivery was serving the worse model.">Evaluating both on the <em>same</em> test set exposed the actual difference — the delivery was serving the worse model.</p>
-</div>
-<figure class="case-table-wrapper">
-<div class="case-table-scroll">
-<table class="case-table" id="tabela-procedencia">
-<caption data-en="Accuracy on the same test set (64 images), using the runtime delivered to the client" id="tabela-procedencia-titulo">Accuracy on the same test set (64 images), using the runtime delivered to the client</caption>
-<thead>
-<tr data-en='&lt;th scope="col"&gt;Checkpoint&lt;/th&gt;&lt;th scope="col"&gt;Accuracy&lt;/th&gt;&lt;th scope="col"&gt;Status&lt;/th&gt;'><th scope="col">Checkpoint</th><th scope="col">Accuracy</th><th scope="col">Status</th></tr>
-</thead>
-<tbody>
-<tr class="case-table-highlight"><th data-en="Promoted, recorded in the checksum" scope="row">Promoted, recorded in the checksum</th><td data-en="95.31% (61/64)">95.31% (61/64)</td><td data-en="what should have been delivered">what should have been delivered</td></tr>
-<tr><th data-en="Experiment that overwrote the model" scope="row">Experiment that overwrote the model</th><td data-en="76.56% (49/64)">76.56% (49/64)</td><td data-en="what was in the package">what was in the package</td></tr>
-</tbody>
-</table>
-</div>
-<figcaption data-en="Measured inside the packaged image loaded from the delivery &lt;code&gt;tar&lt;/code&gt;, rather than in the training environment.">Measured inside the packaged image loaded from the delivery <code>tar</code>, rather than in the training environment.</figcaption>
-</figure>
-<p>The documented export command failed due to undeclared dependencies, leading to manual exports without traceability.</p>
-<ul aria-label="Delivery integrity fixes" class="case-list" data-en-aria-label="Delivery integrity fixes">
-<li><strong>Release validation:</strong> the gate now checks checksums and aborts on mismatch.</li>
-<li><strong>Lineage:</strong> export records the checkpoint-to-ONNX link, verified at release.</li>
-<li><strong>Reproducibility:</strong> I declared dependencies and obtained two byte-identical exports.</li>
-</ul>
-<p data-en="On the same set, the incorrect artifact scored 49/64 versus 61/64 (−18.75 points). This audit is separate from the EfficientNet + Logistic Regression benchmark (56/64); 95.31% is not that classifier's result." id="procedencia-conclusao">On the same set, the incorrect artifact scored 49/64 versus 61/64 (−18.75 points). This audit is separate from the EfficientNet + Logistic Regression benchmark (56/64); 95.31% is not that classifier's result.</p>
-</details>
-</article>
-<article class="case-block" id="camada-errada">
-<div>
-<p class="section-kicker" data-en="Interface diagnosis">Interface diagnosis</p>
-<h2 data-en="Browser memory, access feedback, and delivery checks.">Browser memory, access feedback, and delivery checks.</h2>
-</div>
-<div class="case-prose"><p data-en="Thumbnails reduced browser memory cost; interface and package checks also exposed defects missed by HTTP and console checks.">Thumbnails reduced browser memory cost; interface and package checks also exposed defects missed by HTTP and console checks.</p>
-<p><a data-en="Read the public technical documentation →" href="https://github.com/isrreal/face-clock-evoluir-public" rel="noopener noreferrer" target="_blank">Read the public technical documentation →</a></p></div>
-</article>
-<article class="case-block" id="multi-stage">
-<div>
-<p class="section-kicker">Delivery benchmark</p>
-<h2>The multi-stage gain, without changing the runtime.</h2>
-</div>
-<details class="case-prose evidence-detail"><summary><span data-en="Isolate the multi-stage effect">Isolate the multi-stage effect</span></summary>
-<p class="lead">I isolated the multi-stage effect in two ONNX images with the same code, model, and dependencies: direct installation in the final image or a separate build copying only the runtime.</p>
-<figure class="case-table-wrapper">
-<div class="case-table-scroll">
-<table class="case-table" id="tabela-multi-stage">
-<caption id="tabela-multi-stage-titulo">Equivalent ONNX image, measured on the same host and commit</caption>
-<thead id="tabela-multi-stage-cabecalho"><tr><th scope="col">Build</th><th scope="col">Size</th><th scope="col">Difference</th></tr></thead>
-<tbody>
-<tr id="tabela-multi-stage-single"><th scope="row">Single-stage reference</th><td>446.2 MiB</td><td>—</td></tr>
-<tr class="case-table-highlight" id="tabela-multi-stage-multi"><th scope="row">Delivery multi-stage</th><td>413.3 MiB</td><td>−32.9 MiB (−7.4%)</td></tr>
-</tbody>
-</table>
-</div>
-<figcaption id="tabela-multi-stage-nota">Both images loaded the ONNX model and returned <code>200</code> from <code>/health</code>. The benchmark is reproducible through the project Dockerfiles and scripts.</figcaption>
-</figure>
-<p data-en="With the runtime fixed, multi-stage saved 32.9 MiB (7.4%). The 8.06 GB to 423 MB image reduction also reflects ONNX Runtime and removal of CUDA/PyTorch; it is not a multi-stage-only gain." id="multi-stage-conclusao">With the runtime fixed, multi-stage saved 32.9 MiB (7.4%). The 8.06 GB to 423 MB image reduction also reflects ONNX Runtime and removal of CUDA/PyTorch; it is not a multi-stage-only gain.</p>
-</details>
-</article>
-<article class="case-block" id="progressao">
-<div>
-<p class="section-kicker">Delivery trajectory</p>
-<h2>From 10.59 GB to 1.11 GB across releases.</h2>
-</div>
-<details class="case-prose evidence-detail"><summary><span data-en="Read image-size evolution">Read image-size evolution</span></summary>
-<p class="lead">The manifest records image sizes per release. The series shows progression but does not isolate each change's effect.</p>
-<figure class="case-table-wrapper">
-<div class="case-table-scroll">
-<table class="case-table" id="tabela-progressao">
-<caption id="tabela-progressao-titulo">Image size per release, read from the delivery manifest</caption>
-<thead id="tabela-progressao-cabecalho"><tr><th scope="col">Release</th><th scope="col">Backend</th><th scope="col">Inference</th><th scope="col">Total</th><th scope="col">What changed</th></tr></thead>
-<tbody>
-<tr id="tabela-progressao-100"><th scope="row">1.0.0</th><td>2.52 GB</td><td>8.06 GB</td><td>10.59 GB</td><td>starting point</td></tr>
-<tr id="tabela-progressao-102"><th scope="row">1.0.2</th><td>not rebuilt</td><td>423 MB</td><td>—</td><td>inference moves from CUDA + PyTorch to ONNX Runtime</td></tr>
-<tr id="tabela-progressao-108"><th scope="row">1.0.8</th><td>2.17 GB</td><td>0.42 GB</td><td>2.60 GB</td><td>no single cause recorded in the manifest</td></tr>
-<tr class="case-table-highlight" id="tabela-progressao-1010"><th scope="row">1.0.10</th><td>0.69 GB</td><td>0.42 GB</td><td>1.11 GB</td><td>the facial-model swap, driven by licensing, takes the heavy dependency with it</td></tr>
-<tr id="tabela-progressao-121"><th scope="row">1.2.1</th><td>0.69 GB</td><td>0.42 GB</td><td>1.11 GB</td><td>unchanged for four releases</td></tr>
-</tbody>
-</table>
-</div>
-<figcaption id="tabela-progressao-nota">Values in bytes in the manifest, written by the release script itself on every build. The 1.0.0 images are still preserved locally, which allows the starting line to be re-measured rather than trusted.</figcaption>
-</figure>
-<div aria-label="Difference between the first and current delivery" class="case-results" data-en-aria-label="Difference between the first and current delivery">
-<div class="case-result">
-<strong data-en="~9.48&amp;nbsp;GB">~9.48 GB</strong>
-<span>between the first delivery and the current one, both images combined</span>
-</div>
-<div class="case-result">
-<strong data-en="9.5×">9.5×</strong>
-<span>smaller overall; the inference image alone became 19× smaller</span>
-</div>
-<div class="case-result">
-<strong>414 MB</strong>
-<span>is what the client downloads today, with the images compressed into the package</span>
-</div>
-</div>
-<p data-en="Recorded releases fell from 10.59 to 1.11 GB on disk (−9.48 GB). Separately, the inference image fell from 8.06 GB to 423 MB. Download, installed image, and RAM are different measures." id="progressao-conclusao">Recorded releases fell from 10.59 to 1.11 GB on disk (−9.48 GB). Separately, the inference image fell from 8.06 GB to 423 MB. Download, installed image, and RAM are different measures.</p>
-</details>
-</article>
-<aside class="case-highlight" id="execucao">
-<p class="section-kicker">Architecture decision</p>
-<p class="lead">CPU inference remains synchronous; asynchronous concurrency handles I/O waits.</p>
-<p class="case-highlight-note">Load testing revealed connections held during bcrypt, exhausting the pool. With hashes costing about 100 ms, each connection limited throughput to ten logins per second. The diagnosis indicated releasing connections before hashing.</p>
-</aside>
-<aside class="case-highlight" id="reenvio-ponto">
-<p class="section-kicker" data-en="Transactional consistency">Transactional consistency</p>
-<p class="lead" data-en="A lost response must not create another attendance record.">A lost response must not create another attendance record.</p>
-<p class="case-highlight-note" data-en="UUID per attempt: one PostgreSQL transaction commits the record, balance, and response; retries return the original. Four processes produced one record. Pending captures stay on page; clients without UUID use process-local protection.">UUID per attempt: one PostgreSQL transaction commits the record, balance, and response; retries return the original. Four processes produced one record. Pending captures stay on page; clients without UUID use process-local protection.</p>
-</aside>
-<aside class="case-highlight" id="acervo-fiscal">
-<p class="section-kicker" data-en="Auditability and preservation">Auditability and preservation</p>
-<p class="lead" data-en="Corrections preserve the original attendance record.">Corrections preserve the original attendance record.</p>
-<p class="case-highlight-note" data-en="An append-only PostgreSQL ledger preserves sequence and snapshots of attendance, corrections, and daily closing. Signed exports are verified with OpenSSL and test certificates. Responsibility documents require an individual certificate and reject corporate certificates with a representative's CPF. Legal registration, a real ICP-Brasil certificate, and operational validation remain external; no compliance is claimed.">An append-only PostgreSQL ledger preserves sequence and snapshots of attendance, corrections, and daily closing. Signed exports are verified with OpenSSL and test certificates. Responsibility documents require an individual certificate and reject corporate certificates with a representative's CPF. Legal registration, a real ICP-Brasil certificate, and operational validation remain external; no compliance is claimed.</p>
-</aside>
-<article class="case-block" id="entrega">
-<div>
-<p class="section-kicker">Hardware constraint</p>
-<h2>The target server had no GPU.</h2>
-</div>
-<details class="case-prose evidence-detail"><summary><span data-en="Inspect disk, RAM, and ONNX parity">Inspect disk, RAM, and ONNX parity</span></summary>
-<p class="lead" data-en="The target server is CPU-only. The initial inference image included CUDA/PyTorch dependencies the environment did not use.">The target server is CPU-only. The initial inference image included CUDA/PyTorch dependencies the environment did not use.</p>
-<p data-en="To fit inference to that hardware, I removed GPU dependencies from the runtime, exported the classifier to ONNX Runtime, and optimized packaging.">To fit inference to that hardware, I removed GPU dependencies from the runtime, exported the classifier to ONNX Runtime, and optimized packaging.</p>
-<div aria-label="Capacity planning results" class="case-results" data-en-aria-label="Capacity planning results">
-<div class="case-result">
-<strong>94,8%</strong>
-<span data-en="inference-image reduction, from 8.06 GB to 423 MB">inference-image reduction, from 8.06 GB to 423 MB</span>
-</div>
-<div class="case-result">
-<strong>44</strong>
-<span data-en="images; same preprocessing and maximum probability difference of 9.4e-05">images; same preprocessing and maximum probability difference of 9.4e-05</span>
-</div>
-<div class="case-result">
-<strong>0</strong>
-<span data-en="decisions changed at the tested threshold">decisions changed at the tested threshold</span>
-</div>
-</div>
-<p data-en="This comparison demonstrates PyTorch → ONNX parity on those 44 images; it does not prove overall model quality.">This comparison demonstrates PyTorch → ONNX parity on those 44 images; it does not prove overall model quality.</p>
-<p><a class="text-link" data-en="Read the public deployment notes →" href="https://github.com/isrreal/face-clock-evoluir-public/blob/main/docs/deployment.md" rel="noopener noreferrer" target="_blank">Read the public deployment notes →</a></p>
-</details>
-</article>
-<aside class="case-highlight" id="isolamento">
-<p class="section-kicker">Inference isolation</p>
-<p class="lead">I retained triage in a separate service after measuring its processing cost.</p>
-<p class="case-highlight-note">The network took 14 ms and OCR took 909 ms (98% of processing time). Merging triage into the two-process backend would occupy half its capacity for about one second. A separate service preserves capacity for facial attendance.</p>
-</aside>
-</div>
-</section>
-<section class="section">
-<div class="container case-cta">
-<div>
-<p class="section-kicker">Project context</p>
-<h2>Back to the system overview.</h2>
-</div>
-<div class="contact-actions">
-<a class="button button-primary" href="/en/projetos/face-clock-evoluir/index.html">See the case study</a>
-<a class="button button-secondary" href="https://github.com/isrreal/face-clock-evoluir-public" rel="noreferrer" target="_blank">Open on GitHub</a>
-</div>
-</div>
-</section>
+<h3 data-en="How is the packaged model verified?" id="procedencia">How is the packaged model verified?</h3>
+<p data-en="A historical audit found an overwritten checkpoint. On the same test inside the image, the incorrect artifact scored 49/64 and the intended one 61/64. Release checks now verify checksums and checkpoint-to-ONNX lineage. Two exports were byte-for-byte identical.">A historical audit found an overwritten checkpoint. On the same test inside the image, the incorrect artifact scored 49/64 and the intended one 61/64. Release checks now verify checksums and checkpoint-to-ONNX lineage. Two exports were byte-for-byte identical.</p>
+</div></section>
+<section class="section" id="limites"><div class="container">
+<h2 data-en="Limitations">Limitations</h2>
+<p data-en="REP-P system undergoing homologation. The school keeps its official records during testing. Clocking in requires a server connection.">REP-P system undergoing homologation. The school keeps its official records during testing. Clocking in requires a server connection.</p>
+<p data-en="Public facial data and simulated attempts with different frame counts still require calibration with school staff and cameras.">Public facial data and simulated attempts with different frame counts still require calibration with school staff and cameras.</p>
+<p data-en="Load was measured on a test computer. The school server needs its own measurements. Process counts, single-core results, other screen response times and test totals come from local runs without a versioned report.">Load was measured on a test computer. The school server needs its own measurements. Process counts, single-core results, other screen response times and test totals come from local runs without a versioned report.</p>
+<p data-en="Suggestion sentences are fictional. Prior rule tuning on the documents may limit generalization in screening.">Suggestion sentences are fictional. Prior rule tuning on the documents may limit generalization in screening.</p>
+<a class="button button-primary" data-en="Back to the case study →" href="/en/projetos/face-clock-evoluir/index.html">Back to the case study →</a>
+</div></section>
 </main>
 <footer class="site-footer">
 <div class="container footer-content">
