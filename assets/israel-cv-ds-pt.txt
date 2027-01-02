@@ -26,8 +26,6 @@ Monitor PID · Algoritmos e Complexidade Computacional · UFC
 - Docência acadêmica em algoritmos; coautor de artigo sobre 2-aproximação para Vertex Cover nos Encontros Universitários da UFC (2023).
 Dominação Romana Tripla em Grafos · TCC · 2024–2025
 - Identifiquei contraexemplo de uma formulação PLI publicada e implementei formulação corrigida, GA e ACO (C++, Python/Pyomo). Avaliei 362 grafos; uma execução por instância limita as conclusões.
-Auxílio Emergencial · Em desenvolvimento
-- Implementei ingestão em blocos com Pandas e PostgreSQL COPY. Profiling em recortes de até 5 milhões de linhas mostrou memória crescente; a correção por staging ainda não foi validada.
 Competências Técnicas
 Aprendizado de Máquina: Python, PyTorch, scikit-learn; deep learning multimodal e multitarefa, representation learning, embeddings, busca vetorial, LLMs, DSPy.
 MLOps, Software e Dados: FastAPI, PostgreSQL/pgvector, Docker, ONNX Runtime; Git, GitLab: documentação de problemas, organização e rastreamento de issues; GitHub Actions, pytest, SQL, Pandas, NumPy.

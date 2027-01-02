@@ -11,7 +11,6 @@ Branch: `fix/portfolio-consistencia`. Campos de fatos confirmados não foram pre
 | P5 | projetos/face-clock-evoluir/tecnico.html; script.js | Substitui o resultado EXIF não confirmado por marcador PT/EN; hashes de cache atualizados nos oito HTML. A frase encontrada já estava completa, não truncada. |
 | P6 | index.html | Mantém fatos existentes nas duas entradas e acrescenta marcadores PT/EN para o conteúdo publicável; não há página separada de experiência. Reescrita pendente. |
 | P7 | Este relatório | Não acrescenta métricas: depende da resolução de P1 e da confirmação dos resultados publicáveis. |
-| P8 | index.html; styles.css | Classe localizada reduz padding, altura mínima e tamanho do título do Auxílio Emergencial; mantém conteúdo, contraste e rótulo Em desenvolvimento. |
 | P9 | Este relatório | Não acrescenta teste estatístico: b e c não fornecidos. |
 
 # Pendências

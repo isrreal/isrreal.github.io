@@ -332,30 +332,6 @@ const englishPages = {
       ["#limites .case-list", "aria-label", "Limitations of the study"],
     ],
   },
-  "auxilio": {
-    title: "Emergency Aid | Data Engineering — Israel Souza Ferreira",
-    description: "Public-data ingestion, measured memory growth, and interpretation of controlled experiments.",
-    content: [
-      [".skip-link", "Skip to content"],
-      ["footer .text-link", "Back to portfolio"],
-    ],
-    attributes: [
-      ["nav", "aria-label", "Main navigation"],
-      [".brand", "aria-label", "Home page"],
-    ],
-  },
-  "auxilio-tecnico": {
-    title: "Emergency Aid | Ingestion Experiments — Israel Souza Ferreira",
-    description: "PostgreSQL ingestion baselines, RSS checkpoints, and limitations.",
-    content: [
-      [".skip-link", "Skip to content"],
-      ["footer .text-link", "Back to portfolio"],
-    ],
-    attributes: [
-      ["nav", "aria-label", "Main navigation"],
-      [".brand", "aria-label", "Home page"],
-    ],
-  },
 };
 
 const inlineTranslations = [...document.querySelectorAll("[data-en]")].map((element) => ({

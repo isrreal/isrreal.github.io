@@ -26,8 +26,6 @@ PID Teaching Assistant · Algorithms and Computational Complexity · UFC
 - Academic teaching in algorithms; co-authored a Vertex Cover 2-approximation paper for UFC’s 2023 Encontros Universitários.
 Triple Roman Domination in Graphs · Undergraduate thesis · 2024–2025
 - Identified a counterexample to a published ILP formulation; implemented a corrected model, GA, and ACO (C++, Python/Pyomo). Evaluated 362 graphs; one run per instance limits conclusions.
-Brazilian Emergency Aid · In development
-- Implemented chunked Pandas and PostgreSQL COPY ingestion. Profiling on subsets up to 5 million rows exposed growing memory use; the staging-based fix remains unvalidated.
 Technical Skills
 Machine Learning: Python, PyTorch, scikit-learn; multimodal and multi-task deep learning, representation learning, embeddings, vector search, LLMs, DSPy.
 MLOps, Software and Data: FastAPI, PostgreSQL/pgvector, Docker, ONNX Runtime; Git, GitLab: problem documentation and issue organization/tracking; GitHub Actions, pytest, SQL, Pandas, NumPy.

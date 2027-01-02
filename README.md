@@ -12,7 +12,6 @@ styles.css                                  folha de estilo única, com tema cla
 script.js                                   tema, idioma, menu e componentes interativos
 projetos/face-clock-evoluir/                estudo de caso + página técnica
 projetos/dominacao-romana-tripla/           estudo de caso + página técnica
-projetos/auxilio-emergencial/               ingestão + experimentos de memória
 assets/                                     currículos (LaTeX e PDF), imagens e ícones
 ```
 
@@ -142,7 +141,7 @@ python3 -m http.server 8765 --bind 127.0.0.1
 python3 scripts/browser_qa.py --browser /opt/brave.com/brave/brave
 ```
 
-O QA cobre 16 páginas PT/EN a 360 e 1440 px, capturas adicionais a 320 px,
+O QA cobre 12 páginas PT/EN a 360 e 1440 px, capturas adicionais a 320 px,
 disclosures abertos, erros JS, teclado, menu, UTM/âncoras, links de CV, eventos
 simulados, demonstração do TCC e inglês sem JavaScript. As capturas ficam em `/tmp`.
 

@@ -29,7 +29,6 @@ página neste ambiente; nenhum outro site pessoal foi utilizado como fonte.
 | Checksums e vínculo checkpoint/ONNX | Técnico `#procedencia` anterior | Integridade de artefato; não atribuir a acurácia dessa auditoria ao benchmark híbrido |
 | OCR 909 ms versus rede 14 ms; isolamento de serviço | Técnico `#isolamento` anterior | Custo naquele ambiente; sem promessa de capacidade em produção |
 | Contraexemplo PLI; formulação corrigida/reduzida; GA/ACO e 362 grafos | TCC `tecnico.html#pli`, `#ga`, `#aco`, `#experimentos` e estudo de caso anteriores | Uma execução por instância; solver limitado no tempo nem sempre comprova ótimo |
-| Auxílio: blocos, COPY, profiling e memória crescente | Estudo de caso e técnico `#memoria` anteriores | Em desenvolvimento; staging é próximo experimento, sem ganho validado |
 | Formação 2021–19/08/2026; defesa 02/2025; contatos e inglês | CVs e README anteriores | Sem mudar graduação, período, localização ou nível de inglês |
 | Competências Python/PyTorch/scikit-learn/FastAPI/Docker e ferramentas públicas | CVs anteriores, Face Clock e demais páginas existentes | PyTorch/FastAPI/Docker não vinculados à arquitetura privada da Tieta |
 

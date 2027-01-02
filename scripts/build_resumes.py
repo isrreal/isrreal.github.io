@@ -77,9 +77,6 @@ def paragraphs(role, lang):
              ('bullet', ACADEMIC[lang]['bullet']),
              ('entry', 'Dominação Romana Tripla em Grafos · TCC · 2024–2025' if pt else 'Triple Roman Domination in Graphs · Undergraduate thesis · 2024–2025'),
              ('bullet', 'Identifiquei contraexemplo de uma formulação PLI publicada e implementei formulação corrigida, GA e ACO (C++, Python/Pyomo). Avaliei 362 grafos; uma execução por instância limita as conclusões.' if pt else 'Identified a counterexample to a published ILP formulation; implemented a corrected model, GA, and ACO (C++, Python/Pyomo). Evaluated 362 graphs; one run per instance limits conclusions.')]
-    if role == 'ds':
-        rows += [('entry', 'Auxílio Emergencial · Em desenvolvimento' if pt else 'Brazilian Emergency Aid · In development'),
-                 ('bullet', 'Implementei ingestão em blocos com Pandas e PostgreSQL COPY. Profiling em recortes de até 5 milhões de linhas mostrou memória crescente; a correção por staging ainda não foi validada.' if pt else 'Implemented chunked Pandas and PostgreSQL COPY ingestion. Profiling on subsets up to 5 million rows exposed growing memory use; the staging-based fix remains unvalidated.')]
     rows += [('section', 'Competências Técnicas' if pt else 'Technical Skills')]
     skill_labels = {
         'ml': 'Aprendizado de Máquina' if pt else 'Machine Learning',
